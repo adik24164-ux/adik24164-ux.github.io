@@ -1,0 +1,662 @@
+/* =====================================================================
+   Главная v2 (макет Figma «Frame 2085663357», node 173:3886).
+
+   Всё стоит на квадратной сетке 84 × 84 px (16 колонок = 1344 px).
+   --c  — размер клетки, --px — один «пиксель макета» (--c / 84).
+   На десктопе (контейнер ≥ 1024 px) доска — это точная копия макета,
+   масштабированная под ширину окна: координаты блоков взяты из Figma
+   и умножены на --px, карточки поставлены в клетки (--x/--y/--w/--h).
+   На планшете (8 колонок) и телефоне (4 колонки) блоки раскладываются
+   CSS-гридом с теми же клетками, поэтому края карточек всё так же
+   лежат на линиях сетки.
+   ===================================================================== */
+
+:root {
+  --ink: #151514;
+  --muted: #848484;
+  --grid-line: #ebebeb;
+  --dash: #7f7f7f;
+  --tag-dot: #acaaa6;
+  --card-bg: #eaeaea;
+  --card-bg-alt: #e3e3e3;
+  --menu-bg: #151514;
+  --menu-h: 64px;
+  --font: "Geologica", "Montserrat", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 300;
+  font-variation-settings: "CRSV" 0, "SHRP" 0;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+p, h1, h2, h3 { margin: 0; font: inherit; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------
+   Размер клетки. Контейнер-запросы: 100cqw = ширина страницы без
+   полосы прокрутки, поэтому доска не «уезжает» под скроллбар.
+   --------------------------------------------------------------------- */
+.page {
+  container-type: inline-size;
+  overflow-x: clip; /* разлетающиеся точки не дают горизонтальный скролл */
+  padding-bottom: calc(var(--menu-h) + 40px + env(safe-area-inset-bottom, 0px));
+}
+
+.board {
+  --cols: 16;
+  --gutter: 48px;
+  --cmax: 84px;
+  --c: min(var(--cmax), (100cqw - 2 * var(--gutter)) / var(--cols));
+  --px: calc(var(--c) / 84);
+  position: relative;
+  width: calc(var(--c) * var(--cols));
+  margin: 0 auto;
+}
+
+/* Клетка — целое число пикселей: линии сетки и края карточек
+   не размываются при дробном масштабе. */
+@supports (width: round(down, 10.5px, 1px)) {
+  .board { --c: round(down, min(var(--cmax), (100cqw - 2 * var(--gutter)) / var(--cols)), 1px); }
+}
+
+/* Пунктирная рамка доски (штрих 4 / пробел 4, как в макете). */
+.board::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, var(--dash) 0 4px, transparent 4px 8px) left top / 1px 100% no-repeat,
+    repeating-linear-gradient(to bottom, var(--dash) 0 4px, transparent 4px 8px) right top / 1px 100% no-repeat,
+    repeating-linear-gradient(to right, var(--dash) 0 4px, transparent 4px 8px) left bottom / 100% 1px no-repeat;
+}
+
+/* Секции с линиями сетки. Вертикальные линии — справа от границы
+   колонки (как в макете: линия x = 84, карточка с x = 85),
+   горизонтальные — сразу над границей ряда (карточка начинается
+   ровно на ряду и заканчивается на 1 px раньше следующей линии). */
+.gridded {
+  position: relative;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, transparent calc(var(--c) - 1px), var(--grid-line) calc(var(--c) - 1px));
+  background-size: var(--c) var(--c);
+  background-position: 0 0, 0 0;
+}
+
+/* ---------------------------------------------------------------------
+   Шапка
+   --------------------------------------------------------------------- */
+.site-header {
+  /* Шапка прибита к верху экрана: липнет внутри доски,
+     поэтому всю страницу остаётся над контентом. */
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: calc(74 * var(--px));
+  padding: 0 var(--c);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* пунктир снизу и по бокам, сверху рамки нет */
+  background:
+    repeating-linear-gradient(to right, var(--dash) 0 4px, transparent 4px 8px) left bottom / 100% 1px no-repeat,
+    repeating-linear-gradient(to bottom, var(--dash) 0 4px, transparent 4px 8px) left top / 1px 100% no-repeat,
+    repeating-linear-gradient(to bottom, var(--dash) 0 4px, transparent 4px 8px) right top / 1px 100% no-repeat,
+    #fff;
+}
+
+.site-header__name {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--px));
+  font-weight: 400;
+  font-size: calc(16 * var(--px));
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.site-header__avatar {
+  width: calc(32 * var(--px));
+  height: calc(32 * var(--px));
+  border-radius: 99px;
+  object-fit: cover;
+}
+
+.site-header__nav {
+  display: flex;
+  align-items: center;
+  gap: calc(57 * var(--px));
+}
+
+.icon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(8 * var(--px));
+  font-weight: 400;
+  font-size: calc(16 * var(--px));
+  line-height: 1.5;
+  white-space: nowrap;
+  transition: opacity .2s ease;
+}
+
+.icon-link img {
+  width: calc(24 * var(--px));
+  height: calc(24 * var(--px));
+  flex: none;
+}
+
+.icon-link:hover { opacity: .6; }
+.icon-link:focus-visible,
+.card-link:focus-visible,
+.bottom-menu a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* ---------------------------------------------------------------------
+   Первый экран — 17 рядов. Низ шапки (y = 74) совпадает
+   с первой линией сетки.
+   --------------------------------------------------------------------- */
+.hero {
+  height: calc(17 * var(--c));
+}
+
+.hero > * { position: absolute; }
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(8 * var(--px)) calc(4 * var(--px));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: calc(16 * var(--px));
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.tags li { display: contents; }
+
+.tags li + li::before {
+  content: "";
+  width: calc(16 * var(--px));
+  height: calc(16 * var(--px));
+  background: radial-gradient(circle, var(--tag-dot) 0 calc(2 * var(--px)), transparent calc(2 * var(--px) + .5px));
+}
+
+.hero__tags--left  { left: var(--c); top: calc(56 * var(--px)); }
+.hero__tags--right { right: var(--c); top: calc(56 * var(--px)); justify-content: flex-end; }
+
+.hero__portrait {
+  left: calc(359 * var(--px));
+  top: calc(121 * var(--px));
+  width: calc(626 * var(--px));
+  height: calc(834 * var(--px));
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero__portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Живой портрет (stipple-portrait.js): холст на 22 % шире рамки
+   с каждой стороны — точкам есть куда разлетаться. Пока он не готов
+   (или без WebGL), виден обычный SVG. */
+.stipple-canvas {
+  position: absolute;
+  left: -22%;
+  top: -22%;
+  width: 144%;
+  height: 144%;
+  pointer-events: none;
+}
+
+.hero__portrait.is-live img { visibility: hidden; }
+
+.display {
+  font-weight: 300;
+  font-size: calc(72 * var(--px));
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.hero__role--ux {
+  right: var(--c);
+  top: calc(275 * var(--px));
+  text-align: right;
+}
+
+.hero__role--product {
+  left: var(--c);
+  top: calc(947 * var(--px));
+}
+
+.hero__lead {
+  left: calc(674 * var(--px));
+  top: calc(1196.88 * var(--px));
+  width: calc(501 * var(--px));
+  font-weight: 400;
+  font-size: calc(20 * var(--px));
+  line-height: 1.4;
+  z-index: 2;
+}
+
+/* Видео-превью: 2 × 2 клетки у правого края, пунктирная рамка. */
+.hero__video {
+  left: calc(14 * var(--c));
+  top: calc(9 * var(--c) - 1px);
+  width: calc(2 * var(--c));
+  height: calc(2 * var(--c) + 1px);
+  z-index: 2;
+  background:
+    repeating-linear-gradient(to right, var(--dash) 0 4px, transparent 4px 8px) left top / 100% 1px no-repeat,
+    repeating-linear-gradient(to right, var(--dash) 0 4px, transparent 4px 8px) left bottom / 100% 1px no-repeat,
+    repeating-linear-gradient(to bottom, var(--dash) 0 4px, transparent 4px 8px) left top / 1px 100% no-repeat,
+    repeating-linear-gradient(to bottom, var(--dash) 0 4px, transparent 4px 8px) right top / 1px 100% no-repeat,
+    #fff;
+}
+
+.hero__video-thumb {
+  position: absolute;
+  left: 9.58%;
+  top: 10.78%;
+  width: 80.24%;
+  height: 79.04%;
+  object-fit: cover;
+  filter: brightness(.8); /* = чёрная плашка 20 % поверх фото, как в макете */
+}
+
+.hero__video-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  /* треугольник 18.19 × 15.75 с тенью (холст SVG 26.19 × 23.75, треугольник
+     вверху по центру), повёрнут на 90° вокруг центра треугольника */
+  width: calc(26.1865 * var(--px));
+  height: auto;
+  margin: calc(-7.875 * var(--px)) 0 0 calc(-13.093 * var(--px) + .5px);
+  transform-origin: 50% 33.16%;
+  rotate: 90deg;
+}
+
+/* ---------------------------------------------------------------------
+   Проекты — 26 рядов. Верхняя граница — пунктирная «линия отреза»
+   с ножницами (линия y = 1510 в макете).
+   --------------------------------------------------------------------- */
+.hero,
+.projects { scroll-margin-top: calc(74 * var(--px)); }
+
+.projects {
+  height: calc(26 * var(--c));
+}
+
+.projects::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 1px;
+  z-index: 3;
+  /* фаза штриха как в макете: 0–2, 6–10, 14–18 … */
+  background: repeating-linear-gradient(to right, var(--dash) 0 2px, transparent 2px 6px, var(--dash) 6px 8px);
+}
+
+.projects__cut {
+  position: absolute;
+  left: var(--c);
+  top: calc(-17 * var(--px));
+  width: calc(24 * var(--px));
+  height: calc(24 * var(--px));
+  z-index: 4;
+  background: #fff;
+}
+
+.projects__cut img {
+  position: absolute;
+  left: 6.24%;
+  top: 12.49%;
+  width: 89.28%;
+  height: 75.02%;
+}
+
+.projects__title {
+  position: absolute;
+  left: var(--c);
+  top: var(--c);
+  height: var(--c);
+  display: flex;
+  align-items: flex-end;
+  font-size: calc(48 * var(--px));
+  line-height: calc(52 / 48);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Проект = ряд с названием + карточка под ним.
+   --x/--y — колонка и ряд карточки, --w/--h — её размер в клетках. */
+.project {
+  position: absolute;
+  left: calc(var(--x) * var(--c) + 1px);
+  top: calc((var(--y) - 1) * var(--c));
+  width: calc(var(--w) * var(--c) - 1px);
+  height: calc((var(--h) + 1) * var(--c) - 1px);
+  display: grid;
+  grid-template-rows: var(--c) 1fr;
+}
+
+.project__name {
+  align-self: end;
+  padding-bottom: calc(16 * var(--px));
+  font-size: calc(16 * var(--px));
+  line-height: 1.5;
+  color: #000;
+}
+
+.card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--card-bg);
+}
+
+.card--alt { background: var(--card-bg-alt); }
+
+.card__shot {
+  position: absolute;
+  left: calc(var(--ix) * var(--px));
+  top: calc(var(--iy) * var(--px));
+  width: calc(var(--iw) * var(--px));
+  height: auto;
+  transition: transform .5s cubic-bezier(.2, .7, .2, 1);
+}
+
+.card__arrow {
+  position: absolute;
+  top: calc(16 * var(--px));
+  right: calc(16 * var(--px));
+  width: calc(32 * var(--px));
+  height: calc(32 * var(--px));
+  transition: transform .3s ease;
+}
+
+.card__tags {
+  position: absolute;
+  left: calc(20 * var(--px));
+  right: calc(20 * var(--px));
+  bottom: calc(16 * var(--px));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 calc(8 * var(--px));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: max(11px, calc(14 * var(--px)));
+  line-height: calc(20 / 14);
+  white-space: nowrap;
+}
+
+.card__tags li { display: contents; }
+
+.card__tags li + li::before {
+  content: "";
+  width: calc(4 * var(--px));
+  height: calc(20.364 * var(--px));
+  background: url("assets/v2/tag-dot.svg") center / 100% 100% no-repeat;
+}
+
+.card-link:hover .card__shot { transform: scale(1.015); }
+.card-link:hover .card__arrow { transform: rotate(45deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .card__shot,
+  .card__arrow { transition: none; }
+}
+
+/* ---------------------------------------------------------------------
+   Тёмное меню — прибито к низу экрана
+   --------------------------------------------------------------------- */
+.bottom-menu {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 50;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: var(--menu-h);
+  padding: 8px 15px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: var(--menu-bg);
+  filter: drop-shadow(0 2px 8px rgba(51, 50, 49, .12));
+}
+
+.bottom-menu a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  color: #fff;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 24px;
+  white-space: nowrap;
+  transition: opacity .2s ease;
+}
+
+.bottom-menu a:hover { opacity: .7; }
+.bottom-menu a:focus-visible { outline-color: #fff; outline-offset: -2px; }
+
+.bottom-menu img { width: 24px; height: 24px; flex: none; }
+
+/* =====================================================================
+   Планшет и телефон: та же сетка, но 8 или 4 колонки, и блоки
+   раскладываются гридом по клеткам (без масштабирования шрифтов).
+   ===================================================================== */
+@container (max-width: 1023.98px) {
+  .board {
+    --cols: 8;
+    --gutter: 24px;
+    --cmax: 120px;
+    --px: 1px;
+  }
+
+  .hero,
+  .projects { scroll-margin-top: var(--c); }
+
+  .site-header {
+    height: var(--c);
+    padding: 0 16px;
+  }
+
+  .site-header__name { font-size: 16px; gap: 10px; }
+  .site-header__avatar { width: 32px; height: 32px; }
+  .site-header__nav { gap: 24px; }
+  .icon-link { font-size: 16px; gap: 8px; }
+  .icon-link img { width: 24px; height: 24px; }
+
+  .hero,
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), var(--c));
+    grid-auto-rows: var(--c);
+  }
+
+  .hero {
+    height: auto;
+    margin-top: 0;
+    grid-template-rows: repeat(13, var(--c));
+  }
+
+  .hero > * { position: relative; inset: auto; }
+
+  .tags { font-size: 16px; gap: 4px; }
+  .tags li + li::before { width: 16px; height: 16px; background: radial-gradient(circle, var(--tag-dot) 0 2px, transparent 2.5px); }
+
+  .hero__tags--left  { grid-area: 1 / 1 / 2 / -1; align-self: end; padding: 0 0 6px 16px; }
+  .hero__tags--right { grid-area: 2 / 1 / 3 / -1; align-self: end; justify-content: flex-start; padding: 0 0 6px 16px; }
+
+  .hero__portrait {
+    grid-area: 3 / 2 / 9 / -2;
+    width: auto;
+    height: auto;
+  }
+
+  .display { font-size: 52px; }
+  .hero__role--ux      { grid-area: 3 / 1 / 5 / -1; justify-self: end; align-self: center; padding-right: 16px; }
+  .hero__role--product { grid-area: 8 / 1 / 10 / -1; justify-self: start; align-self: center; padding-left: 16px; }
+
+  .hero__video {
+    grid-area: 8 / -3 / 10 / -1;
+    width: auto;
+    height: auto;
+    margin: -1px 0 0 0;
+  }
+
+  .hero__video-play { width: 26.1865px; margin: -7.875px 0 0 -12.6px; }
+
+  .hero__lead {
+    grid-area: 10 / 1 / 13 / -1;
+    width: auto;
+    align-self: center;
+    padding: 0 16px;
+    font-size: 18px;
+  }
+
+  .projects {
+    height: auto;
+    padding-bottom: calc(2 * var(--c));
+  }
+
+  .projects__cut { left: 16px; top: -12px; width: 24px; height: 24px; }
+
+  .projects__title {
+    position: relative;
+    inset: auto;
+    height: auto;
+    grid-area: 2 / 1 / 3 / -1;
+    align-self: end;
+    padding: 0 0 0 16px;
+    font-size: 40px;
+    line-height: 1.1;
+  }
+
+  .project {
+    position: relative;
+    inset: auto;
+    width: calc(100% - 1px);
+    height: calc(100% - 1px);
+    margin-left: 1px;
+    grid-column: span 4;
+    grid-row: span var(--rm);
+  }
+
+  .project__name { padding: 0 12px 12px; font-size: 16px; }
+
+  /* На узких экранах кадр вписывается в карточку целиком:
+     сверху место под стрелку, снизу — под теги. */
+  .card__shot {
+    left: 16px;
+    right: 16px;
+    top: 56px;
+    bottom: 16px;
+    width: calc(100% - 32px);
+    height: calc(100% - 72px);
+    object-fit: contain;
+  }
+
+  .card:has(.card__tags) .card__shot { bottom: 52px; height: calc(100% - 108px); }
+
+  .card__arrow { top: 16px; right: 16px; width: 32px; height: 32px; }
+
+  .card__tags { left: 16px; right: 16px; bottom: 14px; font-size: 14px; gap: 0 8px; }
+  .card__tags li + li::before { width: 4px; height: 20.364px; }
+}
+
+/* Телефон: 4 колонки, проекты по одному в ряд. */
+@container (max-width: 599.98px) {
+  .board { --cols: 4; --gutter: 12px; }
+
+  .site-header { padding: 0 12px; }
+  .site-header__name { font-size: 16px; gap: 8px; }
+  .site-header__nav { gap: 16px; }
+  .icon-link span { display: none; }
+
+  .hero { grid-template-rows: repeat(15, var(--c)); }
+
+  .tags { font-size: 15px; line-height: 20px; gap: 2px; white-space: normal; }
+  .hero__tags--left,
+  .hero__tags--right { padding: 0 8px 8px 12px; }
+
+  .hero__portrait { grid-area: 3 / 1 / 9 / -1; }
+
+  .display { font-size: clamp(34px, 11.5cqw, 46px); }
+  .hero__role--ux { padding-right: 12px; }
+  .hero__role--product { grid-area: 8 / 1 / 10 / -1; padding-left: 12px; }
+
+  .hero__video { grid-area: 10 / -3 / 12 / -1; }
+
+  .hero__lead { grid-area: 12 / 1 / 15 / -1; padding: 0 12px; font-size: 16px; line-height: 1.5; }
+
+  .projects__cut { left: 12px; }
+  .projects__title { padding-left: 12px; font-size: 34px; }
+
+  .project { grid-column: 1 / -1; grid-row: span var(--rs); }
+
+  .page { padding-bottom: calc(64px + 24px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* Меню лежит вне контейнера .page, поэтому для него — обычный media-запрос. */
+@media (max-width: 599.98px) {
+  .bottom-menu {
+    left: 0;
+    right: 0;
+    translate: none;
+    gap: 0;
+    min-height: 64px;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .bottom-menu a {
+    flex: 1 1 0;
+    justify-content: center;
+    padding: 10px 4px;
+    gap: 6px;
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .bottom-menu img { width: 20px; height: 20px; }
+}

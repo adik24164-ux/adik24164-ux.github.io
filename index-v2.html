@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Анастасия Вискунова — UX/UI и продуктовый дизайнер</title>
+<meta name="description" content="UX/UI и продуктовый дизайнер. 6+ лет проектирования сложных цифровых продуктов: B2B, B2C, B2E, Enterprise Software, Fintech.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="index-v2.css">
+</head>
+<body>
+
+<div class="page">
+  <div class="board">
+
+    <header class="site-header">
+      <a href="index-v2.html" class="site-header__name">
+        <img class="site-header__avatar" src="assets/v2/avatar.webp" alt="" width="32" height="32">
+        Анастасия Вискунова
+      </a>
+      <nav class="site-header__nav" aria-label="Документы и связь">
+        <a href="resume.html" class="icon-link">
+          <img src="assets/v2/icon-resume.svg" alt="" width="24" height="24">
+          <span>Резюме</span>
+        </a>
+        <a href="https://t.me/A_Kid87" class="icon-link" target="_blank" rel="noopener">
+          <img src="assets/v2/icon-telegram.svg" alt="" width="24" height="24">
+          <span>Телеграм</span>
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Первый экран: 17 рядов сетки -->
+      <section class="hero gridded" id="about" aria-label="Обо мне">
+        <ul class="tags hero__tags--left" aria-label="Типы продуктов">
+          <li>B2B</li><li>B2C</li><li>B2E</li><li>Mobile App</li><li>Web</li>
+        </ul>
+        <ul class="tags hero__tags--right" aria-label="Специализация">
+          <li>UI Architecture</li><li>Fintech</li><li>6 лет</li><li>Enterprise Software</li>
+        </ul>
+
+        <div class="hero__portrait" data-stipple>
+          <img src="assets/hero/bas-relief-stipple.svg" alt="" width="486" height="648" decoding="async">
+        </div>
+
+        <h1 class="display hero__role--ux">UX/UI<br>designer<span class="visually-hidden"> и </span></h1>
+        <p class="display hero__role--product" aria-hidden="true">Product<br>designer</p>
+
+        <div class="hero__video" role="img" aria-label="Видеовизитка">
+          <img class="hero__video-thumb" src="assets/v2/video-thumb.webp" alt="" width="134" height="132">
+          <img class="hero__video-play" src="assets/v2/icon-play.svg" alt="" width="26" height="24">
+        </div>
+
+        <p class="hero__lead">6+лет проектирования сложных цифровых продуктов в условиях ограниченности ресурсов и жестких дедлайнов: быстрое прототипирование и коридорки, насмотренность и собственная экспертиза.</p>
+      </section>
+
+      <!-- Проекты: 26 рядов. Карточки стоят в клетках:
+           --x/--y — колонка/ряд карточки, --w/--h — размер в клетках (десктоп),
+           --rm — рядов вместе с названием на планшете, --rs — на телефоне,
+           --ix/--iy/--iw — где лежит кадр с мокапом (px макета). -->
+      <section class="projects gridded" id="projects" aria-labelledby="projects-title">
+        <span class="projects__cut" aria-hidden="true"><img src="assets/v2/icon-scissors.svg" alt="" width="21" height="18"></span>
+        <h2 class="projects__title" id="projects-title">Проекты</h2>
+
+        <article class="project" style="--x:1; --y:3; --w:8; --h:7; --rm:6; --rs:5;">
+          <h3 class="project__name">Корпоративный портал вместо Bitrix24</h3>
+          <a class="card card-link" href="project-corporate-portal.html" aria-label="Кейс: корпоративный портал вместо Bitrix24">
+            <img class="card__shot" style="--ix:15.33; --iy:97; --iw:629;" src="assets/v2/card-1.webp" alt="Корпоративный портал на iPad и iPhone" width="1887" height="1356" loading="lazy" decoding="async">
+            <img class="card__arrow" src="assets/v2/card-arrow.svg" alt="" width="32" height="32">
+            <ul class="card__tags">
+              <li>Enterprise Software</li><li>Desktop</li><li>Mobile App</li><li>B2E</li><li>MVP</li><li>Lowcode</li>
+            </ul>
+          </a>
+        </article>
+
+        <article class="project" style="--x:10; --y:3; --w:5; --h:6; --rm:6; --rs:6;">
+          <h3 class="project__name">Улучшение первой сессии в мобильном ЭДО</h3>
+          <a class="card card-link" href="project-edo-onboarding.html" aria-label="Кейс: улучшение первой сессии в мобильном ЭДО">
+            <img class="card__shot" style="--ix:21; --iy:71.33; --iw:378.67;" src="assets/v2/card-2.webp" alt="Экраны онбординга мобильного ЭДО" width="1136" height="1099" loading="lazy" decoding="async">
+            <img class="card__arrow" src="assets/v2/card-arrow.svg" alt="" width="32" height="32">
+            <ul class="card__tags">
+              <li>Enterprise Software</li><li>Mobile App</li><li>B2B</li><li>B2C</li><li>CJM</li>
+            </ul>
+          </a>
+        </article>
+
+        <article class="project" style="--x:1; --y:11; --w:6; --h:7; --rm:6; --rs:6;">
+          <h3 class="project__name">Потоковое подписание документов</h3>
+          <a class="card card-link" href="project-streaming-signing.html" aria-label="Кейс: потоковое подписание документов">
+            <img class="card__shot" style="--ix:27.67; --iy:84; --iw:448;" src="assets/v2/card-3.webp" alt="Экраны потокового подписания документов" width="1344" height="1303" loading="lazy" decoding="async">
+            <img class="card__arrow" src="assets/v2/card-arrow.svg" alt="" width="32" height="32">
+            <ul class="card__tags">
+              <li>Enterprise Software</li><li>Mobile App</li><li>ЭДО</li><li>B2B</li><li>B2C</li><li>UX-test</li>
+            </ul>
+          </a>
+        </article>
+
+        <article class="project" style="--x:8; --y:11; --w:7; --h:6; --rm:6; --rs:5;">
+          <h3 class="project__name">Молодежный маркетплейс</h3>
+          <div class="card card--alt">
+            <img class="card__shot" style="--ix:89.33; --iy:59.67; --iw:408.34;" src="assets/v2/card-4.webp" alt="Главная и карточка товара молодежного маркетплейса" width="1225" height="1152" loading="lazy" decoding="async">
+            <img class="card__arrow" src="assets/v2/card-arrow.svg" alt="" width="32" height="32">
+          </div>
+        </article>
+
+        <article class="project" style="--x:1; --y:19; --w:8; --h:5; --rm:5; --rs:4;">
+          <h3 class="project__name">Приложение дорожной карты «Подорожник» г.&nbsp;Санкт-Петербург</h3>
+          <div class="card">
+            <img class="card__shot" style="--ix:61.67; --iy:37.33; --iw:548;" src="assets/v2/card-5.webp" alt="Экраны приложения «Подорожник»: онбординг, билеты и карты, билет с QR-кодом" width="1644" height="1043" loading="lazy" decoding="async">
+            <img class="card__arrow" src="assets/v2/card-arrow.svg" alt="" width="32" height="32">
+          </div>
+        </article>
+
+        <article class="project" style="--x:10; --y:19; --w:5; --h:4; --rm:5; --rs:5;">
+          <h3 class="project__name">CRM-система Abanking</h3>
+          <div class="card card--alt">
+            <img class="card__shot" style="--ix:24.33; --iy:56.67; --iw:370;" src="assets/v2/card-6.webp" alt="Главная CRM-системы Abanking на MacBook" width="1110" height="746" loading="lazy" decoding="async">
+            <img class="card__arrow" src="assets/v2/card-arrow.svg" alt="" width="32" height="32">
+          </div>
+        </article>
+      </section>
+    </main>
+
+  </div>
+</div>
+
+<nav class="bottom-menu" aria-label="Разделы">
+  <a href="#projects"><img src="assets/v2/icon-projects.svg" alt="" width="24" height="24">Проекты</a>
+  <a href="#about"><img src="assets/v2/icon-about.svg" alt="" width="24" height="24">Обо мне</a>
+  <a href="https://t.me/A_Kid87" target="_blank" rel="noopener"><img src="assets/v2/icon-contacts.svg" alt="" width="24" height="24">Контакты</a>
+</nav>
+
+<!-- Живой портрет: точки пуантели как частицы (WebGL). Без JS/WebGL остаётся SVG. -->
+<script src="assets/hero/bas-relief-points.js" defer></script>
+<script src="stipple-portrait.js" defer></script>
+
+</body>
+</html>
