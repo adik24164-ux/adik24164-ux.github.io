@@ -191,16 +191,8 @@ ul { list-style: none; }
   gap: calc(57 * var(--px));
 }
 
-/* Десктоп: меню начинается с 7-й колонки — на одной линии с тегами первого экрана (x = 730). */
-@container (min-width: 1024px) {
-  .site-header {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--g);
-  }
-  .site-header__name { grid-column: 1 / 7; justify-self: start; }
-  .site-header__nav  { grid-column: 7 / 13; }
-}
+/* Меню прижато к правому полю (как в макете с сеткой 8 колонок): имя слева, ссылки справа,
+   между ссылками 57 px макета — это даёт .site-header (flex, space-between). */
 
 /* Ссылки меню: при наведении снизу проявляется тонкая линия — такая же,
    как рамка карточки кейса (1 px, --line); заполняется слева направо,
@@ -239,28 +231,47 @@ a:focus-visible {
 }
 
 /* ---------------------------------------------------------------------
-   Первый экран: от низа шапки (y = 64) до y = 1150 макета.
-   Координаты блоков — из Figma, x — от левого края контентной области.
+   Первый экран (сетка 8 колонок: поля 48, колонка 147, межколонник 24).
+   Портрет — слева; справа, с 6-й колонки, один блок: видеовизитка,
+   заголовок, теги, описание. x — от левого края контентной области.
    --------------------------------------------------------------------- */
 .hero {
   position: relative;
-  height: calc(978 * var(--px));    /* до заголовка «Проекты» (y = 1042) */
+  height: calc(1005 * var(--px));   /* до заголовка «Проекты» (y = 1069 макета) */
   scroll-margin-top: calc(64 * var(--px));
 }
 
 .hero > * { position: absolute; }
 
-.hero__facts {
-  left: calc(730 * var(--px));
-  top: calc(88 * var(--px));         /* y = 152 макета */
-  width: calc(662 * var(--px));
+/* правая колонка: колонки 6–8 (x = 903, ширина 489) */
+.hero__side {
+  left: calc(903 * var(--px));
+  top: calc(353 * var(--px));           /* y = 417 макета */
+  width: calc(489 * var(--px));
+  z-index: 2;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: calc(40 * var(--px));
+}
+
+/* заголовок + теги: 12 px между ними */
+.hero__head {
+  display: flex;
+  flex-direction: column;
+  gap: calc(12 * var(--px));
+}
+
+/* группы тегов потоком с переносом, между группами и строками 8 px */
+.hero__facts {
+  display: flex;
+  flex-wrap: wrap;
   gap: calc(8 * var(--px));
   color: var(--muted);
   font-size: max(13px, calc(16 * var(--px)));
   line-height: 1.5;
 }
+
 
 .tags {
   display: flex;
@@ -281,10 +292,10 @@ a:focus-visible {
 }
 
 .hero__portrait {
-  left: calc(89 * var(--px));
-  top: calc(50 * var(--px));           /* y = 114 макета */
-  width: calc(643 * var(--px));
-  height: calc(856 * var(--px));
+  left: calc(133 * var(--px));
+  top: calc(6 * var(--px));            /* y = 70 макета */
+  width: calc(693 * var(--px));
+  height: calc(923 * var(--px));
   z-index: 1;
   pointer-events: none;
 }
@@ -310,11 +321,10 @@ a:focus-visible {
 .hero__portrait.is-live img { visibility: hidden; }
 
 .hero__video {
-  left: calc(844 * var(--px));
-  top: calc(328 * var(--px));          /* y = 392 макета */
-  width: calc(208 * var(--px));
+  position: relative;
+  flex: none;
+  width: max(120px, calc(147 * var(--px)));   /* одна колонка сетки */
   aspect-ratio: 1;
-  z-index: 2;
   overflow: hidden;
   background: #7a7a7a;
   /* сброс стилей кнопки */
@@ -369,12 +379,9 @@ a:focus-visible {
   .hero__video-label img { transition: none; }
 }
 
-/* Блок «Product designer» + описание (x = 844, y = 640 макета — 40 px под видео) */
+/* Заголовок с тегами и описание — 40 px под видео, между собой 20 px */
 .hero__intro {
-  left: calc(844 * var(--px));
-  top: calc(576 * var(--px));
-  width: calc(435 * var(--px));
-  z-index: 2;
+  align-self: stretch;
   display: flex;
   flex-direction: column;
   gap: calc(20 * var(--px));
@@ -390,7 +397,7 @@ a:focus-visible {
 /* Заголовок сменяется «Product designer» ↔ «UX/UI designer» эффектом
    scramble (index-v3.js): каждая буква перебирает случайные знаки и
    встаёт на место слева направо. Неустановленные буквы — серые. */
-.scramble { display: block; min-height: calc(2em * 38 / 34); }
+.scramble { display: block; min-height: calc(1em * 38 / 34); }
 .scramble .c { color: #b1b1b1; }
 .scramble .c.ok { color: var(--ink); }
 
@@ -405,7 +412,7 @@ a:focus-visible {
 }
 
 .lead {
-  color: var(--muted);
+  color: var(--ink);                    /* в новом макете описание и фраза тёмные */
   font-weight: 200;
   font-style: oblique 12deg;
   font-variation-settings: "CRSV" 1, "SHRP" 0;
@@ -448,34 +455,36 @@ a:focus-visible {
 
 .concepts__grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--g);
+  grid-template-columns: repeat(8, minmax(0, 1fr));   /* сетка 8 колонок, как у проектов */
+  column-gap: calc(24 * var(--px));
+  row-gap: calc(20 * var(--px));
 }
 
-/* Проекты — ширины из макета (контент 1344 px):
-   ряд 1: карточка 772 | 24 | карточка 548;
-   ряд 2: отступ 226 | цитата 321 | 24 | карточка 773. */
+/* Проекты — сетка 8 колонок (колонка 147, межколонник 24):
+   ряд 1: карточка (кол. 1–4) | карточка (кол. 5–8);
+   ряд 2: карточка (кол. 1–4) | фраза с 6-й колонки, 100 px от верха ряда. */
 .projects__grid {
   display: grid;
-  grid-template-columns: 226fr 321fr 24fr 201fr 24fr 548fr;
-  column-gap: 0;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  column-gap: calc(24 * var(--px));
   row-gap: calc(40 * var(--px));
 }
 
 .project--1 { grid-column: 1 / 5; grid-row: 1; }
-.project--2 { grid-column: 6 / 7; grid-row: 1; }
-.project--3 { grid-column: 4 / 7; grid-row: 2; }
+.project--2 { grid-column: 5 / 9; grid-row: 1; }
+.project--3 { grid-column: 1 / 5; grid-row: 2; }
 
 .projects__quote {
-  grid-column: 2 / 3;
+  grid-column: 6 / 9;
   grid-row: 2;
   align-self: start;
-  margin: calc(76 * var(--px)) 0 0;    /* как в макете: 76 px от верха ряда */
+  max-width: calc(321 * var(--px));
+  margin: calc(100 * var(--px)) 0 0;
 }
 
-.concept--1 { grid-column: 1 / 6; }
-.concept--2 { grid-column: 6 / 13; }
-.concept--3 { grid-column: 1 / 13; }
+.concept--1 { grid-column: 1 / 5; }
+.concept--2 { grid-column: 5 / 9; }
+.concept--3 { grid-column: 1 / 9; }
 .concept.concept--3 { background: #2a2a2a; } /* тёмная карточка Abanking, как в макете */
 
 /* ---------------------------------------------------------------------
@@ -621,9 +630,9 @@ a:focus-visible {
    Опыт работы: список-аккордеон (<details>), строки разделены линиями.
    Строка: логотип в боксе 48 × 48 с рамкой | название + роль | годы | шеврон.
    --------------------------------------------------------------------- */
-/* блок уже контента: 888 px макета по центру (по 228 px с каждой стороны) */
+/* блок уже контента: 829 px макета, прижат к левому полю */
 .experience {
-  padding: calc(64 * var(--px)) calc(var(--m) + 228 * var(--px)) 0;
+  padding: calc(64 * var(--px)) calc(var(--m) + 515 * var(--px)) 0 var(--m);
   scroll-margin-top: calc(64 * var(--px));
 }
 
@@ -741,11 +750,12 @@ details[open] .exp__chevron { transform: rotate(180deg); }
 /* ---------------------------------------------------------------------
    Подвал
    --------------------------------------------------------------------- */
+/* сетка 8 колонок, как у всей страницы: текст — колонки 1–5, ссылки — с 6-й */
 .site-footer {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--g);
-  margin-top: calc(56 * var(--px));
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  column-gap: calc(24 * var(--px));
+  margin-top: calc(61 * var(--px));
   padding: calc(72 * var(--px)) var(--m) calc(67 * var(--px));
   font-size: 14px;
   line-height: 22px;
@@ -753,7 +763,7 @@ details[open] .exp__chevron { transform: rotate(180deg); }
 }
 
 .site-footer__about {
-  grid-column: 1 / 8;
+  grid-column: 1 / 6;
   display: flex;
   align-items: flex-start;
   gap: 20px;
@@ -770,7 +780,7 @@ details[open] .exp__chevron { transform: rotate(180deg); }
 .site-footer__copy { color: var(--copy); }
 
 .site-footer__links {
-  grid-column: 9 / 13;
+  grid-column: 6 / 9;
   display: flex;
   gap: 20px;
   white-space: nowrap;
@@ -804,12 +814,11 @@ details[open] .exp__chevron { transform: rotate(180deg); }
   .hero {
     height: auto;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-      "portrait portrait"
-      "facts    video"
-      "intro    intro";
-    gap: 32px var(--g);
+      "portrait"
+      "side";
+    gap: 32px;
     padding: 40px var(--m) 0;
     scroll-margin-top: 56px;
   }
@@ -820,15 +829,15 @@ details[open] .exp__chevron { transform: rotate(180deg); }
     grid-area: portrait;
     justify-self: center;
     width: min(100%, 520px);
-    aspect-ratio: 636 / 846;
+    aspect-ratio: 693 / 923;
   }
 
+  .hero__side { grid-area: side; max-width: 560px; gap: 32px; }
+  .hero__video { width: 160px; }
+
   .display { font-size: 34px; }
-  .hero__intro { grid-area: intro; max-width: 560px; gap: 20px; }
-
-  .hero__facts { grid-area: facts; gap: 8px; font-size: 15px; align-self: start; }
-
-  .hero__video { grid-area: video; width: 208px; justify-self: start; }
+  .hero__intro { gap: 20px; }
+  .hero__facts { gap: 8px; font-size: 15px; }
 
   .lead { font-size: 20px; }
 
@@ -843,12 +852,13 @@ details[open] .exp__chevron { transform: rotate(180deg); }
 
   .projects__grid,
   .concepts__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .projects__grid { gap: 32px var(--g); }
+  .projects__grid,
+  .concepts__grid { gap: 32px var(--g); }
 
   .project--1 { grid-column: 1; grid-row: 1; }
   .project--2 { grid-column: 2; grid-row: 1; }
-  .project--3 { grid-column: 2; grid-row: 2; }
-  .projects__quote { grid-column: 1; grid-row: 2; font-size: 19px; margin: 0; padding-right: 8px; }
+  .project--3 { grid-column: 1; grid-row: 2; }
+  .projects__quote { grid-column: 2; grid-row: 2; font-size: 19px; margin: 40px 0 0; max-width: none; padding-left: 8px; }
 
   .concept--1,
   .concept--2,
@@ -883,20 +893,13 @@ details[open] .exp__chevron { transform: rotate(180deg); }
   .site-header { height: 52px; gap: 16px; }
   .site-header__nav { gap: 16px; }
 
-  .hero {
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas:
-      "portrait portrait"
-      "intro    intro"
-      "video    facts";
-    gap: 20px 16px;
-    padding-top: 24px;
-  }
+  .hero { gap: 20px; padding-top: 24px; }
+  .hero__side { gap: 24px; }
 
   .hero__portrait { width: min(100%, 420px); }
 
   .display { font-size: clamp(28px, 9cqw, 34px); }
-  .hero__intro { gap: 16px; }
+  .hero__intro { gap: 20px; }
 
   .hero__video { width: 132px; }
   .hero__video-label { padding: 4px 8px 4px 10px; font-size: 13px; }
@@ -927,7 +930,7 @@ details[open] .exp__chevron { transform: rotate(180deg); }
   .project--3,
   .projects__quote { grid-column: 1; grid-row: auto; }
 
-  .projects__quote { padding: 16px 0 0; font-size: 18px; line-height: 26px; }
+  .projects__quote { order: 1; margin: 0; padding: 16px 0 0; font-size: 18px; line-height: 26px; }  /* после третьей карточки */
 
   .card { gap: 16px; }
   .concept__name { padding: 4px 16px 16px; }

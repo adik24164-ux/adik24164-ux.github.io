@@ -37,34 +37,38 @@
       <main>
         <!-- Первый экран -->
         <section class="hero" id="about" aria-label="Обо мне">
-          <div class="hero__facts">
-            <p class="hero__years">6 лет</p>
-            <ul class="tags" aria-label="Типы продуктов"><li>B2B</li><li>B2C</li><li>B2E</li></ul>
-            <ul class="tags" aria-label="Платформы"><li>Mobile App</li><li>Web</li></ul>
-            <ul class="tags" aria-label="Специализация"><li>Enterprise Software</li><li>UI Architecture</li><li>Fintech</li></ul>
-          </div>
-
           <div class="hero__portrait" data-stipple data-stipple-fx="sand">
             <img src="assets/hero/bas-relief-stipple.svg" alt="" width="486" height="648" decoding="async">
           </div>
 
-          <!-- Видеовизитка: по клику откроется видео (подключим, когда будет ролик) -->
-          <button class="hero__video" type="button" aria-label="Смотреть видеовизитку" data-video="">
-            <img class="hero__video-photo" src="assets/v3/video-photo.webp" alt="" width="624" height="624">
-            <span class="hero__video-label" aria-hidden="true">Смотреть <img src="assets/v3/icon-arrow-right.svg" alt="" width="16" height="16"></span>
-          </button>
+          <!-- Правая колонка (колонки 6–8 сетки): видеовизитка, заголовок, теги, описание — одним блоком -->
+          <div class="hero__side">
+            <!-- Видеовизитка: по клику откроется видео (подключим, когда будет ролик) -->
+            <button class="hero__video" type="button" aria-label="Смотреть видеовизитку" data-video="">
+              <img class="hero__video-photo" src="assets/v3/video-photo.webp" alt="" width="624" height="624">
+              <span class="hero__video-label" aria-hidden="true">Смотреть <img src="assets/v3/icon-arrow-right.svg" alt="" width="16" height="16"></span>
+            </button>
 
-          <div class="hero__intro">
-            <!-- Видимый заголовок сменяется эффектом scramble (index-v3.js); для экранных дикторов — полный текст. -->
-            <h1 class="display">
-              <span class="visually-hidden">Анастасия Вискунова — Product designer и UX/UI designer</span>
-              <span class="scramble" data-scramble="Product|designer;UX/UI|designer" aria-hidden="true">Product<br>designer</span>
-            </h1>
-            <p class="lead" data-split-lines>6+лет проектирования сложных цифровых продуктов в&nbsp;условиях ограниченности ресурсов и&nbsp;жестких дедлайнов: быстрое прототипирование и&nbsp;«коридорки», насмотренность и&nbsp;собственная экспертиза</p>
+            <div class="hero__intro">
+              <!-- Видимый заголовок сменяется эффектом scramble (index-v3.js); для экранных дикторов — полный текст. -->
+              <div class="hero__head">
+                <h1 class="display">
+                  <span class="visually-hidden">Анастасия Вискунова — Product designer и UX/UI designer</span>
+                  <span class="scramble" data-scramble="Product designer;UX/UI designer" aria-hidden="true">Product designer</span>
+                </h1>
+                <!-- группы тегов идут потоком и переносятся: B2B·B2C·B2E  Mobile App·Web / Enterprise Software·… -->
+                <div class="hero__facts">
+                  <ul class="tags" aria-label="Типы продуктов"><li>B2B</li><li>B2C</li><li>B2E</li></ul>
+                  <ul class="tags" aria-label="Платформы"><li>Mobile App</li><li>Web</li></ul>
+                  <ul class="tags" aria-label="Специализация"><li>Enterprise Software</li><li>UI Architecture</li><li>Fintech</li></ul>
+                </div>
+              </div>
+              <p class="lead" data-split-lines>6+лет проектирования сложных цифровых продуктов в&nbsp;условиях ограниченности ресурсов и&nbsp;жестких дедлайнов: быстрое прототипирование и&nbsp;«коридорки», насмотренность и&nbsp;собственная экспертиза</p>
+            </div>
           </div>
         </section>
 
-        <!-- Проекты: 12 колонок, карточка = 6 колонок -->
+        <!-- Проекты: сетка 8 колонок, карточка = 4 колонки -->
         <section class="section projects" id="projects" aria-labelledby="projects-title">
           <h2 class="section__title" id="projects-title">Проекты <span class="section__count" aria-label="(3 кейса)">3</span></h2>
 
@@ -80,7 +84,7 @@
                   </div>
                 </div>
                 <div class="card__body">
-                  <img class="shot" src="assets/v3/card1@2x.webp" srcset="assets/v3/card1@2x.webp 1544w, assets/v3/card1@3x.webp 2316w" sizes="(min-width: 1100px) 772px, (min-width: 600px) 50vw, 100vw" alt="Корпоративный портал на iPad и iPhone" width="2316" height="1671" loading="lazy" decoding="async">
+                  <img class="shot" src="assets/v3/card1@2x.webp" srcset="assets/v3/card1@2x.webp 1320w, assets/v3/card1@3x.webp 1980w" sizes="(min-width: 1100px) 660px, (min-width: 600px) 50vw, 100vw" alt="Корпоративный портал на iPad и iPhone" width="1980" height="1671" loading="lazy" decoding="async">
                 </div>
               </div>
             </article>
@@ -98,7 +102,7 @@
                   </ul>
                 </div>
                 <div class="card__body">
-                  <img class="shot" src="assets/v3/card2@2x.webp" srcset="assets/v3/card2@2x.webp 1096w, assets/v3/card2@3x.webp 1644w" sizes="(min-width: 1100px) 548px, (min-width: 600px) 50vw, 100vw" alt="Экраны онбординга мобильного ЭДО: видео лица и фото паспорта" width="1644" height="1671" loading="lazy" decoding="async">
+                  <img class="shot" src="assets/v3/card2@2x.webp" srcset="assets/v3/card2@2x.webp 1320w, assets/v3/card2@3x.webp 1980w" sizes="(min-width: 1100px) 660px, (min-width: 600px) 50vw, 100vw" alt="Экраны онбординга мобильного ЭДО: видео лица и фото паспорта" width="1980" height="1671" loading="lazy" decoding="async">
                 </div>
               </div>
             </article>
@@ -118,31 +122,31 @@
                   </ul>
                 </div>
                 <div class="card__body">
-                  <img class="shot" src="assets/v3/card3@2x.webp" srcset="assets/v3/card3@2x.webp 1546w, assets/v3/card3@3x.webp 2319w" sizes="(min-width: 1100px) 773px, (min-width: 600px) 50vw, 100vw" alt="Экраны потокового подписания документов" width="2319" height="1434" loading="lazy" decoding="async">
+                  <img class="shot" src="assets/v3/card3@2x.webp" srcset="assets/v3/card3@2x.webp 1320w, assets/v3/card3@3x.webp 1980w" sizes="(min-width: 1100px) 660px, (min-width: 600px) 50vw, 100vw" alt="Экраны потокового подписания документов" width="1980" height="1434" loading="lazy" decoding="async">
                 </div>
               </div>
             </article>
           </div>
         </section>
 
-        <!-- Концепции: 5 + 7 колонок, затем на всю ширину.
+        <!-- Концепции: 4 + 4 колонки, затем на всю ширину.
              Сцена — рендер карточки из макета без строки с подписью (размер в px макета). -->
         <section class="section concepts" id="concepts" aria-labelledby="concepts-title">
           <h2 class="section__title" id="concepts-title">Концепции <span class="section__count" aria-label="(3 концепции)">3</span></h2>
 
           <div class="concepts__grid">
             <figure class="concept concept--1">
-              <img class="shot" src="assets/v3/c1@2x.webp" srcset="assets/v3/c1@2x.webp 1092w, assets/v3/c1@3x.webp 1638w" sizes="(min-width: 1100px) 546px, (min-width: 600px) 92vw, 100vw" alt="Главная и карточка товара молодежного маркетплейса" width="1638" height="1362" loading="lazy" decoding="async">
+              <img class="shot" src="assets/v3/c1@2x.webp" srcset="assets/v3/c1@2x.webp 1320w, assets/v3/c1@3x.webp 1980w" sizes="(min-width: 1100px) 660px, (min-width: 600px) 92vw, 100vw" alt="Главная, карточка товара и лента молодежного маркетплейса" width="1980" height="1365" loading="lazy" decoding="async">
               <figcaption class="concept__name">Молодежный маркетплейс</figcaption>
             </figure>
 
             <figure class="concept concept--2">
-              <img class="shot" src="assets/v3/c2@2x.webp" srcset="assets/v3/c2@2x.webp 1546w, assets/v3/c2@3x.webp 2319w" sizes="(min-width: 1100px) 773px, (min-width: 600px) 92vw, 100vw" alt="Экраны приложения «Подорожник»: онбординг, билеты и карты, билет с QR-кодом, добавление билета" width="2319" height="1362" loading="lazy" decoding="async">
+              <img class="shot" src="assets/v3/c2@2x.webp" srcset="assets/v3/c2@2x.webp 1320w, assets/v3/c2@3x.webp 1980w" sizes="(min-width: 1100px) 660px, (min-width: 600px) 92vw, 100vw" alt="Экраны приложения «Подорожник»: онбординг, билеты и карты, билет с QR-кодом, добавление билета" width="1980" height="1365" loading="lazy" decoding="async">
               <figcaption class="concept__name">Приложение дорожной карты «Подорожник» г.&nbsp;Санкт-Петербург</figcaption>
             </figure>
 
             <figure class="concept concept--3">
-              <img class="shot" src="assets/v3/c3@2x.webp" srcset="assets/v3/c3@2x.webp 2684w, assets/v3/c3@3x.webp 4026w" sizes="(min-width: 1100px) 1342px, 100vw" alt="CRM-система Abanking на двух MacBook: главная и раздел коммуникаций" width="4026" height="1515" loading="lazy" decoding="async">
+              <img class="shot" src="assets/v3/c3@2x.webp" srcset="assets/v3/c3@2x.webp 2688w, assets/v3/c3@3x.webp 4032w" sizes="(min-width: 1100px) 1344px, 100vw" alt="CRM-система Abanking на двух MacBook: главная и раздел коммуникаций" width="4032" height="1518" loading="lazy" decoding="async">
               <figcaption class="concept__name">CRM-система Abanking</figcaption>
             </figure>
           </div>
@@ -217,7 +221,6 @@
           <ul>
             <li><a href="resume.html">Резюме</a></li>
             <li><span>LinkedIn</span></li>
-            <li><span>Dribbble</span></li>
           </ul>
           <ul>
             <li><a href="https://t.me/A_Kid87" target="_blank" rel="noopener">Telegram</a></li>
