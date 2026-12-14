@@ -1,0 +1,937 @@
+/* =====================================================================
+   Главная v3 (макет Figma «Frame 2147240498», node 258:11484).
+
+   Ширина макета = линейка + контентная область 1440 px (в макете линейка 48 px, на сайте сужена до 40 px).
+   Контент стоит на сетке 12 колонок: поля 48, межколонник 20,
+   колонка ≈ 93.67 px (карточка проекта = 6 колонок, концепции = 5 + 7).
+
+   Десктоп (страница ≥ 1024 px): доска — копия макета, масштабированная
+   под ширину окна. --px — один «пиксель макета» = ширина контента / 1440,
+   поэтому поля и межколонники уменьшаются вместе с колонками, и блоки
+   первого экрана остаются на своих колонках. Линейка всегда 40 px
+   у левого края окна; на экране шире 1480 px контент центрируется справа от неё.
+   Планшет и телефон: та же сетка, но блоки идут потоком.
+   ===================================================================== */
+
+:root {
+  --ink: #151514;
+  --muted: #848484;
+  --count: #6e6b69;
+  --line: #ddddd8;
+  --link-line: #aaaaa5;   /* подчёркивание ссылок при наведении — чуть темнее рамок */
+  --ruler-ink: #929394;
+  --dot: #acaaa6;
+  --card-bg: #f5f5f5;
+  --lime: #d4ff53;        /* наведение на кнопки, как выделение текста */
+  --lime-press: #daff6a;  /* нажатие */
+  --copy: #b9b9b9;
+  --font: "Geologica", "Montserrat", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 300;
+  font-variation-settings: "CRSV" 0, "SHRP" 0;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Указатель — крестик из макета (центр в точке 11, 11); на кликабельных элементах — обычная рука. */
+html { cursor: url("assets/v3/cursor-cross.svg") 11 11, crosshair; }
+a, button, [role="button"], label, summary { cursor: pointer; }
+
+/* Построчное появление текста (index-v3.js, data-split-lines), как splitText
+   lines + wrap: 'clip' в anime.js: каждая строка выезжает снизу из-под маски,
+   строки по очереди с шагом 200 мс. */
+.split-line {
+  display: block;
+  overflow: hidden;
+  padding-right: .15em;            /* курсив не обрезается справа */
+  margin-right: -.15em;
+}
+
+.split-line__in {
+  display: block;
+  transform: translateY(100%);
+  transition: transform .75s cubic-bezier(.215, .61, .355, 1);   /* ≈ out(3) */
+  transition-delay: calc(var(--i, 0) * 200ms);
+}
+
+[data-split-lines].is-in .split-line__in { transform: translateY(0); }
+[data-split-lines].is-static .split-line__in { transition: none; }
+
+/* выделение текста — лаймовое */
+::selection { background: #d4ff53; color: var(--ink); }
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+p, h1, h2, h3, ul, figure, blockquote { margin: 0; padding: 0; font: inherit; }
+ul { list-style: none; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------
+   Доска: линейка + контент. Контейнер-запросы: 100cqw — ширина страницы
+   без полосы прокрутки.
+   --------------------------------------------------------------------- */
+.page {
+  container-type: inline-size;
+  overflow-x: clip; /* разлетающиеся точки портрета не дают горизонтальный скролл */
+}
+
+.board {
+  --ruler: 40px;                                          /* линейка всегда 40 px и прижата к левому краю окна */
+  --cw: min(1440px, 100cqw - var(--ruler));               /* контентная область */
+  --out: calc((100cqw - var(--ruler) - var(--cw)) / 2);   /* пустое поле по бокам контента на широком экране */
+  --px: calc(var(--cw) / 1440);
+  position: relative;
+  padding-left: var(--ruler);
+}
+
+.content {
+  --m: calc(48 * var(--px));   /* поле */
+  --g: calc(20 * var(--px));   /* межколонник */
+  position: relative;
+  width: var(--cw);
+  margin: 0 auto;
+}
+
+/* ---------------------------------------------------------------------
+   Линейка: классическая шкала без цифр (штрихи рисует index-v3.js).
+   Строка = 27.5 px макета, длинный штрих — каждые 5 строк.
+   --------------------------------------------------------------------- */
+.ruler {
+  --start: calc(80 * var(--px));
+  --step: calc(137.5 * var(--px));
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--ruler);
+  overflow: hidden;
+  border-right: 1px solid var(--line);
+  background: #fff;
+  color: var(--ruler-ink);
+  user-select: none;
+}
+
+/* невидимые метки: по ним скрипт меряет начало и шаг шкалы */
+.ruler__probe {
+  position: absolute;
+  left: 0;
+  width: 0;
+  height: 0;
+  visibility: hidden;
+  top: calc(var(--start) + var(--i) * var(--step));
+}
+
+.ruler__ticks {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  fill: currentColor;
+  shape-rendering: crispEdges;
+}
+
+/* ---------------------------------------------------------------------
+   Шапка — прибита к верху экрана
+   --------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: calc(64 * var(--px));
+  min-height: 52px;
+  padding: 0 var(--m);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: #fff;
+  font-size: max(14px, calc(16 * var(--px)));
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* короткие штрихи под шапкой над полями, как в макете */
+.site-header::before,
+.site-header::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: var(--m);
+  height: 1px;
+  background: var(--line);
+}
+/* штрихи доходят до линейки слева и до края окна справа, даже на широком экране */
+.site-header::before { left: calc(-1 * var(--out)); width: calc(var(--m) + var(--out)); }
+.site-header::after  { right: calc(-1 * var(--out)); width: calc(var(--m) + var(--out)); }
+
+.site-header__name { font-weight: 400; }
+
+.site-header__nav {
+  display: flex;
+  align-items: center;
+  gap: calc(57 * var(--px));
+}
+
+/* Десктоп: меню начинается с 7-й колонки — на одной линии с тегами первого экрана (x = 730). */
+@container (min-width: 1024px) {
+  .site-header {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--g);
+  }
+  .site-header__name { grid-column: 1 / 7; justify-self: start; }
+  .site-header__nav  { grid-column: 7 / 13; }
+}
+
+/* Ссылки меню: при наведении снизу проявляется тонкая линия — такая же,
+   как рамка карточки кейса (1 px, --line); заполняется слева направо,
+   при уходе курсора уезжает вправо. */
+.site-header__nav a {
+  position: relative;
+}
+
+.site-header__nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--link-line);
+  transform: scaleX(0);
+  transform-origin: right bottom;
+  transition: transform .35s cubic-bezier(.65, 0, .35, 1);
+}
+
+.site-header__nav a:hover::after,
+.site-header__nav a:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left bottom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header__nav a::after { transition: none; }
+}
+
+a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* ---------------------------------------------------------------------
+   Первый экран: от низа шапки (y = 64) до y = 1150 макета.
+   Координаты блоков — из Figma, x — от левого края контентной области.
+   --------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  height: calc(978 * var(--px));    /* до заголовка «Проекты» (y = 1042) */
+  scroll-margin-top: calc(64 * var(--px));
+}
+
+.hero > * { position: absolute; }
+
+.hero__facts {
+  left: calc(730 * var(--px));
+  top: calc(88 * var(--px));         /* y = 152 макета */
+  width: calc(662 * var(--px));
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--px));
+  color: var(--muted);
+  font-size: max(13px, calc(16 * var(--px)));
+  line-height: 1.5;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 4px;
+  white-space: nowrap;
+}
+
+.tags li { display: contents; }
+
+/* разделитель: точка 4 px в квадрате 16 px */
+.tags li + li::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: radial-gradient(circle, var(--dot) 0 2px, transparent 2.5px);
+}
+
+.hero__portrait {
+  left: calc(89 * var(--px));
+  top: calc(50 * var(--px));           /* y = 114 макета */
+  width: calc(643 * var(--px));
+  height: calc(856 * var(--px));
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero__portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Живой портрет (stipple-portrait.js, как в v2): холст на 22 % больше рамки
+   с каждой стороны — точкам есть куда разлетаться. Пока он не готов
+   (или без WebGL), виден обычный SVG. */
+.stipple-canvas {
+  position: absolute;
+  left: -22%;
+  top: -22%;
+  width: 144%;
+  height: 144%;
+  pointer-events: none;
+}
+
+.hero__portrait.is-live img { visibility: hidden; }
+
+.hero__video {
+  left: calc(844 * var(--px));
+  top: calc(328 * var(--px));          /* y = 392 макета */
+  width: calc(208 * var(--px));
+  aspect-ratio: 1;
+  z-index: 2;
+  overflow: hidden;
+  background: #7a7a7a;
+  /* сброс стилей кнопки */
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.hero__video:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+.hero__video-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__video-label {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px 8px 16px;
+  background: rgb(255 255 255 / .8);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  color: #000;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 24px;
+  white-space: nowrap;
+  transition: background-color .25s ease;
+}
+
+.hero__video-label img { width: 16px; height: 16px; transition: transform .25s ease; }
+
+/* наведение: подложка лаймовая (как у кнопок), стрелка сдвигается вправо; нажатие — лайм светлее */
+.hero__video:hover .hero__video-label,
+.hero__video:focus-visible .hero__video-label { background-color: var(--lime); }
+.hero__video:active .hero__video-label { background-color: var(--lime-press); }
+.hero__video:hover .hero__video-label img,
+.hero__video:focus-visible .hero__video-label img { transform: translateX(3px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__video-label,
+  .hero__video-label img { transition: none; }
+}
+
+/* Блок «Product designer» + описание (x = 844, y = 640 макета — 40 px под видео) */
+.hero__intro {
+  left: calc(844 * var(--px));
+  top: calc(576 * var(--px));
+  width: calc(435 * var(--px));
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: calc(20 * var(--px));
+}
+
+.display {
+  font-weight: 500;
+  font-size: max(28px, calc(34 * var(--px)));
+  line-height: calc(38 / 34);
+  white-space: nowrap;
+}
+
+/* Заголовок сменяется «Product designer» ↔ «UX/UI designer» эффектом
+   scramble (index-v3.js): каждая буква перебирает случайные знаки и
+   встаёт на место слева направо. Неустановленные буквы — серые. */
+.scramble { display: block; min-height: calc(2em * 38 / 34); }
+.scramble .c { color: #b1b1b1; }
+.scramble .c.ok { color: var(--ink); }
+
+/* мигающий курсор: прямоугольный, 2 px */
+.scramble__caret {
+  display: inline-block;
+  width: 2px;
+  height: .9em;
+  margin-left: .06em;
+  vertical-align: -.08em;
+  background: var(--ink);
+}
+
+.lead {
+  color: var(--muted);
+  font-weight: 200;
+  font-style: oblique 12deg;
+  font-variation-settings: "CRSV" 1, "SHRP" 0;
+  font-size: max(17px, calc(22 * var(--px)));
+  line-height: calc(30 / 22);
+}
+
+/* ---------------------------------------------------------------------
+   Разделы «Проекты» и «Концепции»
+   --------------------------------------------------------------------- */
+.section {
+  padding: 0 var(--m);
+  scroll-margin-top: calc(64 * var(--px));
+}
+
+.projects { padding-top: 0; }
+.concepts { padding-top: calc(64 * var(--px)); }
+
+/* Заголовок раздела + счётчик: маленькое курсивное число справа сверху */
+.section__title {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: calc(32 * var(--px));
+  font-weight: 500;
+  font-size: max(28px, calc(34 * var(--px)));
+  line-height: calc(38 / 34);
+  white-space: nowrap;
+}
+
+.section__count {
+  color: var(--count);
+  font-weight: 300;
+  font-style: oblique 12deg;
+  font-variation-settings: "CRSV" 1, "SHRP" 0;
+  font-size: 22px;
+  line-height: 30px;
+  letter-spacing: .08em;
+}
+
+.concepts__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--g);
+}
+
+/* Проекты — ширины из макета (контент 1344 px):
+   ряд 1: карточка 772 | 24 | карточка 548;
+   ряд 2: отступ 226 | цитата 321 | 24 | карточка 773. */
+.projects__grid {
+  display: grid;
+  grid-template-columns: 226fr 321fr 24fr 201fr 24fr 548fr;
+  column-gap: 0;
+  row-gap: calc(40 * var(--px));
+}
+
+.project--1 { grid-column: 1 / 5; grid-row: 1; }
+.project--2 { grid-column: 6 / 7; grid-row: 1; }
+.project--3 { grid-column: 4 / 7; grid-row: 2; }
+
+.projects__quote {
+  grid-column: 2 / 3;
+  grid-row: 2;
+  align-self: start;
+  margin: calc(76 * var(--px)) 0 0;    /* как в макете: 76 px от верха ряда */
+}
+
+.concept--1 { grid-column: 1 / 6; }
+.concept--2 { grid-column: 6 / 13; }
+.concept--3 { grid-column: 1 / 13; }
+.concept.concept--3 { background: #2a2a2a; } /* тёмная карточка Abanking, как в макете */
+
+/* ---------------------------------------------------------------------
+   Карточка проекта: шапка без рамки (название, главная метрика, теги)
+   + серый кадр с мокапом.
+   --------------------------------------------------------------------- */
+.card {
+  position: relative;              /* для растянутой ссылки .card__link::after */
+  display: flex;
+  flex-direction: column;
+  gap: calc(24 * var(--px));       /* подпись → кадр, как в макете */
+  height: 100%;
+}
+
+/* Подпись кейса: текст слева, иконки сторов справа (макет: шапка без отступов) */
+.card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.card__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card__name {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink);
+}
+
+/* Ссылка на кейс — название; кликабельная зона растянута на всю карточку */
+.card__link { color: inherit; text-decoration: none; outline: none; }
+.card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.card__title { position: relative; }
+
+.card__lead {
+  color: var(--muted);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* Подчёркивание названия при наведении на карточку — как у ссылок меню:
+   1 px (--link-line, чуть темнее рамок), заполняется слева направо, уезжает вправо. */
+.card__title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--link-line);
+  transform: scaleX(0);
+  transform-origin: right bottom;
+  transition: transform .35s cubic-bezier(.65, 0, .35, 1);
+}
+
+.card:hover .card__title::after,
+.card__link:focus-visible .card__title::after {
+  transform: scaleX(1);
+  transform-origin: left bottom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card__title::after { transition: none; }
+}
+
+/* Иконки сторов: бокс 40×40 со светлой рамкой, иконка-контур 24 px.
+   Наведение — иконка из серой становится цветом текста (как в макете). */
+.card__stores {
+  position: relative;
+  z-index: 2;                      /* поверх растянутой ссылки карточки */
+  flex: none;
+  display: flex;
+  gap: 8px;
+}
+
+.store {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  transition: color .2s ease;
+}
+
+.store:hover,
+.store:focus-visible { color: var(--ink); }
+.store:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+
+.store__icon { display: block; width: 24px; height: 24px; }
+
+.card__body {
+  flex: 1 0 auto;
+  background: var(--card-bg);
+  overflow: hidden;
+}
+
+.card__body .shot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------------------------------------------------------------------
+   Концепция: сцена (рендер карточки из макета) + подпись.
+   --------------------------------------------------------------------- */
+.concept {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--card-bg);
+}
+
+.concept .shot {
+  width: 100%;
+  height: auto;
+}
+
+.concept__name {
+  padding: 8px 32px 24px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* ---------------------------------------------------------------------
+   Опыт работы: список-аккордеон (<details>), строки разделены линиями.
+   Строка: логотип в боксе 48 × 48 с рамкой | название + роль | годы | шеврон.
+   --------------------------------------------------------------------- */
+/* блок уже контента: 888 px макета по центру (по 228 px с каждой стороны) */
+.experience {
+  padding: calc(64 * var(--px)) calc(var(--m) + 228 * var(--px)) 0;
+  scroll-margin-top: calc(64 * var(--px));
+}
+
+.exp {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.exp__item { border-top: 1px solid var(--line); }
+
+.exp__head {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 0;
+  list-style: none;
+  cursor: pointer;
+}
+.exp__head::-webkit-details-marker { display: none; }
+.exp__head:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+details[open] > .exp__head { padding-bottom: 16px; }
+
+.exp__logo {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line);
+}
+.exp__logo img { display: block; width: 100%; height: 100%; }
+
+.exp__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.exp__name { font-weight: 500; font-size: 16px; line-height: 24px; color: var(--ink); }
+.exp__meta,
+.exp__dates { color: var(--muted); font-weight: 300; font-size: 16px; line-height: 24px; }
+.exp__dates { flex: none; white-space: nowrap; }
+
+.exp__chevron {
+  flex: none;
+  color: var(--muted);
+  transition: transform .3s ease, color .2s ease;
+}
+.exp__head:hover .exp__chevron { color: var(--ink); }
+details[open] .exp__chevron { transform: rotate(180deg); }
+
+.exp__body {
+  margin: 0;
+  padding: 0 120px 24px 72px;          /* текст под названием, как в макете */
+  color: var(--ink);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 26px;
+}
+
+.exp__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: calc(32 * var(--px));
+  padding: 12px 20px 12px 24px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 24px;
+  text-decoration: none;
+  transition: background-color .2s ease;
+}
+/* состояния из макета: hover — лайм, press — лайм светлее */
+.exp__btn:hover,
+.exp__btn:focus-visible { background: var(--lime); }
+.exp__btn:active { background: var(--lime-press); }
+.exp__btn:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .exp__chevron, .exp__btn { transition: none; }
+}
+
+/* ---------------------------------------------------------------------
+   Картинки кейсов и фото видеовизитки — чёрно-белые, при наведении
+   становятся цветными. На сенсорных экранах цвет появляется, когда блок
+   в центре экрана (класс .is-colored ставит index-v3.js).
+   --------------------------------------------------------------------- */
+.shot,
+.hero__video-photo {
+  filter: grayscale(1);
+  transition: filter .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1);
+}
+
+.card:hover .shot,
+.card:has(.card__link:focus-visible) .shot,
+.concept:hover .shot,
+.is-colored .shot,
+.hero__video:hover .hero__video-photo,
+.hero__video.is-colored .hero__video-photo { filter: grayscale(0); }
+
+.card:hover .card__body .shot { transform: scale(1.015); }
+
+/* фокус с клавиатуры — рамка вокруг всей карточки */
+.card:has(.card__link:focus-visible) { outline: 1px solid var(--ink); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .shot,
+  .hero__video-photo { transition: none; }
+  .card:hover .card__body .shot { transform: none; }
+}
+
+/* ---------------------------------------------------------------------
+   Подвал
+   --------------------------------------------------------------------- */
+.site-footer {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--g);
+  margin-top: calc(56 * var(--px));
+  padding: calc(72 * var(--px)) var(--m) calc(67 * var(--px));
+  font-size: 14px;
+  line-height: 22px;
+  scroll-margin-top: calc(64 * var(--px));
+}
+
+.site-footer__about {
+  grid-column: 1 / 8;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.site-footer__qr { flex: none; width: 93px; height: 93px; }
+
+.site-footer__text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.site-footer__copy { color: var(--copy); }
+
+.site-footer__links {
+  grid-column: 9 / 13;
+  display: flex;
+  gap: 20px;
+  white-space: nowrap;
+}
+
+.site-footer__links ul {
+  width: 93px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.site-footer__links a { transition: opacity .2s ease; }
+.site-footer__links a:hover { opacity: .55; }
+
+/* =====================================================================
+   Планшет: доска не масштабируется, первый экран — гридом.
+   ===================================================================== */
+@container (max-width: 1023.98px) {
+  .board {
+    --px: 1px;
+  }
+
+  .content { --m: 24px; --g: 16px; }
+
+  .ruler { --start: 80px; --step: 137.5px; }
+
+  .site-header { height: 56px; font-size: 15px; }
+  .site-header__nav { gap: 24px; }
+
+  .hero {
+    height: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "portrait portrait"
+      "facts    video"
+      "intro    intro";
+    gap: 32px var(--g);
+    padding: 40px var(--m) 0;
+    scroll-margin-top: 56px;
+  }
+
+  .hero > * { position: relative; inset: auto; width: auto; height: auto; }
+
+  .hero__portrait {
+    grid-area: portrait;
+    justify-self: center;
+    width: min(100%, 520px);
+    aspect-ratio: 636 / 846;
+  }
+
+  .display { font-size: 34px; }
+  .hero__intro { grid-area: intro; max-width: 560px; gap: 20px; }
+
+  .hero__facts { grid-area: facts; gap: 8px; font-size: 15px; align-self: start; }
+
+  .hero__video { grid-area: video; width: 208px; justify-self: start; }
+
+  .lead { font-size: 20px; }
+
+  .section { scroll-margin-top: 56px; }
+  .projects { padding-top: 56px; }
+  .concepts { padding-top: 56px; }
+  .experience { padding: 56px var(--m) 0; scroll-margin-top: 56px; }
+  .exp__body { padding-right: 0; }
+  .exp__btn { margin-top: 24px; }
+  .section__title { font-size: 34px; gap: 12px; margin-bottom: 24px; }
+  .section__count { font-size: 18px; line-height: 24px; }
+
+  .projects__grid,
+  .concepts__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .projects__grid { gap: 32px var(--g); }
+
+  .project--1 { grid-column: 1; grid-row: 1; }
+  .project--2 { grid-column: 2; grid-row: 1; }
+  .project--3 { grid-column: 2; grid-row: 2; }
+  .projects__quote { grid-column: 1; grid-row: 2; font-size: 19px; margin: 0; padding-right: 8px; }
+
+  .concept--1,
+  .concept--2,
+  .concept--3 { grid-column: 1 / -1; }
+
+  .card { gap: 20px; }
+  .concept__name { padding: 8px 20px 20px; }
+
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 32px var(--g);
+    margin-top: 48px;
+    padding: 56px var(--m) 48px;
+    scroll-margin-top: 56px;
+  }
+}
+
+/* Узкий планшет: в шапке остаются только внешние ссылки. */
+@container (max-width: 759.98px) {
+  .site-header__nav a[href^="#"] { display: none; }
+}
+
+/* =====================================================================
+   Телефон: всё в одну колонку (линейка та же, 40 px).
+   ===================================================================== */
+@container (max-width: 599.98px) {
+
+  .content { --m: 16px; --g: 12px; }
+
+  .site-header { height: 52px; gap: 16px; }
+  .site-header__nav { gap: 16px; }
+
+  .hero {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "portrait portrait"
+      "intro    intro"
+      "video    facts";
+    gap: 20px 16px;
+    padding-top: 24px;
+  }
+
+  .hero__portrait { width: min(100%, 420px); }
+
+  .display { font-size: clamp(28px, 9cqw, 34px); }
+  .hero__intro { gap: 16px; }
+
+  .hero__video { width: 132px; }
+  .hero__video-label { padding: 4px 8px 4px 10px; font-size: 13px; }
+
+  .hero__facts { gap: 6px; font-size: 14px; line-height: 22px; }
+  .tags { white-space: normal; }
+
+  .lead { font-size: 18px; line-height: 26px; }
+
+  .projects,
+  .concepts,
+  .experience { padding-top: 48px; }
+
+  /* строка опыта: годы переносятся под роль, текст — на всю ширину */
+  .exp__head { flex-wrap: wrap; align-items: flex-start; gap: 4px 16px; padding: 20px 0; }
+  .exp__text { flex-basis: calc(100% - 48px - 24px - 32px); }
+  .exp__dates { order: 3; flex-basis: 100%; padding-left: 64px; }
+  .exp__chevron { order: 2; }
+  .exp__body { padding: 0 0 20px; }
+  .section__title { font-size: 30px; gap: 10px; margin-bottom: 20px; }
+  .section__count { font-size: 16px; line-height: 22px; }
+
+  .projects__grid,
+  .concepts__grid { grid-template-columns: minmax(0, 1fr); }
+
+  .project--1,
+  .project--2,
+  .project--3,
+  .projects__quote { grid-column: 1; grid-row: auto; }
+
+  .projects__quote { padding: 16px 0 0; font-size: 18px; line-height: 26px; }
+
+  .card { gap: 16px; }
+  .concept__name { padding: 4px 16px 16px; }
+
+  .site-footer { flex-direction: column; padding: 48px var(--m) 40px; }
+  .site-footer__about { flex-direction: column; }
+}
