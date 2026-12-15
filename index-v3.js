@@ -199,12 +199,20 @@
           lines[lines.length - 1].push(s.textContent);
         });
         el.textContent = '';
+        // абзацы внутри [data-split-group] идут одной очередью: строки нумеруются
+        // сквозь все абзацы группы, а не с нуля в каждом
+        el._lines = lines.length;
+        var off = 0, group = el.closest('[data-split-group]');
+        if (group) {
+          var members = group.querySelectorAll('[data-split-lines]');
+          for (var m = 0; m < members.length && members[m] !== el; m++) off += members[m]._lines || 0;
+        }
         lines.forEach(function (ws, i) {
           var line = document.createElement('span');
           line.className = 'split-line';
           var inner = document.createElement('span');
           inner.className = 'split-line__in';
-          inner.style.setProperty('--i', i);
+          inner.style.setProperty('--i', off + i);
           inner.textContent = ws.join('').replace(/ $/, '');
           line.appendChild(inner);
           el.appendChild(line);
@@ -224,7 +232,8 @@
           var io = new IntersectionObserver(function (es) {
             if (es[0].isIntersecting) { play(); io.disconnect(); }
           }, { threshold: 0.2 });
-          io.observe(el);
+          // у группы общий триггер — весь блок, чтобы абзацы стартовали вместе
+          io.observe(el.closest('[data-split-group]') || el);
         } else play();
       });
 
