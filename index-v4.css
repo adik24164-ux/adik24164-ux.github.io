@@ -603,8 +603,20 @@ details[open] .exp__chevron { transform: rotate(180deg); }
 
 .site-footer__links { display: flex; gap: 32px; white-space: nowrap; }
 .site-footer__links ul { width: 141px; display: flex; flex-direction: column; gap: 6px; }
-.site-footer__links a { transition: opacity .2s ease; }
-.site-footer__links a:hover { opacity: .55; }
+/* ссылки подвала ведут себя как меню в шапке: при наведении снизу проявляется тонкая линия */
+.site-footer__links a { position: relative; }
+.site-footer__links a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: var(--link-line);
+  transform: scaleX(0);
+  transform-origin: right bottom;
+  transition: transform .35s cubic-bezier(.65, 0, .35, 1);
+}
+.site-footer__links a:hover::after,
+.site-footer__links a:focus-visible::after { transform: scaleX(1); transform-origin: left bottom; }
 
 /* ---------------------------------------------------------------------
    Иллюстрации (видеовизитка, кадры кейсов, концепции) — чёрно-белые,
@@ -627,7 +639,7 @@ details[open] .exp__chevron { transform: rotate(180deg); }
 .concept.is-colored .concept__img { filter: grayscale(0); }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-header__nav a::after, .card__title::after, .btn, .btn__arrow,
+  .site-header__nav a::after, .site-footer__links a::after, .card__title::after, .btn, .btn__arrow,
   .hero__video img, .card__body .shot, .concept__img, .exp__chevron { transition: none; }
 }
 
