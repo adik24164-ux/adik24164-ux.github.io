@@ -217,7 +217,7 @@ ul { list-style: none; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 20px 12px 24px;
+  padding: 10px 16px 10px 20px;        /* высота 44, как в макете */
   border-radius: var(--r);
   background: var(--ink);
   color: #fff;
@@ -246,7 +246,10 @@ ul { list-style: none; }
   --fold: max(480px, min(calc(100vh - var(--hh)), calc(1044 * var(--px))));
   --fold: max(480px, min(calc(100svh - var(--hh)), calc(1044 * var(--px))));
   position: relative;
-  height: calc(1044 * var(--px));     /* до заголовка «Проекты» (y = 1108 макета) */
+  /* от кнопки до заголовка «Проекты» — 276 px, как в макете: блок кончается на 228 px ниже
+     нижнего края окна, но не дальше макетных 1044 (на высоком экране). Так на низком окне
+     под кнопкой не остаётся пустоты. */
+  height: min(calc(1044 * var(--px)), calc(var(--fold) + 228 * var(--px)));
   scroll-margin-top: calc(64 * var(--px));
 }
 
@@ -272,7 +275,7 @@ ul { list-style: none; }
 .hero__season {
   right: var(--m);
   /* на одной базовой линии с текстом кнопки: низ кнопки (40) + её нижний отступ (12) */
-  top: calc(var(--fold) - 60px);      /* низ кнопки (48) + её нижний отступ (12) */
+  top: calc(var(--fold) - 58px);      /* низ кнопки (48) + её нижний отступ (10) */
   transform: translateY(-100%);
   z-index: 2;
   font-size: 16px;
