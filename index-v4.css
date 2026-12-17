@@ -501,7 +501,7 @@ div.quote__text { display: flex; flex-direction: column; gap: 12px; }
 
 .card__body { position: relative; }
 /* сторы — в левом нижнем углу картинки (макет: 16 от края) */
-.card__stores { position: absolute; z-index: 2; left: calc(16 * var(--px)); bottom: calc(16 * var(--px)); display: flex; gap: 8px; }
+.card__stores { position: absolute; z-index: 2; left: calc(16 * var(--px)); bottom: calc(16 * var(--px)); display: flex; gap: 0; }   /* макет 565:17523: кнопки 48 px вплотную */
 /* сторы: фирменные значки (яблоко Apple, цветной треугольник Google Play) без рамки,
    кликабельная зона 48 × 48. В покое — серые, при наведении — цветные
    (яблоко чернеет), без подложки. */
@@ -517,14 +517,17 @@ div.quote__text { display: flex; flex-direction: column; gap: 12px; }
 }
 .store:hover,
 .store:focus-visible { color: var(--ink); }
-/* в покое — линейная иконка (линия 1,2 px, серая), при наведении — залитая:
-   яблоко чёрное, Google Play цветной */
+/* иконки сторов всегда залитые. В покое — серый силуэт (цвет .store = var(--muted)):
+   контур из --line заливаем currentColor, внутренние линии Google Play прячем.
+   При наведении — фирменная иконка (--fill): яблоко чёрное, Google Play цветной. */
 .store__icon {
   display: block;
   width: 28px;
   height: 28px;
   transition: opacity .25s ease;
 }
+.store__icon--line path { fill: currentColor; stroke: none; }
+.store__icon--line path + path { display: none; }
 .store__icon--fill { position: absolute; opacity: 0; }
 .store:hover .store__icon--line,
 .store:focus-visible .store__icon--line { opacity: 0; }
@@ -558,7 +561,7 @@ div.quote__text { display: flex; flex-direction: column; gap: 12px; }
 }
 .store[data-tip]::before {             /* уголок */
   content: "";
-  bottom: calc(100% + 1px);
+  bottom: calc(100% + 2px);            /* уголок заходит под плашку на 1 px — без щели при дробном масштабе */
   border: 5px solid transparent;
   border-bottom: 0;
   border-top-color: var(--ink);

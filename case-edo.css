@@ -156,12 +156,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-left: 3%;
   border-radius: 50%;
   background: var(--ink);
   transition: transform .3s cubic-bezier(.2, .7, .2, 1);
 }
-.cover__play svg { width: 28.6%; height: auto; }
+/* треугольник визуально по центру круга: центр тяжести треугольника левее середины
+   его рамки, поэтому иконку сдвигаем вправо на 12 % её ширины (≈2 px при 56 px) */
+.cover__play svg { width: 28.6%; height: auto; transform: translateX(12%); }
 .cover__title {
   position: absolute;
   left: calc(414 / 740 * 100%);
@@ -254,7 +255,7 @@
 .ba__tabs {
   display: flex;
   width: max-content;
-  margin: 0 auto calc(24 * var(--px));
+  margin: 0 auto calc(48 * var(--px));   /* макет 535:14628: от табов до «Было / Стало» 48 */
   padding: 4px;
   gap: 4px;
   border-radius: var(--r);
@@ -293,10 +294,10 @@
 
 /* Телефон: размеры кадра из макета, картинка с тенью выходит за кадр */
 .phone { position: relative; flex: none; }
-.phone--was { width: calc(240.29 * var(--u)); height: calc(476.02 * var(--u)); }
+.phone--was { width: calc(230.33 * var(--u)); height: calc(476.02 * var(--u)); }   /* тот же iPhone, что у «Стало» */
 .phone--now { width: calc(230.33 * var(--u)); height: calc(476.02 * var(--u)); }
 .phone > img { position: absolute; max-width: none; height: auto; pointer-events: none; }
-.phone--was > img { left: calc(-25.15 * var(--u)); top: calc(-13.77 * var(--u)); width: calc(290.67 * var(--u)); }
+.phone--was > img { left: calc(-24.78 * var(--u)); top: calc(-13.26 * var(--u)); width: calc(280 * var(--u)); }
 .phone--now > img { left: calc(-24.78 * var(--u)); top: calc(-13.26 * var(--u)); width: calc(280 * var(--u)); }
 
 /* Бабл-указатель: круг с уголком внизу слева (как в макете), номер — белый.
@@ -666,7 +667,7 @@ html.is-modal { overflow: hidden; }
 
   /* «Было / Стало»: телефоны сверху, под ними подсказки открытой пары (было | стало) */
   /* --u: телефоны и стрелка помещаются в ширину экрана (100cqw — ширина страницы вместе с линейкой 40 px) */
-  .ba { --u: min(1px, calc((100cqw - 240px) / 470.6)); padding: 16px 16px 24px; }
+  .ba { --u: min(1px, calc((100cqw - 240px) / 460.66)); padding: 16px 16px 24px; }   /* 460.66 = 2 × 230.33, два одинаковых iPhone */
   .ba__slide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 20px; }
   .ba__phones { grid-column: 1 / -1; grid-row: 1; justify-content: center; }
   .ba__hints--was { grid-column: 1; grid-row: 2; }
@@ -695,7 +696,7 @@ html.is-modal { overflow: hidden; }
   .takeaways,
   .case-nav { grid-template-columns: minmax(0, 1fr); }
   .ill { padding: 12px; }
-  .ba { --u: min(1px, calc((100cqw - 152px) / 470.6)); padding: 12px 12px 20px; }
+  .ba { --u: min(1px, calc((100cqw - 152px) / 460.66)); padding: 12px 12px 20px; }   /* 460.66 = 2 × 230.33, два одинаковых iPhone */
   .ba__phones { gap: 4px; }
   .ba__arrow { width: 24px; }
   .ba__slide { grid-template-columns: minmax(0, 1fr); }
