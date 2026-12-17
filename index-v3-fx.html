@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Анастасия Вискунова — UX/UI и продуктовый дизайнер</title>
+<meta name="description" content="UX/UI и продуктовый дизайнер. 6+ лет проектирования сложных цифровых продуктов: B2B, B2C, B2E, Enterprise Software, Fintech.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:CRSV,SHRP,slnt,wght@0..1,0..100,-12..0,100..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="index-v3.css">
+<meta name="robots" content="noindex">
+<style>
+  /* Переключатель вариантов эффекта портрета — только на этой странице, для сравнения */
+  .fx-switch { position: fixed; right: 16px; bottom: 16px; z-index: 100; display: flex; gap: 4px; padding: 4px;
+    background: rgb(255 255 255 / .92); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    border: 1px solid #ddddd8; font: 300 14px/20px "Geologica", system-ui, sans-serif; }
+  .fx-switch a { padding: 6px 12px; color: #151514; text-decoration: none; }
+  .fx-switch a:hover { background: #f5f5f5; }
+  .fx-switch a[aria-current="page"] { background: #151514; color: #fff; }
+  .fx-hint { position: fixed; right: 16px; bottom: 64px; z-index: 100; max-width: 320px; padding: 8px 12px;
+    background: rgb(255 255 255 / .92); border: 1px solid #ddddd8; color: #848484;
+    font: 300 13px/18px "Geologica", system-ui, sans-serif; }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="board">
+
+    <!-- Линейка: номера строк, как в редакторе кода. Номера дописывает index-v3.js по высоте страницы. -->
+    <div class="ruler" aria-hidden="true"></div>
+
+    <div class="content">
+
+      <header class="site-header">
+        <a href="#about" class="site-header__name">Анастасия Вискунова</a>
+        <nav class="site-header__nav" aria-label="Разделы и связь">
+          <a href="#projects">Проекты</a>
+          <a href="#about">Обо мне</a>
+          <a href="#contacts">Контакты</a>
+          <a href="resume.html">Резюме</a>
+          <a href="https://t.me/A_Kid87" target="_blank" rel="noopener">Телеграм</a>
+        </nav>
+      </header>
+
+      <main>
+        <!-- Первый экран -->
+        <section class="hero" id="about" aria-label="Обо мне">
+          <div class="hero__facts">
+            <p class="hero__years">6 лет</p>
+            <ul class="tags" aria-label="Типы продуктов"><li>B2B</li><li>B2C</li><li>B2E</li></ul>
+            <ul class="tags" aria-label="Платформы"><li>Mobile App</li><li>Web</li></ul>
+            <ul class="tags" aria-label="Специализация"><li>Enterprise Software</li><li>UI Architecture</li><li>Fintech</li></ul>
+          </div>
+
+          <div class="hero__portrait" data-stipple>
+            <img src="assets/hero/bas-relief-stipple.svg" alt="" width="486" height="648" decoding="async">
+          </div>
+
+          <!-- Видеовизитка: по клику откроется видео (подключим, когда будет ролик) -->
+          <button class="hero__video" type="button" aria-label="Смотреть видеовизитку" data-video="">
+            <img class="hero__video-photo" src="assets/v3/video-photo.webp" alt="" width="624" height="624">
+            <span class="hero__video-label" aria-hidden="true">Смотреть <img src="assets/v3/icon-arrow-right.svg" alt="" width="16" height="16"></span>
+          </button>
+
+          <div class="hero__intro">
+            <!-- Видимый заголовок сменяется эффектом scramble (index-v3.js); для экранных дикторов — полный текст. -->
+            <h1 class="display">
+              <span class="visually-hidden">Анастасия Вискунова — Product designer и UX/UI designer</span>
+              <span class="scramble" data-scramble="Product|designer;UX/UI|designer" aria-hidden="true">Product<br>designer</span>
+            </h1>
+            <p class="lead" data-split-lines>6+лет проектирования сложных цифровых продуктов в&nbsp;условиях ограниченности ресурсов и&nbsp;жестких дедлайнов: быстрое прототипирование и&nbsp;«коридорки», насмотренность и&nbsp;собственная экспертиза</p>
+          </div>
+        </section>
+
+        <!-- Проекты: 12 колонок, карточка = 6 колонок -->
+        <section class="section projects" id="projects" aria-labelledby="projects-title">
+          <h2 class="section__title" id="projects-title">Проекты <span class="section__count" aria-label="(3 кейса)">3</span></h2>
+
+          <div class="projects__grid">
+            <article class="project project--1">
+              <a class="card card-link" href="project-corporate-portal.html">
+                <div class="card__head">
+                  <div class="card__text">
+                    <h3 class="card__name">Корпоративный портал вместо Bitrix24</h3>
+                    <p class="card__lead">До 8&nbsp;часов рабочего времени экономии на сотрудника в месяц (прогноз)</p>
+                  </div>
+                  <ul class="card__tags" aria-label="Теги">
+                    <li>Enterprise Software</li><li>Desktop</li><li>Mobile App</li><li>B2E</li><li>MVP</li><li>Lowcode</li>
+                  </ul>
+                </div>
+                <div class="card__body">
+                  <img class="shot" src="assets/v3/card1@2x.webp" srcset="assets/v3/card1@2x.webp 1544w, assets/v3/card1@3x.webp 2316w" sizes="(min-width: 1100px) 772px, (min-width: 600px) 50vw, 100vw" alt="Корпоративный портал на iPad и iPhone" width="2316" height="1500" loading="lazy" decoding="async">
+                </div>
+              </a>
+            </article>
+
+            <article class="project project--2">
+              <a class="card card-link" href="project-edo-onboarding.html">
+                <div class="card__head">
+                  <div class="card__text">
+                    <h3 class="card__name">Улучшение первой сессии в мобильном ЭДО</h3>
+                    <p class="card__lead">Рост конверсии выпуска подписи 20,5%&nbsp;→&nbsp;39,7%</p>
+                  </div>
+                  <ul class="card__tags" aria-label="Теги">
+                    <li>Enterprise Software</li><li>Mobile App</li><li>B2B</li><li>B2C</li><li>CJM</li>
+                  </ul>
+                </div>
+                <div class="card__body">
+                  <img class="shot" src="assets/v3/card2@2x.webp" srcset="assets/v3/card2@2x.webp 1096w, assets/v3/card2@3x.webp 1644w" sizes="(min-width: 1100px) 548px, (min-width: 600px) 50vw, 100vw" alt="Экраны онбординга мобильного ЭДО: видео лица и фото паспорта" width="1644" height="1500" loading="lazy" decoding="async">
+                </div>
+              </a>
+            </article>
+
+            <blockquote class="lead projects__quote" data-split-lines>Рассматриваю разные варианты решения пользовательских задач и&nbsp;открыта к&nbsp;аргументированному обсуждению</blockquote>
+
+            <article class="project project--3">
+              <a class="card card-link" href="project-streaming-signing.html">
+                <div class="card__head">
+                  <div class="card__text">
+                    <h3 class="card__name">Потоковое подписание документов</h3>
+                    <p class="card__lead">Увеличение среднего количества подписанных документов за сессию 3&nbsp;→&nbsp;6</p>
+                  </div>
+                  <ul class="card__tags" aria-label="Теги">
+                    <li>Enterprise Software</li><li>Mobile App</li><li>ЭДО</li><li>B2B</li><li>B2C</li><li>UX-test</li>
+                  </ul>
+                </div>
+                <div class="card__body">
+                  <img class="shot" src="assets/v3/card3@2x.webp" srcset="assets/v3/card3@2x.webp 1546w, assets/v3/card3@3x.webp 2319w" sizes="(min-width: 1100px) 773px, (min-width: 600px) 50vw, 100vw" alt="Экраны потокового подписания документов" width="2319" height="1434" loading="lazy" decoding="async">
+                </div>
+              </a>
+            </article>
+          </div>
+        </section>
+
+        <!-- Концепции: 5 + 7 колонок, затем на всю ширину.
+             Сцена — рендер карточки из макета без строки с подписью (размер в px макета). -->
+        <section class="section concepts" id="concepts" aria-labelledby="concepts-title">
+          <h2 class="section__title" id="concepts-title">Концепции <span class="section__count" aria-label="(3 концепции)">3</span></h2>
+
+          <div class="concepts__grid">
+            <figure class="concept concept--1">
+              <img class="shot" src="assets/v3/c1@2x.webp" srcset="assets/v3/c1@2x.webp 1092w, assets/v3/c1@3x.webp 1638w" sizes="(min-width: 1100px) 546px, (min-width: 600px) 92vw, 100vw" alt="Главная и карточка товара молодежного маркетплейса" width="1638" height="1362" loading="lazy" decoding="async">
+              <figcaption class="concept__name">Молодежный маркетплейс</figcaption>
+            </figure>
+
+            <figure class="concept concept--2">
+              <img class="shot" src="assets/v3/c2@2x.webp" srcset="assets/v3/c2@2x.webp 1546w, assets/v3/c2@3x.webp 2319w" sizes="(min-width: 1100px) 773px, (min-width: 600px) 92vw, 100vw" alt="Экраны приложения «Подорожник»: онбординг, билеты и карты, билет с QR-кодом, добавление билета" width="2319" height="1362" loading="lazy" decoding="async">
+              <figcaption class="concept__name">Приложение дорожной карты «Подорожник» г.&nbsp;Санкт-Петербург</figcaption>
+            </figure>
+
+            <figure class="concept concept--3">
+              <img class="shot" src="assets/v3/c3@2x.webp" srcset="assets/v3/c3@2x.webp 2684w, assets/v3/c3@3x.webp 4026w" sizes="(min-width: 1100px) 1342px, 100vw" alt="CRM-система Abanking на двух MacBook: главная и раздел коммуникаций" width="4026" height="1515" loading="lazy" decoding="async">
+              <figcaption class="concept__name">CRM-система Abanking</figcaption>
+            </figure>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer" id="contacts">
+        <div class="site-footer__about">
+          <img class="site-footer__qr" src="assets/v3/qr-telegram.svg" alt="QR-код: Телеграм" width="93" height="93">
+          <div class="site-footer__text">
+            <p>Проектирую сложные B2B- и B2C продукты для веба и мобильных устройств.<br>
+            Опираюсь на UX-исследования и аналитику, проверяю решения по метрикам.<br>
+            Создавала дизайн-системы с нуля и добилась.</p>
+            <p class="site-footer__copy">2026 © А. Вискунова</p>
+          </div>
+        </div>
+        <nav class="site-footer__links" aria-label="Контакты">
+          <ul>
+            <li><a href="resume.html">Резюме</a></li>
+            <li><span>LinkedIn</span></li>
+            <li><span>Dribbble</span></li>
+          </ul>
+          <ul>
+            <li><a href="https://t.me/A_Kid87" target="_blank" rel="noopener">Telegram</a></li>
+            <li><a href="mailto:anastasiyadik@yandex.ru">Email</a></li>
+          </ul>
+        </nav>
+      </footer>
+
+    </div>
+  </div>
+</div>
+
+<!-- Живой портрет: точки пуантели как частицы (WebGL), тот же скрипт, что в v2. Без JS/WebGL остаётся SVG. -->
+<script src="assets/hero/bas-relief-points.js" defer></script>
+<script src="stipple-portrait-fx.js" defer></script>
+
+<!-- Переключатель вариантов эффекта (только для сравнения) -->
+<p class="fx-hint" id="fx-hint"></p>
+<nav class="fx-switch" aria-label="Варианты эффекта портрета">
+  <a href="?">Исходный</a><a href="?fx=light">Свет</a><a href="?fx=flow">Течение</a><a href="?fx=sand">Песок</a>
+</nav>
+<script>
+  (function () {
+    var fx = new URLSearchParams(location.search).get('fx') || '';
+    var hints = {
+      '': 'Исходный: точки расступаются вокруг курсора, при быстром скролле рассыпаются.',
+      light: 'Свет: курсор — лампа над барельефом. Поводите мышью вокруг портрета.',
+      flow: 'Течение: точки плывут, как дым. Курсор взбалтывает поток.',
+      sand: 'Песок: прокрутите вниз — портрет осыплется, вернитесь наверх — соберётся.'
+    };
+    document.querySelectorAll('.fx-switch a').forEach(function (a) {
+      var v = new URLSearchParams(a.getAttribute('href').slice(1)).get('fx') || '';
+      if (v === fx) a.setAttribute('aria-current', 'page');
+    });
+    document.getElementById('fx-hint').textContent = hints[fx] || hints[''];
+  })();
+</script>
+<script src="index-v3.js" defer></script>
+
+</body>
+</html>

@@ -89,6 +89,12 @@ button {
   background: var(--text-primary);
 }
 
+/* В опубликованных копиях кнопка — ссылка на готовый PDF, а не <button>. */
+a.resume-topbar__pdf {
+  display: inline-block;
+  text-decoration: none;
+}
+
 /* ---- Лист ---- */
 .resume {
   display: flex;
@@ -645,6 +651,33 @@ button {
   font-weight: 500;
 }
 
+/* Адаптированные под вакансию копии (body.resume-tailored) — ссылки
+   оформлены так же, как в основном резюме: тёмные и всегда подчёркнутые,
+   на hover подчёркивание плотнее. Название проекта-ссылки — SemiBold,
+   как соседние названия проектов. Старые копии без класса не затронуты. */
+.resume-tailored .resume-list a,
+.resume-tailored .resume-job__project a,
+.resume-tailored .resume-job__links a {
+  font-weight: 500;
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(30, 32, 37, 0.35);
+  transition: text-decoration-color 0.15s ease;
+}
+
+.resume-tailored .resume-list a:hover,
+.resume-tailored .resume-job__project a:hover,
+.resume-tailored .resume-job__links a:hover {
+  color: var(--text-primary);
+  text-decoration-color: currentColor;
+}
+
+.resume-tailored .resume-job__project a {
+  font-weight: 600;
+}
+
 .resume-main .resume-job__project {
   font-size: 14px;
   line-height: 22px;
@@ -774,28 +807,35 @@ button {
     break-after: avoid;
   }
 
-  /* Основное резюме: первое место работы длиннее страницы A4, и запрет
+  /* Основное резюме и адаптированные копии: первое место работы длиннее страницы A4, и запрет
      разрыва переносил его целиком на следующую страницу, оставляя пустую
      половину листа. Разрешаем рвать место работы между проектами, но не
      внутри пункта списка и не отрывая компанию/должность от текста. */
-  .resume-main .resume-job:first-child {
+  .resume-main .resume-job:first-child,
+  .resume-tailored .resume-job:first-child {
     break-inside: auto;
   }
 
   /* Короткие места работы (все, кроме первого) целиком помещаются на
      страницу — их не рвём, иначе компания оставалась одна внизу листа. */
-  .resume-main .resume-job:not(:first-child) {
+  .resume-main .resume-job:not(:first-child),
+  .resume-tailored .resume-job:not(:first-child) {
     break-inside: avoid;
   }
 
   .resume-main .resume-job__head,
-  .resume-main .resume-job__project {
+  .resume-main .resume-job__project,
+  .resume-tailored .resume-job__head,
+  .resume-tailored .resume-job__project {
     break-after: avoid;
   }
 
   .resume-main .resume-list li,
   .resume-main .resume-p,
-  .resume-main .resume-edu-row {
+  .resume-main .resume-edu-row,
+  .resume-tailored .resume-list li,
+  .resume-tailored .resume-p,
+  .resume-tailored .resume-edu-row {
     break-inside: avoid;
   }
 }

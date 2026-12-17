@@ -100,7 +100,10 @@ ul { list-style: none; }
 }
 
 .content {
-  --m: calc(40 * var(--px));   /* поле */
+  /* поля по сетке макета (8 колонок, отступ 80 от края фрейма 1480 вместе с линейкой):
+     слева от линейки до контента 40, справа 80 → контент 1320 */
+  --ml: calc(40 * var(--px));  /* левое поле */
+  --m: calc(80 * var(--px));   /* правое поле */
   --gap: calc(32 * var(--px)); /* между карточками */
   position: relative;
   width: var(--cw);
@@ -176,7 +179,7 @@ ul { list-style: none; }
   z-index: 20;
   height: calc(64 * var(--px));
   min-height: 52px;
-  padding: 0 var(--m);
+  padding: 0 var(--m) 0 var(--ml);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -187,15 +190,21 @@ ul { list-style: none; }
   white-space: nowrap;
 }
 
-.site-header__nav {
+.site-header__nav,
+.site-header__ext {
   display: flex;
   align-items: center;
-  gap: calc(57 * var(--px));
+  gap: 32px;
 }
+/* внешние ссылки (резюме, телеграм): после текста — стрелка ↗ 16 px, через 4 px */
+.site-header__ext a { display: inline-flex; align-items: center; gap: 4px; }
+.ext-icon { flex: none; width: 16px; height: 16px; opacity: .8; }
 
 /* ссылки меню: при наведении снизу проявляется тонкая линия */
-.site-header__nav a { position: relative; }
-.site-header__nav a::after {
+.site-header__nav a,
+.site-header__ext a { position: relative; }
+.site-header__nav a::after,
+.site-header__ext a::after {
   content: "";
   position: absolute;
   left: 0; right: 0; bottom: 0;
@@ -206,7 +215,9 @@ ul { list-style: none; }
   transition: transform .35s cubic-bezier(.65, 0, .35, 1);
 }
 .site-header__nav a:hover::after,
-.site-header__nav a:focus-visible::after { transform: scaleX(1); transform-origin: left bottom; }
+.site-header__nav a:focus-visible::after,
+.site-header__ext a:hover::after,
+.site-header__ext a:focus-visible::after { transform: scaleX(1); transform-origin: left bottom; }
 
 /* ---------------------------------------------------------------------
    Кнопка «Написать мне»: тёмная, скругление 4 px.
@@ -285,7 +296,7 @@ ul { list-style: none; }
 
 /* Левая колонка: x = 40, ширина 316 */
 .hero__side {
-  left: var(--m);
+  left: var(--ml);
   /* колонка привязана к низу первого экрана: низ кнопки — 40 px от нижнего края окна */
   top: calc(var(--fold) - 48px);      /* низ кнопки — 48 px от нижнего края окна */
   transform: translateY(-100%);
@@ -357,8 +368,9 @@ ul { list-style: none; }
   border-radius: var(--r);
   background: var(--card-bg);
   color: var(--ink-80);
-  font-size: 16px;
-  line-height: 24px;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 20px;
   white-space: nowrap;
 }
 
@@ -368,7 +380,7 @@ ul { list-style: none; }
 .section {
   position: relative;
   z-index: 1;
-  padding: 0 var(--m);
+  padding: 0 var(--m) 0 var(--ml);
   /* якоря из шапки и подвала: заголовок раздела встаёт на 40 px ниже шапки.
      --hdr — высота шапки, --pt — верхний отступ раздела над заголовком */
   --hdr: max(52px, calc(64 * var(--px)));
@@ -406,19 +418,18 @@ ul { list-style: none; }
 /* фраза из двух абзацев (обёртка-div) — абзацы через 12 px; одиночный абзац (<p>) остаётся обычным текстом */
 div.quote__text { display: flex; flex-direction: column; gap: 12px; }
 .quote__text {
-  font-family: var(--font-head);
+  font-family: var(--font);
   font-weight: 400;
-  font-size: max(18px, calc(20 * var(--px)));
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 24px;
 }
-.quote__text--l { font-size: max(19px, calc(22 * var(--px))); line-height: calc(30 / 22); }
 
 .projects__quote {
   grid-column: 1;
   grid-row: 2;
   justify-self: end;
   align-self: end;
-  width: calc(317 * var(--px));
+  width: calc(335 * var(--px));
   min-width: 260px;
 }
 .project--3 { grid-column: 2; grid-row: 2; }
@@ -426,8 +437,9 @@ div.quote__text { display: flex; flex-direction: column; gap: 12px; }
 /* фраза у концепций: во 2-й колонке слева, низом к низу CRM */
 .concepts__quote {
   align-self: end;
-  width: calc(316 * var(--px));
+  width: calc(336 * var(--px));
   min-width: 260px;
+  padding-left: calc(20 * var(--px));
 }
 
 /* ---------------------------------------------------------------------
@@ -445,7 +457,7 @@ div.quote__text { display: flex; flex-direction: column; gap: 12px; }
 .card__head {
   display: flex;
   align-items: flex-start;
-  gap: 24px;
+  gap: 20px;                          /* макет: от логотипа до текста 20 */
 }
 
 .card__logo {
@@ -468,7 +480,7 @@ div.quote__text { display: flex; flex-direction: column; gap: 12px; }
   gap: 4px;
 }
 
-.card__name { font-weight: 500; font-size: 16px; line-height: 24px; }
+.card__name { font-weight: 400; font-size: 16px; line-height: 24px; }   /* Regular, как в макете */
 .card__link { outline: none; }
 .card__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .card__title { position: relative; }
@@ -487,7 +499,9 @@ div.quote__text { display: flex; flex-direction: column; gap: 12px; }
 
 .card__lead { color: var(--muted); font-weight: 300; font-size: 16px; line-height: 24px; }
 
-.card__stores { position: relative; z-index: 2; flex: none; display: flex; gap: 8px; }
+.card__body { position: relative; }
+/* сторы — в левом нижнем углу картинки (макет: 16 от края) */
+.card__stores { position: absolute; z-index: 2; left: calc(16 * var(--px)); bottom: calc(16 * var(--px)); display: flex; gap: 8px; }
 /* сторы: фирменные значки (яблоко Apple, цветной треугольник Google Play) без рамки,
    кликабельная зона 48 × 48. В покое — серые, при наведении — цветные
    (яблоко чернеет), без подложки. */
@@ -503,16 +517,19 @@ div.quote__text { display: flex; flex-direction: column; gap: 12px; }
 }
 .store:hover,
 .store:focus-visible { color: var(--ink); }
+/* в покое — линейная иконка (линия 1,2 px, серая), при наведении — залитая:
+   яблоко чёрное, Google Play цветной */
 .store__icon {
   display: block;
   width: 28px;
   height: 28px;
-  filter: grayscale(1);
-  opacity: .7;
-  transition: filter .25s ease, opacity .25s ease;
+  transition: opacity .25s ease;
 }
-.store:hover .store__icon,
-.store:focus-visible .store__icon { filter: grayscale(0); opacity: 1; }
+.store__icon--fill { position: absolute; opacity: 0; }
+.store:hover .store__icon--line,
+.store:focus-visible .store__icon--line { opacity: 0; }
+.store:hover .store__icon--fill,
+.store:focus-visible .store__icon--fill { opacity: 1; }
 .store:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
 
 /* подсказка над иконкой стора (как в Figma): чёрная плашка с уголком вниз,
@@ -555,20 +572,27 @@ div.quote__text { display: flex; flex-direction: column; gap: 12px; }
   transition-delay: .3s;
 }
 @media (hover: none) { .store[data-tip]::before, .store[data-tip]::after { display: none; } }
+/* у первого стора подсказка выравнивается по левому краю иконки — иначе её обрежет край картинки */
+.card__stores li:first-child .store[data-tip]::after { left: 0; transform: translate(0, 4px); }
+.card__stores li:first-child .store[data-tip]:hover::after,
+.card__stores li:first-child .store[data-tip]:focus-visible::after { transform: translate(0, 0); }
 
 .card__body {
-  flex: 1 0 auto;
+  /* картинка прижата к низу карточки: если подзаголовок в соседней карточке ряда
+     переносится на 2 строки, картинки всё равно стоят на одном уровне */
+  flex: 0 0 auto;
+  margin-top: auto;
   border-radius: var(--r);
   background: var(--card-bg);
   overflow: hidden;
 }
-.card__body .shot {
-  display: block;
-  width: 100%;
-  height: auto;
-  transition: transform .6s cubic-bezier(.2, .7, .2, 1);
-}
-.card:hover .card__body .shot { transform: scale(1.015); }
+/* Картинка карточки — два слоя (.duo): фон и мокапы с экранами (прозрачный PNG/WebP).
+   Мокапы всегда цветные, фон в покое чёрно-белый и становится цветным при наведении. */
+.duo { position: relative; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.duo__bg { display: block; width: 100%; height: auto; }
+.duo__fg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.card:hover .duo,
+.concept:hover .duo { transform: scale(1.015); }
 .card:has(.card__link:focus-visible) { outline: 1px solid var(--ink); outline-offset: 3px; }
 
 /* ---------------------------------------------------------------------
@@ -579,12 +603,6 @@ div.quote__text { display: flex; flex-direction: column; gap: 12px; }
   border-radius: var(--r);
   overflow: hidden;
 }
-.concept__img {
-  width: 100%;
-  height: auto;
-  transition: transform .6s cubic-bezier(.2, .7, .2, 1);
-}
-.concept:hover .concept__img { transform: scale(1.015); }
 .concept__name {
   position: absolute;
   left: calc(32 * var(--px));
@@ -595,7 +613,6 @@ div.quote__text { display: flex; flex-direction: column; gap: 12px; }
   font-size: 16px;
   line-height: 24px;
 }
-.concept--dark .concept__name { color: var(--muted); }
 
 /* ---------------------------------------------------------------------
    Опыт работы: четыре карточки в ряд (планшет — 2, телефон — 1)
@@ -631,7 +648,98 @@ div.quote__text { display: flex; flex-direction: column; gap: 12px; }
 .exp__desc { font-weight: 400; }
 .exp__dates { font-weight: 300; color: var(--muted); }
 
-.exp__btn { margin-top: calc(24 * var(--px)); }
+/* ---------------------------------------------------------------------
+   Контакты: карточки 306 × 300 (2 колонки сетки) с размытым фоном
+   в оттенках фирменного цвета; ↗ в правом верхнем углу
+   --------------------------------------------------------------------- */
+.contacts { --pt: calc(88 * var(--px)); padding-top: var(--pt); }
+.contacts__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.contact {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: max(260px, calc(300 * var(--px)));
+  padding: 24px;
+  border-radius: var(--r);
+  overflow: hidden;
+  color: var(--ink);
+  isolation: isolate;
+}
+.contact::before {                       /* размытые пятна */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--spots), var(--base);
+  transition: transform .6s cubic-bezier(.2, .7, .2, 1);
+}
+.contact--tg {
+  --base: #d5f0ff;
+  --spots: radial-gradient(60% 55% at 92% 8%, rgb(42 171 238 / .165), transparent 70%),
+           radial-gradient(60% 55% at 5% 92%, rgb(111 208 255 / .35), transparent 70%),
+           radial-gradient(45% 40% at 55% 55%, rgb(196 235 252 / .9), transparent 70%);
+}
+.contact--mail {
+  --base: #ffe6dd;
+  --spots: radial-gradient(60% 55% at 92% 8%, rgb(255 90 60 / .1), transparent 70%),
+           radial-gradient(60% 55% at 5% 92%, rgb(255 154 122 / .3), transparent 70%),
+           radial-gradient(45% 40% at 55% 55%, rgb(255 216 202 / .9), transparent 70%);
+}
+.contact--li {
+  --base: #cee5ff;
+  --spots: radial-gradient(60% 55% at 92% 8%, rgb(10 102 194 / .15), transparent 70%),
+           radial-gradient(60% 55% at 5% 92%, rgb(90 155 224 / .3), transparent 70%),
+           radial-gradient(45% 40% at 55% 55%, rgb(198 220 244 / .9), transparent 70%);
+}
+a.contact:hover::before,
+a.contact:focus-visible::before { transform: scale(1.06); }
+a.contact:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+.contact__top { display: flex; flex-direction: column; gap: 16px; }
+.contact__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--r);
+  background: #fff;
+}
+.contact__name { font-family: var(--font-head); font-weight: 500; font-size: 22px; line-height: 32px; }
+.contact__info { display: flex; flex-direction: column; gap: 12px; font-weight: 300; font-size: 16px; line-height: 24px; }
+.contact__value { overflow-wrap: anywhere; }
+.contact__hint { position: relative; align-self: flex-start; color: rgb(21 21 20 / .6); transition: color .25s ease; }
+/* призыв к действию — ссылка: при наведении на карточку снизу проявляется линия
+   (так же, как у ссылок в шапке и подвале) */
+a.contact .contact__hint::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 1px;
+  background: var(--link-line);       /* тот же светлый цвет линии, что в шапке и подвале */
+  transform: scaleX(0);
+  transform-origin: right bottom;
+  transition: transform .35s cubic-bezier(.65, 0, .35, 1);
+}
+a.contact:hover .contact__hint::after,
+a.contact:focus-visible .contact__hint::after { transform: scaleX(1); transform-origin: left bottom; }
+a.contact:hover .contact__hint,
+a.contact:focus-visible .contact__hint { color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { a.contact .contact__hint::after { transition: none; } }
+.contact__ext {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 24px;
+  height: 24px;
+  transition: transform .25s ease;
+}
+a.contact:hover .contact__ext { transform: translate(2px, -2px); }
 
 /* ---------------------------------------------------------------------
    Подвал: слева QR + текст, справа две колонки ссылок
@@ -644,7 +752,7 @@ div.quote__text { display: flex; flex-direction: column; gap: 12px; }
   align-items: flex-start;
   gap: 32px;
   margin-top: calc(88 * var(--px));
-  padding: calc(72 * var(--px)) var(--m) calc(23 * var(--px));
+  padding: 24px var(--m) 24px var(--ml);
   background: #fff;
   font-size: 16px;
   font-weight: 300;                   /* Geologica Light, как в макете */
@@ -662,9 +770,12 @@ div.quote__text { display: flex; flex-direction: column; gap: 12px; }
 .site-footer__links a { transition: color .25s ease; }
 .site-footer__links a:hover,
 .site-footer__links a:focus-visible { color: var(--ink); }
-.site-footer__links ul { width: 141px; display: flex; flex-direction: column; gap: 6px; }
+.site-footer__links ul { width: calc(137 * var(--px)); min-width: 120px; display: flex; flex-direction: column; gap: 24px; }
+.site-footer__links a,
+.site-footer__links span { display: inline-flex; align-items: center; gap: 4px; }
 /* ссылки подвала ведут себя как меню в шапке: при наведении снизу проявляется тонкая линия */
 .site-footer__links a { position: relative; }
+.site-footer__links .ext-icon { opacity: 1; }
 .site-footer__links a::after {
   content: "";
   position: absolute;
@@ -679,28 +790,28 @@ div.quote__text { display: flex; flex-direction: column; gap: 12px; }
 .site-footer__links a:focus-visible::after { transform: scaleX(1); transform-origin: left bottom; }
 
 /* ---------------------------------------------------------------------
-   Иллюстрации (видеовизитка, кадры кейсов, концепции) — чёрно-белые,
-   при наведении становятся цветными. На сенсорных экранах цвет появляется,
-   когда блок проходит через середину экрана (класс .is-colored, index-v3.js).
+   Цвет при наведении. Видеовизитка — чёрно-белая целиком; у карточек
+   проектов и концепций чёрно-белый только фон (.duo__bg), мокапы и экраны
+   цветные всегда. На сенсорных экранах цвет появляется, когда блок проходит
+   через середину экрана (класс .is-colored, index-v3.js).
    --------------------------------------------------------------------- */
 .hero__video img,
-.card__body .shot,
-.concept__img {
+.duo__bg {
   filter: grayscale(1);
   transition: filter .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1);
 }
 .hero__video:hover img,
 .hero__video:focus-visible img,
 .hero__video.is-colored img,
-.card:hover .card__body .shot,
-.card:has(.card__link:focus-visible) .card__body .shot,
-.card.is-colored .card__body .shot,
-.concept:hover .concept__img,
-.concept.is-colored .concept__img { filter: grayscale(0); }
+.card:hover .duo__bg,
+.card:has(.card__link:focus-visible) .duo__bg,
+.card.is-colored .duo__bg,
+.concept:hover .duo__bg,
+.concept.is-colored .duo__bg { filter: grayscale(0); }
 
 @media (prefers-reduced-motion: reduce) {
   .site-header__nav a::after, .site-footer__links a::after, .card__title::after, .btn, .btn__arrow,
-  .hero__video img, .card__body .shot, .concept__img { transition: none; }
+  .hero__video img, .duo, .duo__bg { transition: none; }
 }
 
 /* =====================================================================
@@ -708,7 +819,7 @@ div.quote__text { display: flex; flex-direction: column; gap: 12px; }
    ===================================================================== */
 @container (max-width: 1023.98px) {
   .board { --px: 1px; }
-  .content { --m: 24px; --gap: 16px; }
+  .content { --m: 24px; --ml: var(--m); --gap: 16px; }
 
   .site-header { height: 56px; font-size: 15px; }
   .site-header__nav { gap: 24px; }
@@ -743,29 +854,34 @@ div.quote__text { display: flex; flex-direction: column; gap: 12px; }
 
   /* картинка концепции уменьшается — подпись уходит под неё, чтобы не наезжать на мокапы */
   .concept { overflow: visible; border-radius: 0; }
-  .concept__img { border-radius: var(--r); }
-  .concept:hover .concept__img { transform: none; }
+  .concept .duo { border-radius: var(--r); overflow: hidden; }
+  .concept:hover .duo { transform: none; }
   .concept__name,
-  .concept--dark .concept__name { position: static; padding-top: 8px; color: var(--muted); }
+  .concept .concept__name { position: static; padding-top: 8px; color: var(--muted); }
 
   .exp { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--gap); }
   .exp__card { min-height: 240px; }
-  .exp__btn { margin-top: 24px; }
+  .contacts { --pt: 56px; padding-top: 56px; }
+  .contacts__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px var(--gap); }
+  .contact { min-height: 240px; }
 
   .site-footer { flex-wrap: wrap; margin-top: 48px; padding: 56px var(--m) 48px; }
 }
 
 /* Узкий планшет: в шапке остаются только внешние ссылки. */
 @container (max-width: 759.98px) {
-  .site-header__nav a[href^="#"] { display: none; }
+  .site-header__nav { display: none; }
 }
 
 /* =====================================================================
    Телефон: всё в одну колонку.
    ===================================================================== */
 @container (max-width: 599.98px) {
-  .content { --m: 16px; --gap: 12px; }
+  .content { --m: 16px; --ml: var(--m); --gap: 12px; }
   .site-header { height: 52px; gap: 16px; }
+  /* на телефоне в шапке без стрелок ↗ — иначе «Телеграм» не помещается */
+  .site-header__ext { gap: 12px; }
+  .site-header__ext .ext-icon { display: none; }
   .site-header__nav { gap: 16px; }
 
   .hero { gap: 24px; padding-top: 20px; }
@@ -785,6 +901,10 @@ div.quote__text { display: flex; flex-direction: column; gap: 12px; }
   .card__logo, .exp__logo { width: 40px; height: 40px; }
   .exp { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .exp__card { min-height: 0; padding: 20px; }
+  .contacts { --pt: 48px; padding-top: 48px; }
+  .contacts__list { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .contact { min-height: 0; padding: 20px; gap: 32px; }
+  .contact__ext { top: 20px; right: 20px; }
   .exp__name { font-size: 20px; line-height: 28px; }
   .store { width: 40px; height: 40px; }
   .store__icon { width: 24px; height: 24px; }

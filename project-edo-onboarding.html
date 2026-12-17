@@ -3,328 +3,452 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Улучшение первой сессии в приложении ЭДО — кейс — Анастасия Вискунова</title>
+<title>Улучшение первой пользовательской сессии в приложении мобильного ЭДО — кейс — Анастасия Вискунова</title>
+<meta name="description" content="Кейс Nopaper: по обращениям в поддержку нашла, где пользователи теряются при выпуске подписи, и переделала эти экраны. Конверсия выпуска подписи выросла с 20,5% до 39,7%.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:wght@400;500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tokens.css?v=202610200300">
-<link rel="stylesheet" href="components.css?v=202610201000">
-<link rel="stylesheet" href="styles.css?v=202610222800">
-<link rel="stylesheet" href="case-study.css?v=202610221200">
-<link rel="stylesheet" href="project-edo-onboarding.css?v=202610190100">
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..500&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/lato-medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="index-v4.css">
+<link rel="stylesheet" href="case-edo.css">
 </head>
-<body>
+<body class="case-page">
 
-<header class="site-header site-header--compact is-scrolled">
-  <div class="wrap header-inner">
-    <div class="brand-mark">
-      <button type="button" class="menu-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="siteMenu" aria-label="Открыть меню">
-        <span class="menu-toggle__icon" aria-hidden="true"><span class="menu-toggle__bar"></span><span class="menu-toggle__bar"></span><span class="menu-toggle__bar"></span></span>
-      </button>
-      <a href="index.html" class="brand-signature-link" aria-label="На главную">
-        <svg class="brand-signature" viewBox="1 1 120 64" overflow="visible" fill="none" aria-hidden="true" focusable="false"><path d="M74.6364 1.00003C72.175 4.00341 67.667 10.0008 62.037 17.1592C55.37 25.6363 47.1296 35.7417 38.8516 44.4314C36.6099 46.7845 34.3655 49.0339 32.1488 51.119C23.1805 59.5548 14.6661 65.3021 8.6253 64.3579C-1.10613 62.8368 -1.10104 51.4439 6.245 46.8326C16.5867 40.3407 25.4202 45.0625 32.1488 51.119C36.3568 54.9067 39.7415 59.2164 42.157 61.6317C48.4346 67.9092 56.1187 63.9108 59.6109 61.6317C63.1228 59.3399 65.816 56.6196 67.8158 53.6904C73.9477 44.7087 73.5585 33.7629 70.2531 27.1818C69.1122 24.9102 66.3189 20.95 62.037 17.1592C56.2989 12.0791 47.8875 7.3032 37.197 7.3032C23.9655 7.3032 14.9276 19.8658 23.9655 31.601C28.0486 36.9026 33.2269 41.1365 38.8516 44.4314C48.2706 49.9491 58.9413 52.8337 67.8158 53.6904C71.392 54.0357 74.6766 54.0516 77.47 53.7779C76.7765 48.2499 83.2451 42.5487 86.0052 46.7686C88.468 50.5339 84.5435 53.0847 77.47 53.7779C77.7291 55.8432 78.9879 57.8843 81.8134 59.3748C86.1875 61.6823 86.7343 56.4443 91.1083 59.3748C93.4934 60.9728 96.7282 60.5631 99.5117 59.389C101.833 58.4098 103.84 56.899 104.779 55.5775C107.513 51.729 100.739 47.4287 98.4002 51.9946C96.5514 55.6032 97.832 58.0358 99.5117 59.389C100.301 60.0252 101.179 60.4227 101.861 60.5918C106.943 61.8511 111.341 54.4776 121 57.9142" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
-      </a>
-      <nav class="site-menu" id="siteMenu" hidden>
-        <a href="index.html#experience" class="site-menu__link">Опыт в проектах</a>
-        <a href="index.html#projects" class="site-menu__link">Кейсы</a>
-        <a href="index.html#process" class="site-menu__link">Как я работаю</a>
+<!-- Светлые линии-продолжения указателя (index-v4.js) -->
+<div class="guides" aria-hidden="true"><span class="guides__v"></span><span class="guides__h"></span></div>
+
+<div class="page">
+  <div class="board">
+
+    <!-- Линейка: штрихи рисует index-v3.js -->
+    <div class="ruler" aria-hidden="true"></div>
+
+    <div class="content">
+
+      <header class="site-header">
+        <a href="index-v4.html" class="site-header__name">Анастасия Вискунова</a>
+        <nav class="site-header__nav" aria-label="Разделы">
+          <a href="index-v4.html#about">Обо мне</a>
+          <a href="index-v4.html#projects">Проекты</a>
+          <a href="index-v4.html#concepts">Концепции</a>
+          <a href="index-v4.html#experience">Опыт работы</a>
+        </nav>
+        <nav class="site-header__ext" aria-label="Резюме и связь">
+          <a href="resume.html">Резюме <svg class="ext-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12L11.5 4.5M11.5 11V4.5H5" stroke="currentColor" stroke-width="1.2"/></svg></a>
+          <a href="https://t.me/A_Kid87" target="_blank" rel="noopener">Телеграм <svg class="ext-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12L11.5 4.5M11.5 11V4.5H5" stroke="currentColor" stroke-width="1.2"/></svg></a>
+        </nav>
+      </header>
+
+      <!-- Навигация по блокам: закреплена справа; в покое — штрихи, при наведении — названия разделов (case-edo.js) -->
+      <nav class="blocknav" aria-label="Разделы кейса">
+        <ul class="blocknav__list">
+          <li><a class="blocknav__item" href="#overview"><span class="blocknav__label">Обзор</span><span class="blocknav__mark" aria-hidden="true"></span></a></li>
+          <li><a class="blocknav__item" href="#context"><span class="blocknav__label">Контекст</span><span class="blocknav__mark" aria-hidden="true"></span></a></li>
+          <li><a class="blocknav__item" href="#problem"><span class="blocknav__label">Проблема</span><span class="blocknav__mark" aria-hidden="true"></span></a></li>
+          <li><a class="blocknav__item" href="#research"><span class="blocknav__label">Исследование</span><span class="blocknav__mark" aria-hidden="true"></span></a></li>
+          <li><a class="blocknav__item" href="#limits"><span class="blocknav__label">Ограничения</span><span class="blocknav__mark" aria-hidden="true"></span></a></li>
+          <li><a class="blocknav__item" href="#solution"><span class="blocknav__label">Гипотезы и решение</span><span class="blocknav__mark" aria-hidden="true"></span></a></li>
+          <li><a class="blocknav__item" href="#metrics"><span class="blocknav__label">Метрики</span><span class="blocknav__mark" aria-hidden="true"></span></a></li>
+          <li><a class="blocknav__item" href="#reflection"><span class="blocknav__label">Рефлексия</span><span class="blocknav__mark" aria-hidden="true"></span></a></li>
+        </ul>
       </nav>
-    </div>
-    <nav class="header-nav header-nav--buttons">
-      <a href="resume.html" class="btn">CV</a>
-      <a href="https://t.me/A_Kid87" target="_blank" rel="noopener" class="btn">Telegram</a>
-    </nav>
-  </div>
-</header>
+
+      <main class="case">
+
+        <!-- ============ Обзор ============ -->
+        <section class="case-overview" id="overview" aria-labelledby="case-title">
+          <div class="case-overview__head">
+            <div class="case-overview__intro">
+              <p class="case-meta">Senior designer · 2023 · Enterprise Software · Mobile App · B2B · B2C · CJM</p>
+              <h1 class="case-title" id="case-title">Улучшение первой пользовательской сессии в&nbsp;приложении мобильного ЭДО</h1>
+              <p class="case-lead">Нашла по обращениям в поддержку, где пользователи теряются при выпуске подписи, и&nbsp;переделала эти экраны. Конверсия выросла с&nbsp;20,5% до&nbsp;39,7%.</p>
+            </div>
+            <dl class="case-kpis">
+              <div class="case-kpi"><dt class="case-kpi__value">20,5%&nbsp;→&nbsp;39,7%</dt><dd class="case-kpi__label">Конверсия выпуска подписи</dd></div>
+              <div class="case-kpi"><dt class="case-kpi__value">79,5%&nbsp;→&nbsp;60,5%</dt><dd class="case-kpi__label">Отток на этапе выпуска НЭП</dd></div>
+              <div class="case-kpi case-kpi--wide"><dt class="case-kpi__value">+93%</dt><dd class="case-kpi__label">Пользователи с подписью</dd></div>
+            </dl>
+          </div>
+          <figure class="ill ill--hero">
+            <img src="assets/case-edo/hero@2x.webp" srcset="assets/case-edo/hero@2x.webp 2464w, assets/case-edo/hero@3x.webp 3696w" sizes="(min-width: 1024px) 86vw, 100vw" alt="Новые экраны выпуска подписи: короткое видео лица, сканирование лица, фото паспорта, съёмка разворота паспорта" width="3696" height="1248" decoding="async">
+          </figure>
+        </section>
+
+        <!-- ============ 01 Контекст и роль продукта ============ -->
+        <section class="case-sec" id="context" aria-labelledby="context-title">
+          <h2 class="case-sec__title" id="context-title">Контекст и роль продукта <span class="case-sec__num">01</span></h2>
+          <div class="case-sec__body">
+            <div class="case-text">
+              <p>Подпись выпускается через Nopaper eKYC — цифровую проверку личности без визита в&nbsp;офис.</p>
+              <p>MAU на старте — 32&nbsp;000. Технология работала, но обращения в&nbsp;поддержку показывали системные UX-дефекты.</p>
+            </div>
+
+            <!-- Обложка видео «Как было до изменений»: по клику открывается запись экрана (case-edo.js) -->
+            <figure class="ill">
+              <button class="cover" type="button" data-video="assets/video/vypusk-podpisi-do-mockup.mp4" aria-label="Смотреть видео: как было до изменений">
+                <img class="cover__phone" src="assets/case-edo/old-phone@2x.webp" srcset="assets/case-edo/old-phone@2x.webp 438w, assets/case-edo/old-phone@3x.webp 658w" sizes="(min-width: 1024px) 15vw, 30vw" alt="" width="658" height="1193" loading="lazy" decoding="async">
+                <span class="cover__play" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 16 18" fill="none"><path d="M15 7.27C16.33 8.04 16.33 9.96 15 10.73L3 17.66C1.67 18.43 0 17.47 0 15.93V2.07C0 .53 1.67-.43 3 .34L15 7.27Z" fill="#fff"/></svg></span>
+                <span class="cover__title">Как было<br>до изменений</span>
+              </button>
+            </figure>
+
+            <div class="case-block">
+              <h3 class="case-h3">Воронка выпуска электронной подписи</h3>
+              <figure class="ill">
+                <div class="scheme funnel-wrap">
+                  <div class="funnel">
+                    <ol class="funnel__row">
+                      <li class="funnel__step"><b>Регистрация</b><span>11&nbsp;423 чел.</span></li>
+                      <li class="funnel__arrow" aria-hidden="true"></li>
+                      <li class="funnel__step funnel__step--focus"><b>Выпуск подписи</b><span>9&nbsp;462 чел.</span></li>
+                      <li class="funnel__arrow" aria-hidden="true"></li>
+                      <li class="funnel__step"><b>Добавление компании</b><span>1&nbsp;945 чел.</span></li>
+                    </ol>
+                    <svg class="funnel__turn" width="589" height="56" viewBox="0 0 589 56" fill="none" aria-hidden="true"><path d="M579 6V20C579 25.3333 576.333 28 571 28H103C97.6667 28 95 30.6667 95 36V54M99 50L95 54L91 50" stroke-linecap="round" stroke-linejoin="round" stroke="#151514"/><circle cx="579" cy="3" r="2.5" fill="white" stroke="#151514"/></svg>
+                    <ol class="funnel__row" start="4">
+                      <li class="funnel__step"><b>Добавление документа</b><span>1&nbsp;180 чел. создали документ</span></li>
+                      <li class="funnel__arrow" aria-hidden="true"></li>
+                      <li class="funnel__step"><b>Добавление участника</b><span>524 чел.</span></li>
+                      <li class="funnel__arrow" aria-hidden="true"></li>
+                      <li class="funnel__step"><b>Отправка и подписание</b><span>443 чел.</span></li>
+                    </ol>
+                  </div>
+                  <p class="scheme__note">Анализировались обращения агентов Альфа Страхования, как самого многочисленного клиента</p>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 02 Проблема ============ -->
+        <section class="case-sec" id="problem" aria-labelledby="problem-title">
+          <h2 class="case-sec__title" id="problem-title">Проблема <span class="case-sec__num">02</span></h2>
+          <div class="case-sec__body case-sec__body--tight">
+            <div class="case-text">
+              <p>После проверки паспорта и&nbsp;биометрии система выдавала общую ошибку «повторите попытку»&nbsp;— иногда несколько раз подряд и&nbsp;без объяснения, что делать.</p>
+              <p>Для бизнеса это расходы на поддержку и&nbsp;тихий отток.</p>
+            </div>
+            <p class="case-text case-text--accent">Выпуск подписи — ключевой шаг для Activation Rate, и&nbsp;именно на него приходилась почти треть обращений в&nbsp;поддержку.</p>
+          </div>
+        </section>
+
+        <!-- ============ 03 Дизайн-исследование ============ -->
+        <section class="case-sec" id="research" aria-labelledby="research-title">
+          <h2 class="case-sec__title" id="research-title">Дизайн-исследование <span class="case-sec__num">03</span></h2>
+          <div class="case-sec__body case-sec__body--24">
+            <p class="case-text">Источником данных стали обращения в&nbsp;техническую поддержку: сотни запросов из CRM от клиентов Альфа-страхования за ноябрь 2023 — январь 2024.</p>
+
+            <figure class="ill">
+              <img class="ill__img" src="assets/case-edo/requests@2x.webp" srcset="assets/case-edo/requests@2x.webp 1480w, assets/case-edo/requests@3x.webp 2220w" sizes="(min-width: 1024px) 52vw, 100vw" alt="Стопка листов: фрагмент выгрузки обращений в техподдержку из CRM" width="2220" height="1326" loading="lazy" decoding="async">
+              <figcaption class="ill__cap">Фрагмент выгрузки обращений в&nbsp;техподдержку из CRM</figcaption>
+            </figure>
+
+            <p class="case-text">Тексты обращений классифицировала с&nbsp;помощью ChatGPT.</p>
+
+            <div class="patterns">
+              <div class="pattern">
+                <h3 class="pattern__title"><img src="assets/case-edo/icon-face.svg" alt="" width="20" height="20">Проблемы при сканировании лица</h3>
+                <ul class="dash-list">
+                  <li>Очки или головной убор</li>
+                  <li>Слабое / слишком яркое освещение</li>
+                  <li>Блики или нечёткие участки на лице</li>
+                </ul>
+              </div>
+              <div class="pattern">
+                <h3 class="pattern__title"><img src="assets/case-edo/icon-passport.svg" alt="" width="20" height="20">Проблемы при сканировании паспорта</h3>
+                <ul class="dash-list">
+                  <li>Рукописное заполнение, заломы, потёртости</li>
+                  <li>Снимают отдельные страницы, а&nbsp;не разворот</li>
+                </ul>
+              </div>
+            </div>
+
+            <p class="case-text">Затем разложила найденные паттерны по шагам сценария в&nbsp;User Journey Map&nbsp;— так стало видно, на каком экране и&nbsp;почему пользователи сдаются.</p>
+            <p class="ill__cap ill__cap--above">UJM: анализ опыта внутри приложения</p>
+            <figure class="ill ill--dark">
+              <a class="ujm" href="assets/case-edo/ujm@full.webp" data-zoom aria-label="Открыть User Journey Map в полном размере">
+                <img class="ill__img" src="assets/case-edo/ujm@2x.webp" srcset="assets/case-edo/ujm@2x.webp 1480w, assets/case-edo/ujm@3x.webp 2220w" sizes="(min-width: 1024px) 52vw, 100vw" alt="User Journey Map: этапы выпуска подписи, цели, барьеры и решения для каждого экрана" width="2220" height="1002" loading="lazy" decoding="async">
+                <span class="ujm__hint">Открыть в&nbsp;полном размере</span>
+              </a>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ============ 04 Ограничения ============ -->
+        <section class="case-sec" id="limits" aria-labelledby="limits-title">
+          <h2 class="case-sec__title" id="limits-title">Ограничения <span class="case-sec__num">04</span></h2>
+          <div class="case-sec__body">
+            <p class="case-text">Модуль сканирования — сторонний, менять его нельзя. Поэтому работала с&nbsp;экранами перед ним: там формируются ожидания и&nbsp;решение «идти дальше или выйти».</p>
+          </div>
+        </section>
+
+        <!-- ============ 05 Гипотезы и решение ============ -->
+        <section class="case-sec case-sec--stack" id="solution" aria-labelledby="solution-title">
+          <div class="case-sec__row">
+            <h2 class="case-sec__title" id="solution-title">Гипотезы и решение <span class="case-sec__num">05</span></h2>
+            <div class="case-sec__body case-sec__body--24">
+              <p class="case-text">Гипотезы на основе UJM:</p>
+              <ul class="dash-list case-text">
+                <li>Один понятный путь на главной («Выпустите подпись, чтобы получить акт»)&nbsp;— человек сразу понимает, что делать, и&nbsp;реже уходит с&nbsp;экрана.</li>
+                <li>Образец снимка (разворот паспорта, лицо без очков при ровном свете)&nbsp;— человек с&nbsp;первого раза делает подходящее фото: меньше пересъёмок и&nbsp;обращений «не проходит сканирование».</li>
+                <li>«Сфотографировать паспорт» вместо «Далее»&nbsp;— человек знает, что будет дальше, не боится нажать и&nbsp;реже закрывает экран или возвращается назад.</li>
+                <li>Кнопка поддержки на проблемных шагах (проверка ФНС, сверка данных)&nbsp;— застрявший человек решает вопрос, не выходя из сценария, и&nbsp;не бросает регистрацию.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- «Было / Стало»: два слайда (паспорт, лицо) переключаются табами.
+               Подсказки открываются парами по нажатию на бабл — «было» и «стало» вместе (case-edo.js). -->
+          <figure class="ill ill--wide">
+            <div class="scheme ba" data-ba>
+              <div class="ba__tabs" role="tablist" aria-label="Сценарий">
+                <button class="ba__tab" role="tab" type="button" id="ba-tab-passport" aria-controls="ba-passport" aria-selected="true">Фото паспорта</button>
+                <button class="ba__tab" role="tab" type="button" id="ba-tab-face" aria-controls="ba-face" aria-selected="false" tabindex="-1">Видео лица</button>
+              </div>
+
+              <!-- Слайд 1: фото паспорта -->
+              <div class="ba__slide" id="ba-passport" role="tabpanel" aria-labelledby="ba-tab-passport" data-default-pair="1">
+                <div class="ba__hints ba__hints--was" aria-live="polite">
+                  <div class="hint" data-pair="1" id="hp-w1"><p class="hint__title">1. Абстрактная иллюстрация</p><p class="hint__text">Пользователь вынужден додумывать, что произойдёт на&nbsp;следующем шаге</p></div>
+                  <div class="hint" data-pair="2" id="hp-w2"><p class="hint__title">2. Нет условий съёмки</p><p class="hint__text">Не сказано про свет, блики и&nbsp;оригинал&nbsp;— снимки с&nbsp;первого раза не проходят</p></div>
+                  <div class="hint" data-pair="3" id="hp-w3"><p class="hint__title">3. Пассивный CTA</p><p class="hint__text">Кнопка «Далее» делает пользователя ведомым, лишая чувства контроля</p></div>
+                </div>
+
+                <div class="ba__phones">
+                  <div class="ba__col">
+                    <p class="ba__label">Было</p>
+                    <div class="phone phone--was">
+                      <img src="assets/case-edo/was-passport@2x.webp" srcset="assets/case-edo/was-passport@2x.webp 581w, assets/case-edo/was-passport@3x.webp 872w" sizes="(min-width: 1024px) 20vw, 40vw" alt="Было: экран «Фото паспорта» с абстрактной иконкой и кнопкой «Далее»" width="872" height="1593" loading="lazy" decoding="async">
+                      <button class="bubble" type="button" data-pair="1" style="--x:135.2;--y:124.1" aria-controls="hp-w1 hp-n1" aria-expanded="false"><span class="visually-hidden">Подсказка </span>1</button>
+                      <button class="bubble" type="button" data-pair="2" style="--x:217.8;--y:195.8" aria-controls="hp-w2 hp-n2" aria-expanded="false"><span class="visually-hidden">Подсказка </span>2</button>
+                      <button class="bubble" type="button" data-pair="3" style="--x:197.2;--y:401.1" aria-controls="hp-w3 hp-n3" aria-expanded="false"><span class="visually-hidden">Подсказка </span>3</button>
+                    </div>
+                  </div>
+                  <svg class="ba__arrow" width="64" height="12" viewBox="0 0 64 12" fill="none" aria-hidden="true"><path d="M2 6H60M54 1L60 6L54 11" stroke="#8C8C8C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <div class="ba__col">
+                    <p class="ba__label">Стало</p>
+                    <div class="phone phone--now">
+                      <img src="assets/case-edo/now-passport@2x.webp" srcset="assets/case-edo/now-passport@2x.webp 560w, assets/case-edo/now-passport@3x.webp 840w" sizes="(min-width: 1024px) 20vw, 40vw" alt="Стало: экран «Фото паспорта» с иллюстрацией разворота, условиями съёмки и кнопкой «Перейти к фото»" width="840" height="1586" loading="lazy" decoding="async">
+                      <button class="bubble" type="button" data-pair="1" style="--x:161;--y:80.1" aria-controls="hp-w1 hp-n1" aria-expanded="false"><span class="visually-hidden">Подсказка </span>1</button>
+                      <button class="bubble" type="button" data-pair="2" style="--x:188.3;--y:247.4" aria-controls="hp-w2 hp-n2" aria-expanded="false"><span class="visually-hidden">Подсказка </span>2</button>
+                      <button class="bubble" type="button" data-pair="3" style="--x:192.3;--y:376.3" aria-controls="hp-w3 hp-n3" aria-expanded="false"><span class="visually-hidden">Подсказка </span>3</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ba__hints ba__hints--now" aria-live="polite">
+                  <div class="hint" data-pair="1" id="hp-n1"><p class="hint__title">1. Визуальная подсказка</p><p class="hint__text">Иллюстрация показывает, что именно снимать: разворот паспорта целиком</p></div>
+                  <div class="hint" data-pair="2" id="hp-n2"><p class="hint__title">2. Конкретный сценарий</p><p class="hint__text">Чётко сказано, какие условия создать: оригинал, хорошее освещение, без бликов</p></div>
+                  <div class="hint" data-pair="3" id="hp-n3"><p class="hint__title">3. Активный CTA</p><p class="hint__text">Кнопка «Перейти к фото» возвращает контроль пользователю, повышая уверенность</p></div>
+                </div>
+              </div>
+
+              <!-- Слайд 2: видео лица -->
+              <div class="ba__slide" id="ba-face" role="tabpanel" aria-labelledby="ba-tab-face" data-default-pair="1" hidden>
+                <div class="ba__hints ba__hints--was" aria-live="polite">
+                  <div class="hint" data-pair="1" id="hf-w1"><p class="hint__title">1. Неконкретная формулировка</p><p class="hint__text">Из фразы «Определим, что вы живой человек» непонятно, что сейчас будет запись видео лица</p></div>
+                  <div class="hint" data-pair="2" id="hf-w2"><p class="hint__title">2. Размытые инструкции</p><p class="hint__text">Нет тайминга и&nbsp;конкретики, неизвестность рождает страх и&nbsp;желание закрыть экран</p></div>
+                  <div class="hint" data-pair="3" id="hf-w3"><p class="hint__title">3. Не все экраны содержат гарантии безопасности</p><p class="hint__text">На фото паспорта есть, а&nbsp;на liveness-test нет</p></div>
+                </div>
+
+                <div class="ba__phones">
+                  <div class="ba__col">
+                    <p class="ba__label">Было</p>
+                    <div class="phone phone--was">
+                      <img src="assets/case-edo/was-face@2x.webp" srcset="assets/case-edo/was-face@2x.webp 581w, assets/case-edo/was-face@3x.webp 872w" sizes="(min-width: 1024px) 20vw, 40vw" alt="Было: экран «Определим, что вы живой человек» с кнопкой «Далее»" width="872" height="1593" loading="lazy" decoding="async">
+                      <button class="bubble" type="button" data-pair="1" style="--x:212.7;--y:162.5" aria-controls="hf-w1 hf-n1" aria-expanded="false"><span class="visually-hidden">Подсказка </span>1</button>
+                      <button class="bubble" type="button" data-pair="2" style="--x:217.8;--y:211.2" aria-controls="hf-w2 hf-n2" aria-expanded="false"><span class="visually-hidden">Подсказка </span>2</button>
+                      <button class="bubble" type="button" data-pair="3" style="--x:197.2;--y:353.1" aria-controls="hf-w3 hf-n3" aria-expanded="false"><span class="visually-hidden">Подсказка </span>3</button>
+                    </div>
+                  </div>
+                  <svg class="ba__arrow" width="64" height="12" viewBox="0 0 64 12" fill="none" aria-hidden="true"><path d="M2 6H60M54 1L60 6L54 11" stroke="#8C8C8C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <div class="ba__col">
+                    <p class="ba__label">Стало</p>
+                    <div class="phone phone--now">
+                      <img src="assets/case-edo/now-face@2x.webp" srcset="assets/case-edo/now-face@2x.webp 560w, assets/case-edo/now-face@3x.webp 840w" sizes="(min-width: 1024px) 20vw, 40vw" alt="Стало: экран «Короткое видео лица» с условиями съёмки и кнопкой «Перейти к видео»" width="840" height="1586" loading="lazy" decoding="async">
+                      <button class="bubble" type="button" data-pair="1" style="--x:195.5;--y:187.1" aria-controls="hf-w1 hf-n1" aria-expanded="false"><span class="visually-hidden">Подсказка </span>1</button>
+                      <button class="bubble" type="button" data-pair="2" style="--x:194.9;--y:231.3" aria-controls="hf-w2 hf-n2" aria-expanded="false"><span class="visually-hidden">Подсказка </span>2</button>
+                      <button class="bubble" type="button" data-pair="3" style="--x:188.4;--y:419" aria-controls="hf-w3 hf-n3" aria-expanded="false"><span class="visually-hidden">Подсказка </span>3</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ba__hints ba__hints--now" aria-live="polite">
+                  <div class="hint" data-pair="1" id="hf-n1"><p class="hint__title">1. Снимает тревогу</p><p class="hint__text">Чёткое понимание, что будет дальше</p></div>
+                  <div class="hint" data-pair="2" id="hf-n2"><p class="hint__title">2. Конкретный сценарий</p><p class="hint__text">Чётко сказано, какие условия создать: яркость экрана, хорошее освещение, без шапки, очков и&nbsp;маски</p></div>
+                  <div class="hint" data-pair="3" id="hf-n3"><p class="hint__title">3. Безопасность заранее</p><p class="hint__text">Упоминание 152-ФЗ до нажатия кнопки снимает главный страх за биометрию, снижая порог входа</p></div>
+                </div>
+              </div>
+            </div>
+            <figcaption class="ill__cap">Экраны «Было / Стало»: интро сканирования лица и&nbsp;паспорта. Нажмите на&nbsp;номер на&nbsp;экране, чтобы открыть подсказку</figcaption>
+          </figure>
+
+          <div class="case-sec__row">
+            <div class="case-sec__spacer" aria-hidden="true"></div>
+            <div class="case-sec__body case-sec__body--24">
+              <p class="case-text">Для каждого вида ошибки спроектировала отдельный экран с&nbsp;пошаговой инструкцией.</p>
+              <figure class="ill">
+                <div class="scheme errors">
+                  <div class="hint hint--static">
+                    <p class="hint__title hint__title--lg">Бесполезный экран ошибки</p>
+                    <p class="hint__text hint__text--lg">Пользователь не понимал, в&nbsp;чём проблема, не устранял её, а&nbsp;просто повторял попытки.</p>
+                  </div>
+                  <div class="errors__phones">
+                    <p class="errors__labels" aria-hidden="true"><span>Было</span><span>Стало</span></p>
+                    <img src="assets/case-edo/errors-phones@2x.webp" srcset="assets/case-edo/errors-phones@2x.webp 984w, assets/case-edo/errors-phones@3x.webp 1476w" sizes="(min-width: 1024px) 35vw, 80vw" alt="Было: экран «Ошибка идентификации» с одной кнопкой «Повторить попытку». Стало: отдельные экраны для каждой ошибки с пошаговой инструкцией и входом в поддержку" width="1476" height="799" loading="lazy" decoding="async">
+                  </div>
+                </div>
+                <figcaption class="ill__cap">Экраны ошибок «Было / Стало»</figcaption>
+              </figure>
+              <p class="case-text">Из-за сроков сознательно пропустили юзабилити-тестирование и&nbsp;опирались на UJM. Результат оценивали по конверсии через полгода после релиза.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 06 Метрики ============ -->
+        <section class="case-sec" id="metrics" aria-labelledby="metrics-title">
+          <h2 class="case-sec__title" id="metrics-title">Метрики <span class="case-sec__num">06</span></h2>
+          <div class="case-sec__body case-sec__body--24">
+            <p class="case-text">Через полгода снова проанализировали воронку и&nbsp;обращения. Других изменений в&nbsp;сценарии не было, поэтому рост можно связать с&nbsp;редизайном.</p>
 
 
-<main class="case-main">
+            <figure class="ill">
+              <div class="scheme tables">
+                <div class="table-wrap">
+                  <p class="tables__title">Показатели изменения выпуска подписи в&nbsp;динамике</p>
+                  <table class="mtable mtable--4">
+                    <thead><tr><th scope="col">Показатель</th><th scope="col">До</th><th scope="col">После</th><th scope="col">Изменение</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Отток на этапе выпуска НЭП</th><td>79,5%</td><td>60,5%</td><td>−19,2&nbsp;п.п.</td></tr>
+                      <tr><th scope="row">Конверсия в&nbsp;выпуск подписи</th><td>20,5%</td><td>39,7%</td><td>+19,2&nbsp;п.п.</td></tr>
+                      <tr><th scope="row">Количество пользователей с&nbsp;подписью</th><td>20,5%</td><td>39,7%</td><td>+1&nbsp;811 (+93%)</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="table-wrap">
+                  <p class="tables__title">Общие цифры</p>
+                  <table class="mtable mtable--3">
+                    <thead><tr><th scope="col">Показатель</th><th scope="col">До</th><th scope="col">После</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">База для расчёта</th><td>9&nbsp;462</td><td>14&nbsp;100</td></tr>
+                      <tr><th scope="row">Выпустило подпись</th><td>1&nbsp;945</td><td>5&nbsp;600</td></tr>
+                      <tr><th scope="row">Не выпустило подпись (отток)</th><td>7&nbsp;517</td><td>5&nbsp;706</td></tr>
+                      <tr><th scope="row">Доля оттока</th><td>79,5%</td><td>60,3%</td></tr>
+                      <tr><th scope="row">Доля конверсии</th><td>20,5%</td><td>39,7%</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <figcaption class="ill__cap">Метрики до и&nbsp;после редизайна</figcaption>
+            </figure>
 
-  <div class="case-back-wrap">
-    <a href="index.html" class="case-back">
-      <svg class="case-back__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M11.9745 7.41406L8.22446 11.1641H19.1639V12.6641H8.22446L11.9745 16.4141L10.9139 17.4746L5.35336 11.9141L10.9139 6.35352L11.9745 7.41406Z" fill="currentColor"/></svg>
-      На главную
-    </a>
-  </div>
+            <p class="case-text">Обращений в&nbsp;поддержку не стало меньше&nbsp;— вероятно, потому что вход в&nbsp;неё появился прямо на экранах перед сканированием.</p>
+          </div>
+        </section>
 
-  <section class="case-intro reveal-up">
-    <div class="case-intro-heading">
-      <p class="project-meta">Senior designer &nbsp;◦&nbsp; 2023</p>
-      <h1 class="project-title">Улучшение первой пользовательской сессии в приложении мобильного ЭДО</h1>
-    </div>
-    <div class="tags">
-      <span class="tag">#Mobile_App</span>
-      <span class="tag">#B2C</span>
-      <span class="tag">#B2B</span>
-      <span class="tag">#ЭДО</span>
-      <span class="tag">#CJM</span>
-      <span class="tag">#VoC</span>
-    </div>
-    <p class="project-desc">
-      Самостоятельно проанализировала воронку конверсии первой пользовательской сессии
-      на основе обращений в техподдержку, улучшила экраны выпуска электронной подписи,
-      добившись роста конверсии выпуска подписи с 20,5% до 39,7%
-    </p>
-    <div class="case-highlights">
-      <ul class="case-highlights__list">
-        <li class="case-highlight">
-          <p class="case-highlight__value">39,7%</p>
-          <p class="case-highlight__label">конверсия выпуска подписи (было 20,5%)</p>
-        </li>
-        <li class="case-highlight">
-          <p class="case-highlight__value">60,5%</p>
-          <p class="case-highlight__label">отток на этапе выпуска НЭП (было 79,5%)</p>
-        </li>
-        <li class="case-highlight">
-          <p class="case-highlight__value">+93%</p>
-          <p class="case-highlight__label">пользователей с подписью</p>
-        </li>
-      </ul>
-      <p class="case-highlights__note">Замер примерно через полгода после релиза; других значимых изменений в сценарии за это время не было.</p>
-    </div>
-    <div class="case-app-links">
-      <a href="https://www.behance.net/gallery/222635355/Cervis-mobilnogo-dokumentooborota" target="_blank" rel="noopener" class="case-app-link case-app-link--behance">
-        Смотреть на Behance
-        <svg class="case-app-link__arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12.543 16.4141L16.293 12.6641L5.35352 12.6641L5.35352 11.1641L16.293 11.1641L12.543 7.41406L13.6035 6.35352L19.1641 11.9141L13.6035 17.4746L12.543 16.4141Z" fill="currentColor"/></svg>
-      </a>
-      <div class="case-app-links__stores">
-        <a href="https://apps.apple.com/ru/app/nopaper/id1537379587" target="_blank" rel="noopener" class="case-app-link case-app-link--store">
-          <svg class="case-app-link__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M15.9021 6.81076C17.6136 6.61775 19.2027 7.38733 20.3191 8.65841C20.3257 8.66591 20.3328 8.67423 20.3396 8.68185C20.4437 8.79874 20.4094 9.01132 20.2771 9.09494L20.0242 9.27072C19.7719 9.46201 19.5286 9.68873 19.368 9.85373L19.1932 10.0442C17.456 12.0579 17.9494 15.2826 20.1355 16.7932C20.4024 16.9776 20.7014 17.1327 20.992 17.2844C21.0912 17.3362 21.1284 17.4599 21.0779 17.5598L20.8074 18.1301C20.7181 18.3229 20.6279 18.5144 20.5291 18.6906L20.2566 19.1662C19.6023 20.2836 18.8086 21.4426 17.8445 22.2629C17.0072 22.9757 15.9412 23.2256 14.9471 22.7707C13.9513 22.3152 13.2281 22.005 12.1023 22.1233C11.7988 22.1521 11.2847 22.2016 11.0096 22.3313C9.52272 23.0327 8.33451 23.4211 6.9412 22.2297C6.34241 21.7176 5.91498 21.1782 5.4412 20.51C4.12195 18.6492 3.24038 16.4299 3.04471 14.1496C2.88963 12.408 3.10928 10.5678 4.15897 9.12521L4.38065 8.84201C5.3391 7.69821 6.58222 6.93426 8.08378 6.79416C8.21814 6.77352 8.60022 6.78569 8.73417 6.79611C9.17606 6.83488 9.61252 6.92242 10.0349 7.05783C10.8276 7.31232 11.4744 7.64415 12.3318 7.66818C13.1336 7.69055 13.6902 7.42186 14.3719 7.17501L14.6736 7.0715C15.0738 6.94511 15.4851 6.85736 15.9021 6.81076ZM17.9461 8.88888C17.3606 8.56716 16.7252 8.42907 16.0935 8.50021H16.0916C15.7841 8.53455 15.4804 8.59939 15.1853 8.69259C15.0262 8.74431 14.8719 8.8016 14.6873 8.8713C14.5102 8.9382 14.289 9.02246 14.0594 9.09689C13.5711 9.25516 12.9931 9.38724 12.284 9.3674C11.1044 9.33434 10.0048 8.83415 9.51542 8.67697C9.21411 8.58045 8.90281 8.51726 8.58768 8.48947C8.5859 8.48937 8.58394 8.48958 8.58182 8.48947C8.56781 8.48871 8.54922 8.48834 8.52811 8.48751C8.48564 8.48585 8.43659 8.48421 8.38846 8.48361C8.34457 8.48306 8.3085 8.48305 8.28299 8.48361L8.24198 8.48751C7.26455 8.57866 6.40901 9.06786 5.68339 9.9338C4.90901 10.858 4.62704 12.1747 4.71561 13.6926L4.73807 13.9983V14.0041C4.90513 15.9514 5.66437 17.8865 6.82792 19.5276C7.27132 20.153 7.60457 20.5597 8.04667 20.9377C8.45333 21.2854 8.67964 21.3024 8.84745 21.2932C9.13827 21.2772 9.5373 21.1464 10.284 20.7942L10.2849 20.7932C10.6531 20.6197 11.0527 20.5468 11.2771 20.511C11.408 20.49 11.5372 20.4731 11.6521 20.4602L11.9422 20.4309C13.5516 20.2662 14.6378 20.7599 15.6541 21.2248C15.9282 21.3502 16.3004 21.3456 16.743 20.969C17.5586 20.275 18.2835 19.1965 18.948 18.0295C16.1521 15.9062 15.5247 11.6335 17.9461 8.88888Z" fill="currentColor"/><path d="M15.1156 0.140946C15.5766 0.104865 16.0328 0.257505 16.3783 0.564774C16.7239 0.872145 16.9298 1.30772 16.9477 1.76985C16.9482 1.78323 16.9483 1.79658 16.9486 1.80989L16.9525 2.27962C16.9495 2.47245 16.9393 2.68748 16.9125 2.88118C16.7859 3.79766 16.417 4.70499 15.849 5.42415C15.2965 6.12363 14.4191 6.79737 13.2641 6.8636L13.265 6.86556L13.1576 6.87337C12.2231 6.93763 11.4124 6.23346 11.3451 5.29915C11.3275 5.05375 11.31 4.63795 11.3529 4.26497C11.5642 2.42988 12.8683 0.54115 14.8002 0.177079C14.8809 0.161658 14.949 0.153623 14.9779 0.150712C15.0139 0.1471 15.0457 0.145266 15.0658 0.143876C15.0861 0.142473 15.1062 0.140489 15.1147 0.139969C15.1286 0.139115 15.1241 0.140284 15.1156 0.140946ZM15.1195 1.84602C14.1103 2.03371 13.1926 3.14684 13.0414 4.45931C13.0169 4.67217 13.0249 4.96151 13.0404 5.17708L13.1488 5.16927C14.1954 5.1217 15.0525 3.92549 15.2289 2.64876C15.2602 2.42222 15.2557 2.08869 15.2494 1.85579C15.2492 1.84895 15.2487 1.84212 15.2484 1.83528C15.2149 1.83791 15.1505 1.84016 15.1195 1.84602Z" fill="currentColor"/></svg>
-          App Store
-        </a>
-        <a href="https://play.google.com/store/apps/details?id=com.abanking.nopaperlkk" target="_blank" rel="noopener" class="case-app-link case-app-link--store">
-          <svg class="case-app-link__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5.17969 0.819336C5.27017 0.861634 5.38651 0.887394 5.54199 0.923828C5.65031 0.949211 5.77499 0.97932 5.89648 1.02734L6.0166 1.08105C6.42349 1.29381 6.8218 1.51512 7.2207 1.73535L19.7861 8.66992C20.0098 8.79317 20.4078 9.00468 20.7559 9.19727C21.1126 9.39463 21.4713 9.60113 21.6758 9.75098L21.8301 9.87012C22.1794 10.1614 22.4511 10.5363 22.6211 10.96L22.7109 11.2227C22.8892 11.8418 22.8506 12.5064 22.5957 13.1045V13.1064C22.3867 13.585 22.0471 13.9947 21.6172 14.291C21.4617 14.4002 21.2679 14.5155 21.0723 14.625L20.5186 14.9277L6.89941 22.4424C6.4862 22.6722 6.06088 22.9388 5.55957 23.0771C5.54088 23.0823 5.50848 23.0915 5.47363 23.1006C5.43756 23.11 5.39601 23.1207 5.35547 23.1318C5.31478 23.143 5.27672 23.1537 5.24707 23.1631C5.23212 23.1678 5.22017 23.172 5.21289 23.1748L5.17188 23.2002H4.31934L4.27344 23.1738C4.26543 23.1692 4.23843 23.158 4.18945 23.1445C4.14443 23.1322 4.09906 23.122 4.05762 23.1123C3.16848 22.904 2.41053 22.2961 2.03809 21.4521C1.79447 20.8995 1.80605 20.3646 1.80469 19.8242C1.80278 19.0729 1.80362 18.3164 1.80371 17.5635L1.80469 6.51855C1.80468 5.50382 1.78518 4.45235 1.82422 3.43652C1.87146 2.21153 2.898 1.14391 4.04688 0.890625C4.15015 0.867861 4.24717 0.846353 4.30762 0.818359L4.34766 0.799805H5.13965L5.17969 0.819336ZM13.0381 18.8262L8.17871 21.5078L6.80273 22.2686L18.2646 15.9434L13.0381 18.8262ZM13.457 12.7949C12.9666 13.2568 12.4365 13.8105 11.959 14.2881L6.13965 20.1064C5.72017 20.526 5.25661 20.9728 4.84082 21.4062C4.88982 21.4036 4.9312 21.3987 4.96191 21.3916C5.20677 21.3347 5.48296 21.2042 5.77246 21.0459C6.04492 20.8969 6.36005 20.7056 6.61133 20.5742L13.5859 16.7227L15.0088 15.9434C15.4007 15.729 15.79 15.5116 16.1748 15.2939C15.8535 15.0058 15.2869 14.4784 14.749 13.9785C14.3923 13.647 14.0446 13.3245 13.7803 13.084C13.6481 12.9637 13.5375 12.8647 13.458 12.7959L13.457 12.7949ZM3.5752 4.3457C3.57273 4.77452 3.58082 5.1991 3.58105 5.44238V19.0752C3.58112 19.4285 3.57613 19.7988 3.58301 20.1562C4.03396 19.7167 4.48651 19.2556 4.93164 18.8105L10.6924 13.0498C11.1625 12.5798 11.6674 12.0597 12.1562 11.5889C11.457 10.9796 10.65 10.1977 9.98828 9.58789L5.38184 5.33984L3.95801 4.02344C3.91151 3.98044 3.7691 3.84717 3.62598 3.7168C3.61472 3.70654 3.60295 3.69663 3.5918 3.68652C3.58182 3.87563 3.57658 4.10581 3.5752 4.3457ZM2.00391 14.9277L2.00488 12.1201V6.51855L2.00391 14.9277ZM17.5332 14.3994L17.7793 14.6387L17.5342 14.3994H17.5332ZM17.0508 9.19043C16.7303 9.5282 16.399 9.85959 16.0664 10.1855C15.6958 10.5488 15.3268 10.9077 14.9736 11.2744C14.8944 11.3567 14.8058 11.4439 14.7178 11.5293C15.4341 12.1985 16.1536 12.8645 16.877 13.5264C17.1593 13.7867 17.5176 14.1036 17.8115 14.3906L18.2637 14.1396L18.2646 14.1387L19.6982 13.3516C19.8452 13.2707 20.0474 13.1658 20.2471 13.0518C20.4496 12.9361 20.6247 12.8255 20.7158 12.7432C20.8522 12.6199 20.9523 12.4615 21.0049 12.2861C21.0803 12.027 21.0493 11.7483 20.9189 11.5117L20.8789 11.4482C20.7753 11.3027 20.5987 11.1609 20.3789 11.0234C20.1286 10.8669 19.8633 10.7393 19.6357 10.6152C18.7664 10.141 17.9162 9.65807 17.0508 9.19043ZM5.95312 3.4668C6.71298 4.17024 7.73143 5.09977 8.77734 6.05469C10.7004 7.81043 12.7272 9.66061 13.4092 10.3301L14.4326 9.30957C14.715 9.02714 15.1054 8.61628 15.4365 8.29785C14.2969 7.68648 13.1497 7.05504 12.0049 6.41895L8.34082 4.38184L6.34082 3.27637C5.95178 3.06087 5.56109 2.83074 5.17383 2.65625C5.13819 2.64021 5.09528 2.62646 5.0459 2.61621C5.26674 2.82791 5.578 3.11953 5.95312 3.4668ZM16.1748 6.90723L19.6895 8.84473L9.31934 3.12207L16.1748 6.90723Z" fill="currentColor"/></svg>
-          Google Play
-        </a>
-      </div>
-    </div>
-  </section>
+        <!-- ============ 07 Рефлексия ============ -->
+        <section class="case-sec" id="reflection" aria-labelledby="reflection-title">
+          <h2 class="case-sec__title" id="reflection-title">Рефлексия <span class="case-sec__num">07</span></h2>
+          <div class="case-sec__body case-sec__body--24">
+            <p class="case-text">Отток всё ещё высокий: почти 6&nbsp;из&nbsp;10 пользователей не доходят до подписи.</p>
+            <p class="case-text">Узкие места — сканирование лица и&nbsp;паспорта: они зависят от света, очков, ракурса и&nbsp;состояния документа. Инструкции не убирают саму необходимость сканировать.</p>
+            <div class="takeaways">
+              <div class="takeaway">
+                <p class="takeaway__label">Вывод</p>
+                <p class="takeaway__text">Я&nbsp;смягчила последствия, но не устранила причину: процесс стал понятнее, но остался сложным.</p>
+              </div>
+              <div class="takeaway">
+                <p class="takeaway__label">Следующий шаг</p>
+                <p class="takeaway__text">Дальше — заменить сканирование на МТС&nbsp;ID: пользователь вводит серию и&nbsp;номер паспорта вручную, и&nbsp;сценарий сводится к&nbsp;одному действию.</p>
+              </div>
+            </div>
+          </div>
+        </section>
 
-  <div class="case-macbook reveal" role="button" tabindex="0" data-lightbox-src="assets/onboarding-hero.png" data-lightbox-alt="Экраны запуска биометрии и сканирования паспорта в приложении ЭДО: интро к видео лица, захват лица в кольце, интро к фото паспорта и захват разворота паспорта" aria-label="Открыть иллюстрацию крупнее">
-    <img src="assets/onboarding-hero.png" alt="Экраны запуска биометрии и сканирования паспорта в приложении ЭДО: интро к видео лица, захват лица в кольце, интро к фото паспорта и захват разворота паспорта">
-  </div>
+        <!-- ============ Навигация по кейсам: предыдущий / следующий ============ -->
+        <nav class="case-nav" aria-label="Другие кейсы">
+          <div class="case-nav__item">
+            <p class="case-nav__label">← Предыдущий кейс</p>
+            <div class="card">
+                <div class="card__head">
+                  <span class="card__logo card__logo--artsofte"><img src="assets/v4/mark-artsofte.svg" alt="" width="48" height="48"></span>
+                  <div class="card__text">
+                    <p class="card__name"><a class="card__link" rel="prev" href="project-corporate-portal.html"><span class="card__title">Корпоративный портал вместо Bitrix24</span></a></p>
+                    <p class="card__lead">До 8&nbsp;часов рабочего времени экономии на сотрудника в месяц (прогноз)</p>
+                  </div>
+                </div>
+                <div class="card__body">
+                  <div class="duo"><img class="duo__bg" src="assets/v5/card1-bg@2x.webp" srcset="assets/v5/card1-bg@2x.webp 1288w, assets/v5/card1-bg@3x.webp 1932w" sizes="(min-width: 1100px) 644px, (min-width: 600px) 50vw, 100vw" alt="" width="1932" height="1695" loading="lazy" decoding="async"><img class="duo__fg" src="assets/v5/card1-fg@2x.webp" srcset="assets/v5/card1-fg@2x.webp 1288w, assets/v5/card1-fg@3x.webp 1932w" sizes="(min-width: 1100px) 644px, (min-width: 600px) 50vw, 100vw" alt="Корпоративный портал на iPad и iPhone" width="1932" height="1695" loading="lazy" decoding="async"></div>
+                </div>
+              </div>
+          </div>
+          <div class="case-nav__item">
+            <p class="case-nav__label">Следующий кейс →</p>
+            <div class="card">
+                <div class="card__head">
+                  <span class="card__logo card__logo--nopaper"><img src="assets/v4/mark-nopaper.svg" alt="" width="48" height="48"></span>
+                  <div class="card__text">
+                    <p class="card__name"><a class="card__link" rel="next" href="project-streaming-signing.html"><span class="card__title">Потоковое подписание документов</span></a></p>
+                    <p class="card__lead">Рост среднего количества подписанных документов за сессию 3&nbsp;→&nbsp;6</p>
+                  </div>
+                </div>
+                <div class="card__body">
+                  <div class="duo"><img class="duo__bg" src="assets/v5/card3-bg@2x.webp" srcset="assets/v5/card3-bg@2x.webp 1288w, assets/v5/card3-bg@3x.webp 1932w" sizes="(min-width: 1100px) 644px, (min-width: 600px) 50vw, 100vw" alt="" width="1932" height="1434" loading="lazy" decoding="async"><img class="duo__fg" src="assets/v5/card3-fg@2x.webp" srcset="assets/v5/card3-fg@2x.webp 1288w, assets/v5/card3-fg@3x.webp 1932w" sizes="(min-width: 1100px) 644px, (min-width: 600px) 50vw, 100vw" alt="Экраны потокового подписания документов" width="1932" height="1434" loading="lazy" decoding="async"></div>
+                  <ul class="card__stores" aria-label="Приложение Nopaper в сторах"><li><a class="store" data-tip="App Store" href="https://apps.apple.com/ru/app/nopaper/id1537379587" target="_blank" rel="noopener" aria-label="Nopaper в App Store"><svg class="store__icon store__icon--line" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" d="M17.5738 5.04819C18.4343 4.03841 19.0029 2.6265 18.8447 1.22656C17.6126 1.27845 16.1273 2.0298 15.2392 3.04059C14.443 3.93463 13.755 5.37348 13.9398 6.74648C15.3056 6.85025 16.7112 6.05998 17.5728 5.04919M14.1555 8.89607C13.1857 8.89607 11.6849 7.81808 10.1044 7.85608C8.0174 7.88308 6.10436 9.03907 5.02917 10.8701C2.86344 14.545 4.4706 19.973 6.58313 22.96C7.61945 24.414 8.84195 26.05 10.4624 25.999C12.0174 25.934 12.6005 25.012 14.488 25.012C16.3611 25.012 16.8921 25.999 18.5391 25.96C20.2138 25.934 21.2767 24.48 22.2997 23.012C23.4824 21.324 23.9734 19.687 24 19.597C23.9601 19.584 20.7448 18.376 20.7059 14.74C20.6793 11.7001 23.243 10.2461 23.3627 10.1811C21.9008 8.09108 19.6563 7.85708 18.8716 7.80508C16.8256 7.64908 15.112 8.89607 14.1555 8.89607Z"/></svg><svg class="store__icon store__icon--fill" width="28" height="28" viewBox="-2 -2 28 28" aria-hidden="true" focusable="false"><path fill="#151514" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></a></li><li><a class="store" data-tip="Google Play" href="https://play.google.com/store/apps/details?id=com.abanking.nopaperlkk" target="_blank" rel="noopener" aria-label="Nopaper в Google Play"><svg class="store__icon store__icon--line" width="28" height="28" viewBox="-2 -2 28 28" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" d="M4.6 2.9L20.3 11.2C20.9 11.6 20.9 12.4 20.3 12.8L4.6 21.1C4 21.4 3.3 21 3.3 20.3V3.7C3.3 3 4 2.6 4.6 2.9Z"/><path fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" d="M3.7 3.2L14 12L3.7 20.8M14 12L17 9.4M14 12L17 14.6"/></svg><svg class="store__icon store__icon--fill" width="28" height="28" viewBox="-2 -2 28 28" aria-hidden="true" focusable="false"><defs><clipPath id="nav-gp-2"><path d="M4.6 2.9L20.3 11.2C20.9 11.6 20.9 12.4 20.3 12.8L4.6 21.1C4 21.4 3.3 21 3.3 20.3V3.7C3.3 3 4 2.6 4.6 2.9Z"/></clipPath></defs><g clip-path="url(#nav-gp-2)"><path fill="#00A0FF" d="M-1 0H0.34L14 12L0.34 24H-1Z"/><path fill="#00D36E" d="M0.34 0H24.7L14 12Z"/><path fill="#FFC900" d="M24.7 0H30V24H24.7L14 12Z"/><path fill="#FF3A44" d="M0.34 24L14 12L24.7 24Z"/></g></svg></a></li></ul>
+                </div>
+              </div>
+          </div>
+        </nav>
+      </main>
 
-  <dl class="case-meta-list">
-    <div class="case-meta-row">
-      <dt class="case-meta-label">Моя роль:</dt>
-      <dd class="case-meta-value">Старший дизайнер продукта (единственный в команде)</dd>
-    </div>
-    <div class="case-meta-row">
-      <dt class="case-meta-label">Аудитория:</dt>
-      <dd class="case-meta-value">Подключенный агент Альфа страхования</dd>
-    </div>
-    <div class="case-meta-row">
-      <dt class="case-meta-label">Платформа:</dt>
-      <dd class="case-meta-value">Mobile</dd>
-    </div>
-  </dl>
-
-  <div class="case-body">
-
-    <section class="case-section reveal-up">
-      <h2 class="case-section-title">Контекст и роль продукта</h2>
-      <div class="case-section-body">
-        <p class="case-p">Для выпуска НЭП сервис использует технологию Nopaper eKYC — полностью цифровую верификацию личности без визита в офис. Процесс включает: регистрацию, загрузку первого разворота паспорта, проверку по базам МВД и биометрию (liveness-test) определяющую что перед нами живой человек.</p>
-        <p class="case-p">На момент старта исследований продукт насчитывал <strong>MAU 32 000</strong>. Технология в целом работала, но имела системные UX-дефекты, которые мы выявили через поддержку.</p>
-      </div>
-    </section>
-
-    <div class="case-image reveal" role="button" tabindex="0" data-lightbox-src="assets/onboarding-flow-diagram.png" data-lightbox-alt="Воронка выпуска электронной подписи: Регистрация 11423 человека, Выпуск подписи 9462, Добавление компании 1945, Добавление документа 1180, Добавление участника 524, Отправка и подписание 443" aria-label="Открыть иллюстрацию крупнее">
-      <img src="assets/onboarding-flow-diagram.png" alt="Воронка выпуска электронной подписи: Регистрация 11423 человека, Выпуск подписи 9462, Добавление компании 1945, Добавление документа 1180, Добавление участника 524, Отправка и подписание 443">
-    </div>
-
-    <div class="video-callout">
-      <button type="button" class="video-callout__preview" data-video-src="assets/video/vypusk-podpisi-do-mockup.mp4" aria-label="Смотреть видео: как было до — запись старого сценария выпуска подписи">
-        <img src="assets/onboarding-before-video-preview.png" alt="Превью видео «Как было до»: экран приложения на телефоне до редизайна">
-        <span class="video-callout__play" aria-hidden="true">
-          <svg width="45%" height="45%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 5.5V18.5L19 12L8 5.5Z" fill="white"/></svg>
-        </span>
-      </button>
-    </div>
-
-    <section class="case-section reveal-up">
-      <h2 class="case-section-title">Проблема</h2>
-      <div class="case-section-body">
-        <p class="case-p">После проверки паспорта и этапа биометрии, система часто выдавала общую ошибку «повторите попытку». Один и тот же сценарий мог повторяться несколько раз подряд. Пользователь не получал четкие инструкции, что ему сделать, чтобы решить проблему и дойти до цели.</p>
-        <p class="case-p case-p--strong">Около 30% всех обращений в поддержку касались именно сценария выпуска НЭП. При этом выпуск подписи — критический шаг для получения ценности от приложения, напрямую влияющий на Activation Rate.</p>
-        <p class="case-p case-p--strong">Доля оттока на этапе выпуска подписи достигла 79,45%. Конверсия в выпуск подписи 20,5%</p>
-        <p class="case-p">Для бизнеса это влекло завышенные операционные расходы на техподдержку, скрытую потерю клиентов, которые не пишут и не звонят, а просто удаляют приложение, и главное последствие — потеря дохода.</p>
-      </div>
-    </section>
-
-    <section class="case-section reveal-up">
-      <h2 class="case-section-title">Дизайн-исследование</h2>
-      <div class="case-section-body">
-
-        <div class="case-tight-group">
-          <p class="case-label">Источники данных</p>
-          <ul class="case-list">
-            <li>Обращения в техподдержку. Коллеги выгрузили из CRM сотни обращений от пользователей-клиентов Альфа-страхования (за период с 3 ноября 2023 по 19 января 2024), самого многочисленного нашего клиента.</li>
-            <li>Построение User Journey Map (UJM) — карты типовых сценариев сбоев.</li>
-          </ul>
-        </div>
-
-        <div class="case-image reveal" role="button" tabindex="0" data-lightbox-src="assets/onboarding-support-log.png" data-lightbox-alt="Фрагмент выгрузки обращений в техподдержку из CRM с датами, именами пользователей и текстами жалоб, использованный для классификации проблем" aria-label="Открыть иллюстрацию крупнее">
-          <img src="assets/onboarding-support-log.png" alt="Фрагмент выгрузки обращений в техподдержку из CRM с датами, именами пользователей и текстами жалоб, использованный для классификации проблем">
-        </div>
-
-        <p class="case-p">Я использовала ChatGPT для классификации текстов обращений и выявления наиболее частотных проблем. Это позволило быстро перейти от «много жалоб» к конкретным паттернам.</p>
-
-        <div class="case-tight-group">
-          <p class="case-label">Проблемы при сканировании лица</p>
-          <ul class="case-list">
-            <li>Очки или головной убор</li>
-            <li>Слабое / слишком яркое освещение</li>
-            <li>Блики или нечёткие участки на лице</li>
-          </ul>
-        </div>
-
-        <div class="case-tight-group">
-          <p class="case-label">Проблемы при сканировании паспорта</p>
-          <ul class="case-list">
-            <li>Рукописное заполнение, заломы, потёртости</li>
-            <li>Пользователи фотографируют отдельные страницы, а не разворот целиком</li>
-          </ul>
-        </div>
-
-        <div class="case-tight-group">
-          <p class="case-label">Анализ пользовательского опыта внутри приложения (UJM)</p>
-          <div class="case-image reveal" role="button" tabindex="0" data-lightbox-src="assets/onboarding-ujm-analysis.png" data-lightbox-alt="Таблица анализа пользовательского опыта (UJM) по экранам приложения: скриншот экрана, что видит пользователь, проблема и рекомендация для каждого шага" aria-label="Открыть иллюстрацию крупнее">
-            <img src="assets/onboarding-ujm-analysis.png" alt="Таблица анализа пользовательского опыта (UJM) по экранам приложения: скриншот экрана, что видит пользователь, проблема и рекомендация для каждого шага">
+      <footer class="site-footer">
+        <div class="site-footer__about">
+          <img class="site-footer__qr" src="assets/v3/qr-telegram.svg" alt="QR-код: Телеграм" width="93" height="93">
+          <div class="site-footer__text">
+            <p>Проектирую сложные B2B- и&nbsp;B2C продукты для веба и&nbsp;мобильных устройств.<br>
+            Опираюсь на UX-исследования и&nbsp;аналитику, проверяю решения по метрикам.<br>
+            Создаю дизайн-системы с&nbsp;нуля и&nbsp;добиваюсь, чтобы дизайн подключался к&nbsp;новым функциям.</p>
+            <p class="site-footer__copy">2026 © А. Вискунова</p>
           </div>
         </div>
+        <nav class="site-footer__links" aria-label="Резюме и контакты">
+          <ul>
+            <li><a href="resume.html">Резюме <svg class="ext-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12L11.5 4.5M11.5 11V4.5H5" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
+            <li><span>LinkedIn <svg class="ext-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12L11.5 4.5M11.5 11V4.5H5" stroke="currentColor" stroke-width="1.2"/></svg></span></li>
+          </ul>
+          <ul>
+            <li><a href="https://t.me/A_Kid87" target="_blank" rel="noopener">Telegram <svg class="ext-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12L11.5 4.5M11.5 11V4.5H5" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
+            <li><a href="mailto:anastasiyadik@yandex.ru">Email <svg class="ext-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12L11.5 4.5M11.5 11V4.5H5" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
+          </ul>
+        </nav>
+      </footer>
 
-      </div>
-    </section>
-
-    <section class="case-section reveal-up">
-      <h2 class="case-section-title">Ограничения</h2>
-      <div class="case-section-body">
-        <p class="case-p">Мы не можем менять сам модуль сканирования лица и паспорта (сторонняя технология). Вся дизайн-работа сфокусирована на предшествующих экранах — там, где формируются ожидания пользователя и принимается решение «идти дальше или выйти».</p>
-      </div>
-    </section>
-
-    <section class="case-section reveal-up">
-      <h2 class="case-section-title">Гипотезы</h2>
-      <div class="case-section-body">
-        <p class="case-p">Опираясь на UJM и собственную экспертизу я вывела следующие гипотезы:</p>
-        <ul class="case-list">
-          <li>Если заменить общую фразу «следуйте инструкциям» на конкретный сценарий и действия, то пользователи будут реже закрывать экран до завершения, потому что снижается тревожность и неопределённость</li>
-          <li>Если добавить иллюстрацию, вызывающую что произойдет на следующем шаге, то снизится когнитивная нагрузка, потому что графическая информация воспринимается легче, чем текстовая</li>
-          <li>Если заменить кнопку «Далее» на конкретное действие, то вовлечённость вырастет, потому что пользователь чувствует себя действующим лицом, а не объектом, и у него возникает ощущение контроля над процессом.</li>
-          <li>Если точку входа в техподдержку разместить на самих экранах, то пользователь сможет получить консультацию в нужный ему момент и успешно дойдет до цели</li>
-        </ul>
-        <div class="case-image reveal" role="button" tabindex="0" data-lightbox-src="assets/onboarding-hypotheses-screens.png" data-lightbox-alt="Сравнение экранов «Было / Стало» для интро сканирования лица и паспорта: конкретные инструкции, иллюстрация действия, кнопка с явным действием и точка входа в поддержку" aria-label="Открыть иллюстрацию крупнее">
-          <img src="assets/onboarding-hypotheses-screens.png" alt="Сравнение экранов «Было / Стало» для интро сканирования лица и паспорта: конкретные инструкции, иллюстрация действия, кнопка с явным действием и точка входа в поддержку">
-        </div>
-        <p class="case-p">Еще проработала экраны ошибок, попросила аналитиков прислать все возможные виды ошибок и продумала для каждой свою инструкцию с поэтапностью действий</p>
-        <div class="case-image reveal" role="button" tabindex="0" data-lightbox-src="assets/onboarding-error-screens.png" data-lightbox-alt="Сравнение экранов ошибок «Было / Стало»: вместо общего экрана ошибки идентификации — конкретные причины и пошаговая инструкция для верификации паспорта и снилса" aria-label="Открыть иллюстрацию крупнее">
-          <img src="assets/onboarding-error-screens.png" alt="Сравнение экранов ошибок «Было / Стало»: вместо общего экрана ошибки идентификации — конкретные причины и пошаговая инструкция для верификации паспорта и снилса">
-        </div>
-        <p class="case-p">Из-за ограничений по срокам мы сознательно пошли на риск — пропустили этап пользовательского тестирования, опираясь на данные UJM-анализа и собственную экспертизу, и отправили макет в разработку. Единственный доступный способ оценить результат — отследить динамику конверсии через 6 месяцев после релиза.</p>
-      </div>
-    </section>
-
-    <section class="case-section reveal-up">
-      <h2 class="case-section-title">Метрики</h2>
-      <div class="case-section-body">
-        <p class="case-p">Примерно через полгода после релиза мы снова проанализировали воронку, количество переходов и обращения в поддержку. За этот период в сценарий выпуска подписи не вносилось других значимых изменений — это единственная переменная, которая менялась, что повышает уверенность в атрибуции роста именно редизайну.</p>
-        <div class="case-image reveal" role="button" tabindex="0" data-lightbox-src="assets/onboarding-metrics-table.png" data-lightbox-alt="Таблицы метрик до и после редизайна: отток на этапе выпуска НЭП снизился с 79,5% до 60,5%, конверсия выросла с 20,5% до 39,7%, количество пользователей с подписью выросло на 93%" aria-label="Открыть иллюстрацию крупнее">
-          <img src="assets/onboarding-metrics-table.png" alt="Таблицы метрик до и после редизайна: отток на этапе выпуска НЭП снизился с 79,5% до 60,5%, конверсия выросла с 20,5% до 39,7%, количество пользователей с подписью выросло на 93%">
-        </div>
-        <p class="case-p">Конверсия заметно выросла, но число обращений в поддержку (Contact Rate) не снизилось, а среднемесячный показатель даже слегка увеличился. Предполагаю, что это связано с добавлением точек входа в техподдержку на пре-сканировочных экранах — они сделали помощь более доступной.</p>
-      </div>
-    </section>
-
-    <section class="case-section reveal-up">
-      <h2 class="case-section-title">Рефлексия</h2>
-      <div class="case-section-body">
-        <div class="case-text-group">
-          <p class="case-p">Несмотря на значительное улучшение ключевых метрик, доля оттока остаётся высокой — почти 6 из 10 пользователей всё ещё не доходят до выпуска подписи.</p>
-          <p class="case-p">Анализ результатов показал, что основная проблема сохраняется на двух этапах сценария: сканирование лица и сканирование паспорта. Эти процессы очень зависят от внешних факторов: освещения, очков, ракурса, наличия документа под рукой, его физического состояния (заломы, потёртости, рукописный текст) и условий съёмки.</p>
-          <p class="case-p">Даже с улучшенными инструкциями, иллюстрациями и конкретной обратной связью мы не можем устранить саму необходимость сканирования.</p>
-        </div>
-        <div class="case-tight-group">
-          <p class="case-label">Вывод</p>
-          <p class="case-p">Моя работа была направлена на смягчение последствий, а не на устранение причины. Я сделала процесс более понятным и дружелюбным, но сам по себе процесс остался сложным для пользователя.</p>
-        </div>
-        <div class="case-tight-group">
-          <p class="case-label">Следующий шаг</p>
-          <p class="case-p">В следующей итерации мы планируем заменить сканирование на технологию МТС ID — пользователь сможет просто ввести серию и номер паспорта вручную. Это уберёт саму причину ошибок и упростит сценарий до одного действия.</p>
-        </div>
-      </div>
-    </section>
-
-  </div>
-
-  <nav class="case-bottom-nav" aria-label="Навигация по кейсу">
-    <a href="index.html" class="case-nav-link">
-      <svg class="case-nav-link__arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M11.9745 7.41406L8.22446 11.1641H19.1639V12.6641H8.22446L11.9745 16.4141L10.9139 17.4746L5.35336 11.9141L10.9139 6.35352L11.9745 7.41406Z" fill="currentColor"/></svg>
-      На главную
-    </a>
-    <span class="case-nav-divider" aria-hidden="true"></span>
-    <a href="project-streaming-signing.html" class="case-nav-link case-nav-link--next">
-      К следующему кейсу
-      <svg class="case-nav-link__arrow case-nav-link__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M11.9745 7.41406L8.22446 11.1641H19.1639V12.6641H8.22446L11.9745 16.4141L10.9139 17.4746L5.35336 11.9141L10.9139 6.35352L11.9745 7.41406Z" fill="currentColor"/></svg>
-    </a>
-  </nav>
-
-
-</main>
-
-<footer class="site-footer">
-  <div class="wrap header-inner">
-    <nav class="header-nav footer-nav" aria-label="Разделы">
-      <a href="index.html#experience" class="btn-ghost">Опыт в проектах</a>
-      <a href="index.html#projects" class="btn-ghost">Кейсы</a>
-      <a href="index.html#process" class="btn-ghost">Как я работаю</a>
-    </nav>
-    <nav class="header-nav footer-nav" aria-label="Связаться">
-      <a href="https://t.me/A_Kid87" target="_blank" rel="noopener" class="btn-ghost">Telegram</a>
-      <a href="resume.html" class="btn-ghost">CV</a>
-    </nav>
-  </div>
-</footer>
-
-<div class="lightbox" id="imgLightbox" role="dialog" aria-modal="true" aria-label="Просмотр иллюстрации" hidden>
-  <div class="lightbox__viewport" id="lightboxViewport">
-    <img class="lightbox__img" id="lightboxImg" src="" alt="">
-  </div>
-  <button type="button" class="lightbox__close" id="lightboxCloseBtn" aria-label="Закрыть"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6.80078 16.1563L7.33105 15.626L11.043 11.9131L6.80078 7.6709L7.86133 6.61035L12.1035 10.8525L15.8164 7.14063L16.3467 6.61035L17.4072 7.6709L16.877 8.20117L13.1641 11.9131L17.4072 16.1562L16.3467 17.2168L12.1035 12.9736L8.3916 16.6865L7.86133 17.2168L6.80078 16.1563Z" fill="currentColor"/></svg></button>
-  <div class="lightbox__controls">
-    <button type="button" class="lightbox__zoom-btn" id="lightboxZoomOut" aria-label="Уменьшить масштаб">
-      <img src="assets/icon-zoom-out.svg" alt="">
-    </button>
-    <span class="lightbox__zoom-value" id="lightboxZoomValue">100%</span>
-    <button type="button" class="lightbox__zoom-btn" id="lightboxZoomIn" aria-label="Увеличить масштаб">
-      <img src="assets/icon-zoom-in.svg" alt="">
-    </button>
+    </div>
   </div>
 </div>
 
-<div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Просмотр видео" hidden>
-  <button type="button" class="video-modal__backdrop" data-video-modal-close aria-label="Закрыть"></button>
-  <div class="video-modal__dialog">
-    <button type="button" class="video-modal__close" id="videoModalCloseBtn" data-video-modal-close aria-label="Закрыть"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6.80078 16.1563L7.33105 15.626L11.043 11.9131L6.80078 7.6709L7.86133 6.61035L12.1035 10.8525L15.8164 7.14063L16.3467 6.61035L17.4072 7.6709L16.877 8.20117L13.1641 11.9131L17.4072 16.1562L16.3467 17.2168L12.1035 12.9736L8.3916 16.6865L7.86133 17.2168L6.80078 16.1563Z" fill="currentColor"/></svg></button>
-    <video class="video-modal__video" id="videoModalPlayer" controls playsinline>
-      Ваш браузер не поддерживает воспроизведение видео.
-    </video>
-  </div>
-</div>
+<!-- Видео «Как было до изменений» -->
+<dialog class="video-modal" aria-label="Видео: как было до изменений">
+  <button class="video-modal__close" type="button" aria-label="Закрыть видео">×</button>
+  <video class="video-modal__video" controls playsinline preload="none"></video>
+</dialog>
 
-<div class="avatar-modal" id="avatarModal" hidden>
-  <div class="avatar-modal__backdrop" data-close></div>
-  <div class="avatar-modal__dialog" role="dialog" aria-modal="true" aria-label="Фото Анастасии Вискуновой">
-    <button type="button" class="avatar-modal__close" data-close aria-label="Закрыть"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6.80078 16.1563L7.33105 15.626L11.043 11.9131L6.80078 7.6709L7.86133 6.61035L12.1035 10.8525L15.8164 7.14063L16.3467 6.61035L17.4072 7.6709L16.877 8.20117L13.1641 11.9131L17.4072 16.1562L16.3467 17.2168L12.1035 12.9736L8.3916 16.6865L7.86133 17.2168L6.80078 16.1563Z" fill="currentColor"/></svg></button>
-    <img class="avatar-modal__img" src="assets/avatar.png" alt="Анастасия Вискунова">
+<!-- UJM в полном размере: поверх страницы, листается по горизонтали -->
+<dialog class="zoom-modal" aria-label="User Journey Map в полном размере">
+  <button class="zoom-modal__close" type="button" aria-label="Закрыть">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </button>
+  <div class="zoom-modal__scroll">
+    <img class="zoom-modal__img" alt="User Journey Map: этапы выпуска подписи, цели, барьеры и решения для каждого экрана" width="3810" height="1720" decoding="async">
   </div>
-</div>
+</dialog>
 
-<script src="script.js?v=202610221200"></script>
-<script src="case-study.js?v=202610190100"></script>
+<script src="index-v3.js" defer></script>
+<script src="index-v4.js" defer></script>
+<script src="case-edo.js" defer></script>
+
 </body>
 </html>

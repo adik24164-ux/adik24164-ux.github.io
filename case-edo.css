@@ -1,0 +1,706 @@
+/* =====================================================================
+   Кейс «Улучшение первой сессии в мобильном ЭДО» (Figma 480:14391, вариант 2).
+   Подключается после index-v4.css: шапка, линейка, кнопки, карточки, подвал
+   и масштаб доски (--px = один пиксель макета) — оттуда.
+
+   Сетка кейса (эталон 480:14391): контент 1320, раздел — заголовок в колонках 1–3
+   (475) + описание в колонках 4–8 (813), текст в описании — 644 (4 колонки).
+   Иллюстрации — серая подложка #f5f5f5 с отступом 24, внутри схема #f3f3f3.
+   Скругление везде 4 px (--r).
+   ===================================================================== */
+
+/* поля — как на главной (index-v4.css): слева 40, справа 80, контент 1320 */
+
+.case {
+  --u: var(--px);                       /* единица схем «было / стало» */
+  --c3: calc(475 * var(--px));          /* колонки 1–3 (сетка 8 × 137, промежуток 32) */
+  --c5: calc(813 * var(--px));          /* колонки 4–8 */
+  --text: calc(644 * var(--px));        /* текст — 4 колонки */
+  --g: calc(32 * var(--px));
+  display: flex;
+  flex-direction: column;
+  gap: calc(40 * var(--px));
+  padding: calc(56 * var(--px)) var(--m) 0 var(--ml);
+}
+
+/* якоря разделов встают под шапкой */
+.case > section { scroll-margin-top: calc(max(52px, 64 * var(--px)) + 32px); }
+
+/* ---------------------------------------------------------------------
+   Обзор
+   --------------------------------------------------------------------- */
+.case-overview { display: flex; flex-direction: column; gap: calc(56 * var(--px)); }
+.case-overview__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--g);
+}
+.case-overview__intro { display: flex; flex-direction: column; gap: 24px; }
+.case-meta { color: var(--muted); font-weight: 300; font-size: 14px; line-height: 20px; }
+.case-title {
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: max(30px, calc(36 * var(--px)));
+  line-height: calc(42 / 36);
+}
+.case-lead {
+  color: var(--ink-80);
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: max(18px, calc(20 * var(--px)));
+  line-height: 1.5;
+}
+
+.case-kpis {
+  margin: 0;
+  padding-top: calc(54 * var(--px));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px var(--g);
+  align-content: start;
+}
+.case-kpi { display: flex; flex-direction: column; gap: 4px; }
+.case-kpi--wide { grid-column: 1 / -1; }
+.case-kpi__value { font-family: var(--font-head); font-weight: 500; font-size: 22px; line-height: 32px; }
+.case-kpi__label { margin: 0; color: var(--muted); font-weight: 300; font-size: 16px; line-height: 24px; }
+
+/* ---------------------------------------------------------------------
+   Раздел: заголовок (колонки 1–3) + описание (колонки 4–8)
+   --------------------------------------------------------------------- */
+.case-sec,
+.case-sec__row {
+  display: grid;
+  grid-template-columns: var(--c3) var(--c5);
+  gap: var(--g);
+  align-items: start;
+}
+.case-sec--stack { display: flex; flex-direction: column; gap: 24px; }
+.case-sec__spacer { min-height: 1px; }
+
+.case-sec__title {
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: max(24px, calc(26 * var(--px)));
+  line-height: calc(32 / 26);
+}
+/* номер раздела — сразу за последним словом заголовка, по верху строки */
+.case-sec__num {
+  display: inline-block;
+  margin-left: 8px;
+  vertical-align: top;
+  color: var(--muted);
+  font-family: var(--font);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.case-sec__body { display: flex; flex-direction: column; gap: calc(32 * var(--px)); min-width: 0; }
+.case-sec__body--24 { gap: 24px; }
+.case-sec__body--tight { gap: 16px; }
+
+.case-text { max-width: var(--text); font-weight: 300; font-size: 16px; line-height: 24px; }
+.case-text p + p { margin-top: 12px; }
+.case-text--accent { font-weight: 400; }
+
+.case-block { display: flex; flex-direction: column; gap: 24px; }
+.case-h3 { font-family: var(--font-head); font-weight: 500; font-size: 22px; line-height: 32px; }
+
+/* список с тире */
+.dash-list { display: flex; flex-direction: column; gap: 10px; font-weight: 300; font-size: 16px; line-height: 24px; }
+.dash-list li { position: relative; padding-left: 28px; }
+.dash-list li::before { content: "—"; position: absolute; left: 0; top: 0; width: 16px; }
+
+/* ---------------------------------------------------------------------
+   Иллюстрация: серая подложка, подпись снизу
+   --------------------------------------------------------------------- */
+.ill {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: calc(24 * var(--px));
+  border-radius: var(--r);
+  background: var(--card-bg);
+}
+.ill__img { display: block; width: 100%; height: auto; }
+.ill__cap { color: var(--muted); font-weight: 300; font-size: 14px; line-height: 20px; }
+.ill__cap--above { margin-bottom: -8px; }   /* подпись над UJM: ближе к картинке */
+.ill--hero img { width: 100%; height: auto; border-radius: var(--r); }
+.ill--dark { background: var(--ink); }
+.ill--wide { width: 100%; }
+
+.scheme { border-radius: var(--r); background: #f3f3f3; }
+
+/* Обложка «Как было до изменений» (740 × 415): телефон, кнопка видео, заголовок */
+.cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 740 / 415;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r);
+  background: #f3f3f3;
+  color: var(--ink);
+  text-align: left;
+  container-type: inline-size;
+  overflow: hidden;
+}
+.cover__phone { position: absolute; left: calc(112.11 / 740 * 100%); top: calc(17.69 / 415 * 100%); width: calc(219.25 / 740 * 100%); height: auto; }
+.cover__play {
+  position: absolute;
+  left: calc(414 / 740 * 100%);
+  top: calc(126 / 415 * 100%);
+  width: calc(56 / 740 * 100%);
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 3%;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform .3s cubic-bezier(.2, .7, .2, 1);
+}
+.cover__play svg { width: 28.6%; height: auto; }
+.cover__title {
+  position: absolute;
+  left: calc(414 / 740 * 100%);
+  top: calc(206 / 415 * 100%);
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: calc(36 / 740 * 100cqw);
+  line-height: calc(42 / 36);
+}
+.cover:hover .cover__play,
+.cover:focus-visible .cover__play { transform: scale(1.08); }
+.cover:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+
+/* Воронка: два ряда по три этапа, переход между рядами — линия со стрелкой */
+.funnel-wrap { padding: calc(48 * var(--px)) calc(32 * var(--px)) calc(40 * var(--px)); overflow-x: auto; }
+.funnel { width: calc(674 * var(--px)); }
+.funnel__row {
+  display: grid;
+  grid-template-columns: repeat(2, calc(190 * var(--px)) calc(52 * var(--px))) calc(190 * var(--px));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.funnel__step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px calc(24 * var(--px));
+  border-radius: var(--r);
+  background: #fff;
+  font-size: 14px;
+  line-height: 18px;
+}
+.funnel__step b { font-weight: 500; }
+.funnel__step span { font-weight: 300; color: var(--muted); }
+/* шаг, на котором теряется большинство, — выделен розовым, как в макете */
+.funnel__step--focus { background: #ffe7e7; color: #db2121; }
+.funnel__step--focus span { color: rgb(219 33 33 / .8); }
+.funnel__arrow {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='12' viewBox='0 0 52 12' fill='none'%3E%3Cpath d='M14 6H44M40 10L44 6L40 2' stroke-linecap='round' stroke-linejoin='round' stroke='%23151514'/%3E%3Ccircle cx='11' cy='6' r='2.5' fill='white' stroke='%23151514'/%3E%3C/svg%3E") center / calc(52 * var(--px)) auto no-repeat;
+}
+.funnel__turn { display: block; width: calc(589 * var(--px)); height: auto; }
+.scheme__note { margin-top: 40px; color: var(--muted); font-weight: 300; font-size: 14px; line-height: 20px; }
+
+/* Паттерны сбоев: две розовые карточки */
+.patterns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--g);
+  max-width: var(--text);
+}
+.pattern {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px;
+  border-radius: var(--r);
+  background: #ffefef;
+  color: #db2121;
+}
+.pattern__title { display: flex; align-items: flex-start; gap: 8px; font-weight: 400; font-size: 16px; line-height: 24px; }
+.pattern__title img { flex: none; margin-top: 2px; }
+.pattern .dash-list { color: rgb(219 33 33 / .8); }
+
+/* UJM: по клику — полный размер в новой вкладке */
+.ujm { position: relative; display: block; border-radius: var(--r); overflow: hidden; }
+.ujm__hint {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 4px 10px;
+  border-radius: var(--r);
+  background: rgb(21 21 20 / .85);
+  color: #fff;
+  font-size: 14px;
+  line-height: 20px;
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.ujm:hover .ujm__hint,
+.ujm:focus-visible .ujm__hint { opacity: 1; }
+.ujm:focus-visible { outline: 1px solid #fff; outline-offset: 3px; }
+
+/* ---------------------------------------------------------------------
+   «Было / Стало»: табы сверху, по бокам — подсказки, в центре — телефоны
+   --------------------------------------------------------------------- */
+/* overflow: картинки телефонов с тенью на фоне #f3f3f3 (как у схемы) не выходят за схему */
+.ba { padding: calc(16 * var(--px)) calc(32 * var(--px)) calc(40 * var(--px)); overflow: hidden; }
+
+.ba__tabs {
+  display: flex;
+  width: max-content;
+  margin: 0 auto calc(24 * var(--px));
+  padding: 4px;
+  gap: 4px;
+  border-radius: var(--r);
+  background: #fff;
+}
+.ba__tab {
+  padding: 8px 18px;
+  border: 0;
+  border-radius: var(--r);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  transition: background-color .2s ease, color .2s ease;
+}
+.ba__tab:hover { background: var(--card-bg); }
+.ba__tab[aria-selected="true"] { background: var(--ink); color: #fff; }
+/* без обводки при фокусе: с клавиатуры фокус виден по подложке неактивного таба */
+.ba__tab:focus,
+.ba__tab:focus-visible { outline: none; }
+.ba__tab:focus-visible:not([aria-selected="true"]) { background: var(--card-bg); }
+
+.ba__slide {
+  display: grid;
+  grid-template-columns: calc(260 * var(--px)) auto calc(260 * var(--px));
+  justify-content: space-between;
+  column-gap: var(--g);
+}
+.ba__slide[hidden] { display: none; }
+
+.ba__phones { display: flex; align-items: center; gap: calc(24 * var(--u)); }
+.ba__col { display: flex; flex-direction: column; align-items: center; gap: calc(32 * var(--u)); }
+.ba__label { font-size: 16px; line-height: 20px; }
+.ba__arrow { flex: none; width: calc(64 * var(--u)); height: auto; margin-top: calc(52 * var(--u)); }
+
+/* Телефон: размеры кадра из макета, картинка с тенью выходит за кадр */
+.phone { position: relative; flex: none; }
+.phone--was { width: calc(240.29 * var(--u)); height: calc(476.02 * var(--u)); }
+.phone--now { width: calc(230.33 * var(--u)); height: calc(476.02 * var(--u)); }
+.phone > img { position: absolute; max-width: none; height: auto; pointer-events: none; }
+.phone--was > img { left: calc(-25.15 * var(--u)); top: calc(-13.77 * var(--u)); width: calc(290.67 * var(--u)); }
+.phone--now > img { left: calc(-24.78 * var(--u)); top: calc(-13.26 * var(--u)); width: calc(280 * var(--u)); }
+
+/* Бабл-указатель: круг с уголком внизу слева (как в макете), номер — белый.
+   Открытая пара — чёрный бабл; остальные неактивны — серые, при наведении темнеют.
+   Форма — маска на ::before, чтобы цвет менялся плавно, а тень оставалась. */
+.bubble {
+  --bc: #a3a3a0;                      /* неактивный */
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(26 * var(--u));
+  height: calc(26 * var(--u));
+  min-width: 22px;
+  min-height: 22px;
+  padding: 0 0 calc(3 * var(--u)) calc(2 * var(--u));
+  border: 0;
+  background: none;
+  color: #fff;
+  font: 500 12px/1 var(--font);
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / .14));
+  transition: transform .2s ease;
+  transform-origin: 0 100%;           /* растёт от уголка */
+}
+.bubble::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--bc);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M14 0C20.35 0 25.5 5.15 25.5 11.5S20.35 23 14 23c-2.1 0-4.06-.56-5.75-1.55L1.5 25l2.4-7.2A11.45 11.45 0 0 1 2.5 11.5C2.5 5.15 7.65 0 14 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M14 0C20.35 0 25.5 5.15 25.5 11.5S20.35 23 14 23c-2.1 0-4.06-.56-5.75-1.55L1.5 25l2.4-7.2A11.45 11.45 0 0 1 2.5 11.5C2.5 5.15 7.65 0 14 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: background-color .2s ease;
+}
+.bubble:hover,
+.bubble:focus-visible,
+.bubble[aria-expanded="true"] { --bc: var(--ink); }
+.bubble::after {                        /* пульс у ещё не открытых подсказок */
+  content: "";
+  position: absolute;
+  left: 8%; top: -4%;
+  width: 92%; height: 92%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgb(21 21 20 / .35);
+  animation: bubble-pulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+.bubble[aria-expanded="true"]::after,
+.ba.is-touched .bubble::after { animation: none; }
+.bubble:hover,
+.bubble:focus-visible { transform: scale(1.12); }
+.bubble[aria-expanded="true"] { transform: scale(1.18); }
+.bubble:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; border-radius: 50%; }
+@keyframes bubble-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(21 21 20 / .35); }
+  70%, 100% { box-shadow: 0 0 0 10px rgb(21 21 20 / 0); }
+}
+
+/* Подсказки: видна только открытая пара, встаёт на уровне своего бабла (top — из case-edo.js) */
+.ba__hints { position: relative; }
+.ba__hints--was { grid-column: 1; }
+.ba__hints--now { grid-column: 3; }
+.hint {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 24px;
+  border-radius: var(--r);
+  background: #fff;
+}
+.ba .hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--top, 0px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s;
+}
+.ba .hint.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity .25s ease, transform .25s ease, visibility 0s;
+}
+.hint__title { font-weight: 500; font-size: 14px; line-height: 20px; }
+.hint__text { color: var(--muted); font-weight: 300; font-size: 14px; line-height: 20px; }
+.hint__title--lg { font-weight: 400; font-size: 16px; line-height: 20px; }
+.hint__text--lg { font-size: 16px; line-height: 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble, .ba .hint, .cover__play { transition: none; }
+  .bubble::after { animation: none; }
+}
+
+/* Экраны ошибок: выноска слева, телефоны справа */
+.errors {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: calc(40 * var(--px)) calc(16 * var(--px));
+}
+.errors .hint { flex: none; width: calc(190 * var(--px)); min-width: 160px; gap: 6px; }
+.errors__phones { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.errors__labels { display: flex; font-size: 16px; line-height: 24px; }
+.errors__labels span:first-child { width: calc(207 / 492 * 100%); padding-left: calc(45 / 492 * 100%); }
+.errors__phones img { width: 100%; height: auto; }
+
+/* ---------------------------------------------------------------------
+   Метрики
+   --------------------------------------------------------------------- */
+
+.tables { display: flex; flex-direction: column; gap: 16px; padding: calc(48 * var(--px)) calc(32 * var(--px)); }
+.table-wrap { display: flex; flex-direction: column; gap: 16px; overflow-x: auto; }
+.table-wrap + .table-wrap { margin-top: 40px; }   /* 16 + отступ 24 + 16 = 56, как в макете */
+.tables__title { color: var(--ink-80); font-weight: 400; font-size: 16px; line-height: 24px; }
+/* Таблица (макет 488:14393): белая карточка с внутренним отступом 8,
+   шапка — плашка #fafafa со скруглением 4, строки отступают от краёв на 24,
+   между строками — линия 1 px rgb(0 0 0 / .04), под последней строкой линии нет. */
+.mtable {
+  --line: rgb(0 0 0 / .04);
+  width: 100%;
+  min-width: 520px;
+  padding: 8px;                         /* в модели separate у таблицы работает padding */
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--r);
+  background: #fff;
+  table-layout: fixed;
+}
+.mtable th,
+.mtable td { padding: 14px 0; text-align: left; vertical-align: middle; }   /* в высокой строке цифры по центру, как в макете */
+.mtable th:first-child,
+.mtable td:first-child { padding-left: 24px; }
+.mtable th:last-child,
+.mtable td:last-child { padding-right: 24px; }
+.mtable thead th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  background: #fafafa;
+  color: var(--muted);
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 20px;
+}
+.mtable thead th:first-child { border-radius: var(--r) 0 0 var(--r); }
+.mtable thead th:last-child { border-radius: 0 var(--r) var(--r) 0; }
+.mtable tbody th { color: var(--ink-80); font-weight: 300; font-size: 16px; line-height: 24px; padding-right: 16px; }
+.mtable tbody td { color: var(--ink-80); font-weight: 400; font-size: 16px; line-height: 24px; }
+/* линия между строками — с отступом 24 от краёв карточки, как в макете */
+.mtable tbody tr:not(:last-child) > * { background: linear-gradient(var(--line), var(--line)) left bottom / 100% 1px no-repeat; }
+.mtable tbody tr:not(:last-child) > :first-child { background-position: 24px 100%; background-size: calc(100% - 24px) 1px; }
+.mtable tbody tr:not(:last-child) > :last-child { background-size: calc(100% - 24px) 1px; }
+/* колонка «Изменение»: улучшение — зелёным, как в макете */
+.mtable--4 tbody td:last-child { color: #119a55; }
+/* ширины колонок из макета: 286 / 100 / 100 / 140 и 400 / 113 / 113 (+ поля 24) */
+.mtable--4 thead th:nth-child(1) { width: 47%; }
+.mtable--4 thead th:nth-child(2),
+.mtable--4 thead th:nth-child(3) { width: 15.2%; }
+.mtable--3 thead th:nth-child(1) { width: 64.2%; }
+.mtable--3 thead th:nth-child(2) { width: 17.1%; }
+
+/* ---------------------------------------------------------------------
+   Рефлексия
+   --------------------------------------------------------------------- */
+.takeaways {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--g);
+  max-width: var(--text);
+}
+.takeaway { display: flex; flex-direction: column; gap: 8px; }
+.takeaway__label { color: var(--muted); font-weight: 300; font-size: 14px; line-height: 20px; }
+.takeaway__text { font-weight: 300; font-size: 16px; line-height: 24px; }
+
+/* ---------------------------------------------------------------------
+   Предыдущий / следующий кейс: карточки как на главной
+   --------------------------------------------------------------------- */
+.case-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--g);
+  margin-top: calc(40 * var(--px));
+  padding-top: calc(40 * var(--px));
+  border-top: 1px solid #e0e0e0;
+}
+.case-nav__item { display: flex; flex-direction: column; gap: 16px; }
+.case-nav__label { color: var(--muted); font-weight: 300; font-size: 14px; line-height: 20px; }
+.case-page .card__name { font-weight: 400; font-size: 16px; line-height: 24px; }   /* как на главной: Regular */
+/* картинки соседних кейсов разной высоты — выравниваем по верху (на главной — по низу) */
+.case-nav .card__body { margin-top: 0; aspect-ratio: 644 / 478; }   /* макет: кадр 644 × 478 у обеих карточек */
+/* кадр с главной (644 × 565) обрезается по центру до 644 × 478 */
+.case-nav .duo { height: 100%; }
+.case-nav .duo__bg,
+.case-nav .duo__fg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+/* сторы — на картинке в левом нижнем углу, как на главной (правило в index-v4.css) */
+
+/* ---------------------------------------------------------------------
+   Навигация по блокам: закреплена справа. В покое — штрихи (текущий
+   раздел — длинный чёрный), при наведении — белая плашка с названиями.
+   --------------------------------------------------------------------- */
+.blocknav {
+  position: fixed;
+  z-index: 25;
+  top: calc(max(52px, 64 * var(--px)) + 256 * var(--px));
+  right: calc(var(--out) + 16 * var(--px));
+  padding: 12px;
+  border-radius: var(--r);
+  background: transparent;
+  transition: background-color .2s ease, box-shadow .2s ease;
+}
+.blocknav__list { display: flex; flex-direction: column; align-items: flex-end; }
+.blocknav__item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  height: 28px;
+  color: var(--muted);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 24px;
+  white-space: nowrap;
+}
+.blocknav__label {
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity .2s ease, max-width .25s ease;
+}
+.blocknav__mark { position: relative; width: 24px; height: 28px; flex: none; }
+.blocknav__mark::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 13px;
+  width: 10px;
+  height: 2px;
+  background: #b8b8b5;
+  transition: width .25s ease, background-color .25s ease;
+}
+.blocknav__item.is-current { color: var(--ink); }
+.blocknav__item.is-current .blocknav__mark::before { width: 24px; background: var(--ink); }
+.blocknav__item:hover .blocknav__mark::before { background: var(--ink); }
+
+.blocknav:hover,
+.blocknav:focus-within {
+  padding-left: 24px;
+  background: #fff;
+  box-shadow: 0 4px 24px rgb(0 0 0 / .08);
+}
+.blocknav:hover .blocknav__label,
+.blocknav:focus-within .blocknav__label { max-width: 220px; opacity: 1; }
+.blocknav__item:hover { color: var(--ink); }
+.blocknav__item:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+
+/* ---------------------------------------------------------------------
+   Видео «Как было»
+   --------------------------------------------------------------------- */
+.video-modal {
+  width: min(92vw, 420px);
+  max-height: 92vh;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r);
+  background: #000;
+  overflow: visible;
+}
+.video-modal::backdrop { background: rgb(21 21 20 / .72); }
+.video-modal__video { display: block; width: 100%; max-height: 92vh; border-radius: var(--r); }
+.video-modal__close {
+  position: absolute;
+  top: -44px;
+  right: 0;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--r);
+  background: #fff;
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 1;
+}
+
+/* ---------------------------------------------------------------------
+   UJM в полном размере: на весь экран, картинка по высоте окна,
+   листается по горизонтали. Крестик — в правом верхнем углу, всегда виден.
+   --------------------------------------------------------------------- */
+html.is-modal { overflow: hidden; }
+.zoom-modal {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+.zoom-modal::backdrop { background: rgb(21 21 20 / .88); }
+.zoom-modal__scroll {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  padding: 72px 24px 24px;
+  overscroll-behavior: contain;
+}
+.zoom-modal__img {
+  flex: none;
+  width: auto;
+  height: min(100%, 1720px);
+  max-width: none;
+  margin: 0 auto;
+  border-radius: var(--r);
+  background: var(--ink);
+}
+.zoom-modal__close {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r);
+  background: #fff;
+  color: var(--ink);
+  transition: background-color .2s ease;
+}
+.zoom-modal__close:hover { background: var(--card-bg); }
+.zoom-modal__close:focus-visible { outline: 1px solid #fff; outline-offset: 2px; }
+
+/* =====================================================================
+   Планшет: разделы в одну колонку, схемы — потоком
+   ===================================================================== */
+@container (max-width: 1023.98px) {
+  .case-page .content { --m: 24px; --ml: 24px; }
+  .case { --g: 16px; --text: 100%; gap: 56px; padding-top: 32px; }
+  .case > section { scroll-margin-top: 72px; }
+
+  .case-overview { gap: 32px; }
+  .case-overview__head { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .case-kpis { padding-top: 0; }
+
+  .case-sec,
+  .case-sec__row { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .case-sec__spacer { display: none; }
+  .case-sec__body { gap: 24px; }
+
+  .ill { padding: 16px; }
+  .funnel { width: 674px; }
+  .funnel__row { grid-template-columns: repeat(2, 190px 52px) 190px; }
+  .funnel__step { padding: 16px 24px; }
+  .funnel__arrow { background-size: 52px auto; }
+  .funnel__turn { width: 589px; }
+  .funnel-wrap { padding: 32px 24px; }
+
+  .blocknav { display: none; }
+
+  /* «Было / Стало»: телефоны сверху, под ними подсказки открытой пары (было | стало) */
+  /* --u: телефоны и стрелка помещаются в ширину экрана (100cqw — ширина страницы вместе с линейкой 40 px) */
+  .ba { --u: min(1px, calc((100cqw - 240px) / 470.6)); padding: 16px 16px 24px; }
+  .ba__slide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 20px; }
+  .ba__phones { grid-column: 1 / -1; grid-row: 1; justify-content: center; }
+  .ba__hints--was { grid-column: 1; grid-row: 2; }
+  .ba__hints--now { grid-column: 2; grid-row: 2; }
+  .ba .hint { position: static; display: none; }
+  .ba .hint.is-open { display: flex; }
+  .ba__arrow { width: 40px; }
+
+  .errors { flex-direction: column; align-items: stretch; padding: 24px 16px; }
+  .errors .hint { width: auto; }
+
+  .tables { padding: 24px 16px; }
+  .case-nav { margin-top: 16px; padding-top: 32px; }
+}
+
+/* Узкий планшет: в шапке остаются только «Резюме» и «Телеграм» (как на главной) */
+@container (max-width: 759.98px) {
+  .case-page .site-header__nav a[href^="index-v4.html#"] { display: none; }
+}
+
+@container (max-width: 599.98px) {
+  .case-page .content { --m: 16px; --ml: 16px; }
+  .case { gap: 48px; padding-top: 24px; }
+  .case-kpis { grid-template-columns: minmax(0, 1fr); }
+  .patterns,
+  .takeaways,
+  .case-nav { grid-template-columns: minmax(0, 1fr); }
+  .ill { padding: 12px; }
+  .ba { --u: min(1px, calc((100cqw - 152px) / 470.6)); padding: 12px 12px 20px; }
+  .ba__phones { gap: 4px; }
+  .ba__arrow { width: 24px; }
+  .ba__slide { grid-template-columns: minmax(0, 1fr); }
+  .ba__hints--was, .ba__hints--now { grid-column: 1; }
+  .ba__hints--now { grid-row: 3; }
+  .ba__tab { padding: 8px 12px; font-size: 15px; }
+  .cover__title { font-size: calc(30 / 740 * 100cqw); }
+}

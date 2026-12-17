@@ -29,13 +29,15 @@
 
       <header class="site-header">
         <a href="#about" class="site-header__name">Анастасия Вискунова</a>
-        <nav class="site-header__nav" aria-label="Разделы и связь">
+        <nav class="site-header__nav" aria-label="Разделы">
           <a href="#about">Обо мне</a>
           <a href="#projects">Проекты</a>
           <a href="#concepts">Концепции</a>
           <a href="#experience">Опыт работы</a>
-          <a href="resume.html">Резюме</a>
-          <a href="https://t.me/A_Kid87" target="_blank" rel="noopener">Телеграм</a>
+        </nav>
+        <nav class="site-header__ext" aria-label="Резюме и связь">
+          <a href="resume.html">Резюме <svg class="ext-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12L11.5 4.5M11.5 11V4.5H5" stroke="currentColor" stroke-width="1.2"/></svg></a>
+          <a href="https://t.me/A_Kid87" target="_blank" rel="noopener">Телеграм <svg class="ext-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12L11.5 4.5M11.5 11V4.5H5" stroke="currentColor" stroke-width="1.2"/></svg></a>
         </nav>
       </header>
 
@@ -45,8 +47,6 @@
           <div class="hero__portrait" data-stipple data-stipple-fx="sand">
             <img src="assets/hero/bas-relief-stipple.svg" alt="" width="486" height="648" decoding="async">
           </div>
-
-          <p class="hero__season">Зима 2026</p>
 
           <div class="hero__side">
             <!-- Видеовизитка: по клику откроется видео (подключим, когда будет ролик) -->
@@ -87,7 +87,7 @@
                   </div>
                 </div>
                 <div class="card__body">
-                  <img class="shot" src="assets/v4/card1@2x.webp" srcset="assets/v4/card1@2x.webp 1330w, assets/v4/card1@3x.webp 1995w" sizes="(min-width: 1100px) 665px, (min-width: 600px) 50vw, 100vw" alt="Корпоративный портал на iPad и iPhone" width="1995" height="1695" loading="lazy" decoding="async">
+                  <div class="duo"><img class="duo__bg" src="assets/v5/card1-bg@2x.webp" srcset="assets/v5/card1-bg@2x.webp 1288w, assets/v5/card1-bg@3x.webp 1932w" sizes="(min-width: 1100px) 644px, (min-width: 600px) 50vw, 100vw" alt="" width="1932" height="1695" loading="lazy" decoding="async"><img class="duo__fg" src="assets/v5/card1-fg@2x.webp" srcset="assets/v5/card1-fg@2x.webp 1288w, assets/v5/card1-fg@3x.webp 1932w" sizes="(min-width: 1100px) 644px, (min-width: 600px) 50vw, 100vw" alt="Корпоративный портал на iPad и iPhone" width="1932" height="1695" loading="lazy" decoding="async"></div>
                 </div>
               </div>
             </article>
@@ -100,10 +100,10 @@
                     <h3 class="card__name"><a class="card__link" href="project-edo-onboarding.html"><span class="card__title">Улучшение первой сессии в мобильном ЭДО</span></a></h3>
                     <p class="card__lead">Рост конверсии выпуска подписи 20,5%&nbsp;→&nbsp;39,7%</p>
                   </div>
-                   <ul class="card__stores" aria-label="Приложение Nopaper в сторах"> <li><a class="store" data-tip="App Store" href="https://apps.apple.com/ru/app/nopaper/id1537379587" target="_blank" rel="noopener" aria-label="Nopaper в App Store"><svg class="store__icon" width="28" height="28" viewBox="-2 -2 28 28" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></a></li> <li><a class="store" data-tip="Google Play" href="https://play.google.com/store/apps/details?id=com.abanking.nopaperlkk" target="_blank" rel="noopener" aria-label="Nopaper в Google Play"><svg class="store__icon" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><clipPath id="gp-1"><path d="M4.6 2.9L20.3 11.2C20.9 11.6 20.9 12.4 20.3 12.8L4.6 21.1C4 21.4 3.3 21 3.3 20.3V3.7C3.3 3 4 2.6 4.6 2.9Z"/></clipPath></defs><g clip-path="url(#gp-1)"><path fill="#00A0FF" d="M-1 0H0.34L14 12L0.34 24H-1Z"/><path fill="#00D36E" d="M0.34 0H24.7L14 12Z"/><path fill="#FFC900" d="M24.7 0H30V24H24.7L14 12Z"/><path fill="#FF3A44" d="M0.34 24L14 12L24.7 24Z"/></g></svg></a></li> </ul>
                 </div>
                 <div class="card__body">
-                  <img class="shot" src="assets/v4/card2@2x.webp" srcset="assets/v4/card2@2x.webp 1330w, assets/v4/card2@3x.webp 1995w" sizes="(min-width: 1100px) 665px, (min-width: 600px) 50vw, 100vw" alt="Экраны онбординга мобильного ЭДО: видео лица и фото паспорта" width="1995" height="1671" loading="lazy" decoding="async">
+                  <div class="duo"><img class="duo__bg" src="assets/v5/card2-bg@2x.webp" srcset="assets/v5/card2-bg@2x.webp 1288w, assets/v5/card2-bg@3x.webp 1932w" sizes="(min-width: 1100px) 644px, (min-width: 600px) 50vw, 100vw" alt="" width="1932" height="1695" loading="lazy" decoding="async"><img class="duo__fg" src="assets/v5/card2-fg@2x.webp" srcset="assets/v5/card2-fg@2x.webp 1288w, assets/v5/card2-fg@3x.webp 1932w" sizes="(min-width: 1100px) 644px, (min-width: 600px) 50vw, 100vw" alt="Новые экраны мобильного ЭДО: короткое видео лица и фото паспорта" width="1932" height="1695" loading="lazy" decoding="async"></div>
+                  <ul class="card__stores" aria-label="Приложение Nopaper в сторах"><li><a class="store" data-tip="App Store" href="https://apps.apple.com/ru/app/nopaper/id1537379587" target="_blank" rel="noopener" aria-label="Nopaper в App Store"><svg class="store__icon store__icon--line" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" d="M17.5738 5.04819C18.4343 4.03841 19.0029 2.6265 18.8447 1.22656C17.6126 1.27845 16.1273 2.0298 15.2392 3.04059C14.443 3.93463 13.755 5.37348 13.9398 6.74648C15.3056 6.85025 16.7112 6.05998 17.5728 5.04919M14.1555 8.89607C13.1857 8.89607 11.6849 7.81808 10.1044 7.85608C8.0174 7.88308 6.10436 9.03907 5.02917 10.8701C2.86344 14.545 4.4706 19.973 6.58313 22.96C7.61945 24.414 8.84195 26.05 10.4624 25.999C12.0174 25.934 12.6005 25.012 14.488 25.012C16.3611 25.012 16.8921 25.999 18.5391 25.96C20.2138 25.934 21.2767 24.48 22.2997 23.012C23.4824 21.324 23.9734 19.687 24 19.597C23.9601 19.584 20.7448 18.376 20.7059 14.74C20.6793 11.7001 23.243 10.2461 23.3627 10.1811C21.9008 8.09108 19.6563 7.85708 18.8716 7.80508C16.8256 7.64908 15.112 8.89607 14.1555 8.89607Z"/></svg><svg class="store__icon store__icon--fill" width="28" height="28" viewBox="-2 -2 28 28" aria-hidden="true" focusable="false"><path fill="#151514" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></a></li><li><a class="store" data-tip="Google Play" href="https://play.google.com/store/apps/details?id=com.abanking.nopaperlkk" target="_blank" rel="noopener" aria-label="Nopaper в Google Play"><svg class="store__icon store__icon--line" width="28" height="28" viewBox="-2 -2 28 28" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" d="M4.6 2.9L20.3 11.2C20.9 11.6 20.9 12.4 20.3 12.8L4.6 21.1C4 21.4 3.3 21 3.3 20.3V3.7C3.3 3 4 2.6 4.6 2.9Z"/><path fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" d="M3.7 3.2L14 12L3.7 20.8M14 12L17 9.4M14 12L17 14.6"/></svg><svg class="store__icon store__icon--fill" width="28" height="28" viewBox="-2 -2 28 28" aria-hidden="true" focusable="false"><defs><clipPath id="gp-1"><path d="M4.6 2.9L20.3 11.2C20.9 11.6 20.9 12.4 20.3 12.8L4.6 21.1C4 21.4 3.3 21 3.3 20.3V3.7C3.3 3 4 2.6 4.6 2.9Z"/></clipPath></defs><g clip-path="url(#gp-1)"><path fill="#00A0FF" d="M-1 0H0.34L14 12L0.34 24H-1Z"/><path fill="#00D36E" d="M0.34 0H24.7L14 12Z"/><path fill="#FFC900" d="M24.7 0H30V24H24.7L14 12Z"/><path fill="#FF3A44" d="M0.34 24L14 12L24.7 24Z"/></g></svg></a></li></ul>
                 </div>
               </div>
             </article>
@@ -113,7 +113,6 @@
                 <p data-split-lines>«Проектирую сложные B2B- и&nbsp;B2C продукты для веба и&nbsp;мобильных устройств. Опираюсь на UX-исследования и&nbsp;аналитику, проверяю решения по метрикам.</p>
                 <p data-split-lines>Создаю дизайн-системы с&nbsp;нуля и&nbsp;добиваюсь, чтобы дизайн подключался к&nbsp;новым функциям.»</p>
               </div>
-              <a class="btn" href="https://t.me/A_Kid87" target="_blank" rel="noopener">Написать мне <svg class="btn__arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </div>
 
             <article class="project project--3">
@@ -122,12 +121,12 @@
                   <span class="card__logo card__logo--nopaper"><img src="assets/v4/mark-nopaper.svg" alt="" width="48" height="48"></span>
                   <div class="card__text">
                     <h3 class="card__name"><a class="card__link" href="project-streaming-signing.html"><span class="card__title">Потоковое подписание документов</span></a></h3>
-                    <p class="card__lead">Увеличение среднего количества подписанных документов за сессию 3&nbsp;→&nbsp;6</p>
+                    <p class="card__lead">Рост среднего количества подписанных документов за сессию 3&nbsp;→&nbsp;6</p>
                   </div>
-                   <ul class="card__stores" aria-label="Приложение Nopaper в сторах"> <li><a class="store" data-tip="App Store" href="https://apps.apple.com/ru/app/nopaper/id1537379587" target="_blank" rel="noopener" aria-label="Nopaper в App Store"><svg class="store__icon" width="28" height="28" viewBox="-2 -2 28 28" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></a></li> <li><a class="store" data-tip="Google Play" href="https://play.google.com/store/apps/details?id=com.abanking.nopaperlkk" target="_blank" rel="noopener" aria-label="Nopaper в Google Play"><svg class="store__icon" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><clipPath id="gp-2"><path d="M4.6 2.9L20.3 11.2C20.9 11.6 20.9 12.4 20.3 12.8L4.6 21.1C4 21.4 3.3 21 3.3 20.3V3.7C3.3 3 4 2.6 4.6 2.9Z"/></clipPath></defs><g clip-path="url(#gp-2)"><path fill="#00A0FF" d="M-1 0H0.34L14 12L0.34 24H-1Z"/><path fill="#00D36E" d="M0.34 0H24.7L14 12Z"/><path fill="#FFC900" d="M24.7 0H30V24H24.7L14 12Z"/><path fill="#FF3A44" d="M0.34 24L14 12L24.7 24Z"/></g></svg></a></li> </ul>
                 </div>
                 <div class="card__body">
-                  <img class="shot" src="assets/v4/card3@2x.webp" srcset="assets/v4/card3@2x.webp 1330w, assets/v4/card3@3x.webp 1995w" sizes="(min-width: 1100px) 665px, (min-width: 600px) 50vw, 100vw" alt="Экраны потокового подписания документов" width="1995" height="1434" loading="lazy" decoding="async">
+                  <div class="duo"><img class="duo__bg" src="assets/v5/card3-bg@2x.webp" srcset="assets/v5/card3-bg@2x.webp 1288w, assets/v5/card3-bg@3x.webp 1932w" sizes="(min-width: 1100px) 644px, (min-width: 600px) 50vw, 100vw" alt="" width="1932" height="1434" loading="lazy" decoding="async"><img class="duo__fg" src="assets/v5/card3-fg@2x.webp" srcset="assets/v5/card3-fg@2x.webp 1288w, assets/v5/card3-fg@3x.webp 1932w" sizes="(min-width: 1100px) 644px, (min-width: 600px) 50vw, 100vw" alt="Экраны потокового подписания документов" width="1932" height="1434" loading="lazy" decoding="async"></div>
+                  <ul class="card__stores" aria-label="Приложение Nopaper в сторах"><li><a class="store" data-tip="App Store" href="https://apps.apple.com/ru/app/nopaper/id1537379587" target="_blank" rel="noopener" aria-label="Nopaper в App Store"><svg class="store__icon store__icon--line" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" d="M17.5738 5.04819C18.4343 4.03841 19.0029 2.6265 18.8447 1.22656C17.6126 1.27845 16.1273 2.0298 15.2392 3.04059C14.443 3.93463 13.755 5.37348 13.9398 6.74648C15.3056 6.85025 16.7112 6.05998 17.5728 5.04919M14.1555 8.89607C13.1857 8.89607 11.6849 7.81808 10.1044 7.85608C8.0174 7.88308 6.10436 9.03907 5.02917 10.8701C2.86344 14.545 4.4706 19.973 6.58313 22.96C7.61945 24.414 8.84195 26.05 10.4624 25.999C12.0174 25.934 12.6005 25.012 14.488 25.012C16.3611 25.012 16.8921 25.999 18.5391 25.96C20.2138 25.934 21.2767 24.48 22.2997 23.012C23.4824 21.324 23.9734 19.687 24 19.597C23.9601 19.584 20.7448 18.376 20.7059 14.74C20.6793 11.7001 23.243 10.2461 23.3627 10.1811C21.9008 8.09108 19.6563 7.85708 18.8716 7.80508C16.8256 7.64908 15.112 8.89607 14.1555 8.89607Z"/></svg><svg class="store__icon store__icon--fill" width="28" height="28" viewBox="-2 -2 28 28" aria-hidden="true" focusable="false"><path fill="#151514" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></a></li><li><a class="store" data-tip="Google Play" href="https://play.google.com/store/apps/details?id=com.abanking.nopaperlkk" target="_blank" rel="noopener" aria-label="Nopaper в Google Play"><svg class="store__icon store__icon--line" width="28" height="28" viewBox="-2 -2 28 28" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" d="M4.6 2.9L20.3 11.2C20.9 11.6 20.9 12.4 20.3 12.8L4.6 21.1C4 21.4 3.3 21 3.3 20.3V3.7C3.3 3 4 2.6 4.6 2.9Z"/><path fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" d="M3.7 3.2L14 12L3.7 20.8M14 12L17 9.4M14 12L17 14.6"/></svg><svg class="store__icon store__icon--fill" width="28" height="28" viewBox="-2 -2 28 28" aria-hidden="true" focusable="false"><defs><clipPath id="gp-2"><path d="M4.6 2.9L20.3 11.2C20.9 11.6 20.9 12.4 20.3 12.8L4.6 21.1C4 21.4 3.3 21 3.3 20.3V3.7C3.3 3 4 2.6 4.6 2.9Z"/></clipPath></defs><g clip-path="url(#gp-2)"><path fill="#00A0FF" d="M-1 0H0.34L14 12L0.34 24H-1Z"/><path fill="#00D36E" d="M0.34 0H24.7L14 12Z"/><path fill="#FFC900" d="M24.7 0H30V24H24.7L14 12Z"/><path fill="#FF3A44" d="M0.34 24L14 12L24.7 24Z"/></g></svg></a></li></ul>
                 </div>
               </div>
             </article>
@@ -140,23 +139,22 @@
 
           <div class="concepts__grid">
             <figure class="concept">
-              <img class="concept__img" src="assets/v4/concept-market@2x.webp" srcset="assets/v4/concept-market@2x.webp 1328w, assets/v4/concept-market@3x.webp 1992w" sizes="(min-width: 1100px) 664px, (min-width: 600px) 50vw, 100vw" alt="Главная, лента и карточка товара молодежного маркетплейса" width="1992" height="1533" loading="lazy" decoding="async">
+              <div class="duo"><img class="duo__bg" src="assets/v5/market-bg@2x.webp" srcset="assets/v5/market-bg@2x.webp 1288w, assets/v5/market-bg@3x.webp 1932w" sizes="(min-width: 1100px) 644px, (min-width: 600px) 50vw, 100vw" alt="" width="1932" height="1533" loading="lazy" decoding="async"><img class="duo__fg" src="assets/v5/market-fg@2x.webp" srcset="assets/v5/market-fg@2x.webp 1288w, assets/v5/market-fg@3x.webp 1932w" sizes="(min-width: 1100px) 644px, (min-width: 600px) 50vw, 100vw" alt="Главная, лента и карточка товара молодежного маркетплейса" width="1932" height="1533" loading="lazy" decoding="async"></div>
               <figcaption class="concept__name">Молодежный маркетплейс</figcaption>
             </figure>
 
             <figure class="concept">
-              <img class="concept__img" src="assets/v4/concept-podorozhnik@2x.webp" srcset="assets/v4/concept-podorozhnik@2x.webp 1328w, assets/v4/concept-podorozhnik@3x.webp 1992w" sizes="(min-width: 1100px) 664px, (min-width: 600px) 50vw, 100vw" alt="Экраны приложения «Подорожник»: онбординг, билеты и карты, билет с QR-кодом, добавление билета" width="1992" height="1533" loading="lazy" decoding="async">
+              <div class="duo"><img class="duo__bg" src="assets/v5/podor-bg@2x.webp" srcset="assets/v5/podor-bg@2x.webp 1288w, assets/v5/podor-bg@3x.webp 1932w" sizes="(min-width: 1100px) 644px, (min-width: 600px) 50vw, 100vw" alt="" width="1932" height="1533" loading="lazy" decoding="async"><img class="duo__fg" src="assets/v5/podor-fg@2x.webp" srcset="assets/v5/podor-fg@2x.webp 1288w, assets/v5/podor-fg@3x.webp 1932w" sizes="(min-width: 1100px) 644px, (min-width: 600px) 50vw, 100vw" alt="Экраны приложения «Подорожник»: онбординг, билеты и карты, билет с QR-кодом, добавление билета" width="1932" height="1533" loading="lazy" decoding="async"></div>
               <figcaption class="concept__name">Приложение дорожной карты «Подорожник» г.&nbsp;Санкт-Петербург</figcaption>
             </figure>
 
-            <figure class="concept concept--dark">
-              <img class="concept__img" src="assets/v4/concept-crm@2x.webp" srcset="assets/v4/concept-crm@2x.webp 1328w, assets/v4/concept-crm@3x.webp 1992w" sizes="(min-width: 1100px) 664px, (min-width: 600px) 50vw, 100vw" alt="CRM-система Abanking на MacBook: главная" width="1992" height="1533" loading="lazy" decoding="async">
+            <figure class="concept">
+              <div class="duo"><img class="duo__bg" src="assets/v5/crm-bg@2x.webp" srcset="assets/v5/crm-bg@2x.webp 1328w, assets/v5/crm-bg@3x.webp 1992w" sizes="(min-width: 1100px) 664px, (min-width: 600px) 50vw, 100vw" alt="" width="1992" height="1533" loading="lazy" decoding="async"><img class="duo__fg" src="assets/v5/crm-fg@2x.webp" srcset="assets/v5/crm-fg@2x.webp 1328w, assets/v5/crm-fg@3x.webp 1992w" sizes="(min-width: 1100px) 664px, (min-width: 600px) 50vw, 100vw" alt="CRM-система Abanking на MacBook: главная" width="1992" height="1533" loading="lazy" decoding="async"></div>
               <figcaption class="concept__name">CRM-система Abanking — главная</figcaption>
             </figure>
 
             <div class="quote concepts__quote">
-              <p class="quote__text quote__text--l" data-split-lines>Рассматриваю разные варианты решения пользовательских задач и&nbsp;открыта к&nbsp;аргументированному обсуждению</p>
-              <a class="btn" href="https://t.me/A_Kid87" target="_blank" rel="noopener">Написать мне <svg class="btn__arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <p class="quote__text" data-split-lines>Рассматриваю разные варианты решения пользовательских задач и&nbsp;открыта к&nbsp;аргументированному обсуждению</p>
             </div>
           </div>
         </section>
@@ -211,12 +209,32 @@
               </div>
             </li>
           </ul>
+        </section>
 
-          <a class="btn exp__btn" href="https://t.me/A_Kid87" target="_blank" rel="noopener">Написать мне <svg class="btn__arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <!-- Контакты: карточки с фирменным размытым фоном (Telegram, почта, LinkedIn) -->
+        <section class="section contacts" id="contacts" aria-labelledby="contacts-title">
+          <h2 class="section__title" id="contacts-title">Контакты</h2>
+          <ul class="contacts__list">
+            <li><a class="contact contact--tg" href="https://t.me/A_Kid87" target="_blank" rel="noopener">
+              <span class="contact__top"><span class="contact__icon"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#26A5E4" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></span><span class="contact__name">Telegram</span></span>
+              <span class="contact__info"><span class="contact__value">@A_Kid87</span><span class="contact__hint">Написать в Telegram</span></span>
+              <svg class="contact__ext" width="24" height="24" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12L11.5 4.5M11.5 11V4.5H5" stroke="currentColor" stroke-width="1.2"/></svg>
+            </a></li>
+            <li><a class="contact contact--mail" href="mailto:anastasiyadik@yandex.ru">
+              <span class="contact__top"><span class="contact__icon"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1.5" y="4" width="21" height="16" rx="3" fill="#FC3F1D"/><path d="M4.5 7.5L12 13.2l7.5-5.7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="contact__name">Email</span></span>
+              <span class="contact__info"><span class="contact__value">anastasiyadik@yandex.ru</span><span class="contact__hint">Написать письмо</span></span>
+              <svg class="contact__ext" width="24" height="24" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12L11.5 4.5M11.5 11V4.5H5" stroke="currentColor" stroke-width="1.2"/></svg>
+            </a></li>
+            <li><div class="contact contact--li">
+              <span class="contact__top"><span class="contact__icon"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#0A66C2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span><span class="contact__name">LinkedIn</span></span>
+              <span class="contact__info"><span class="contact__value">Анастасия Вискунова</span><span class="contact__hint">Открыть профиль</span></span>
+              <svg class="contact__ext" width="24" height="24" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12L11.5 4.5M11.5 11V4.5H5" stroke="currentColor" stroke-width="1.2"/></svg>
+            </div></li>
+          </ul>
         </section>
       </main>
 
-      <footer class="site-footer" id="contacts">
+      <footer class="site-footer">
         <div class="site-footer__about">
           <img class="site-footer__qr" src="assets/v3/qr-telegram.svg" alt="QR-код: Телеграм" width="93" height="93">
           <div class="site-footer__text">
@@ -226,20 +244,14 @@
             <p class="site-footer__copy">2026 © А. Вискунова</p>
           </div>
         </div>
-        <nav class="site-footer__links" aria-label="Разделы и контакты">
+        <nav class="site-footer__links" aria-label="Резюме и контакты">
           <ul>
-            <li><a href="#about">Обо мне</a></li>
-            <li><a href="#projects">Проекты</a></li>
-            <li><a href="#concepts">Концепции</a></li>
-            <li><a href="#experience">Опыт работы</a></li>
+            <li><a href="resume.html">Резюме <svg class="ext-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12L11.5 4.5M11.5 11V4.5H5" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
+            <li><span>LinkedIn <svg class="ext-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12L11.5 4.5M11.5 11V4.5H5" stroke="currentColor" stroke-width="1.2"/></svg></span></li>
           </ul>
           <ul>
-            <li><a href="resume.html">Резюме</a></li>
-            <li><span>LinkedIn</span></li>
-          </ul>
-          <ul>
-            <li><a href="https://t.me/A_Kid87" target="_blank" rel="noopener">Telegram</a></li>
-            <li><a href="mailto:anastasiyadik@yandex.ru">Email</a></li>
+            <li><a href="https://t.me/A_Kid87" target="_blank" rel="noopener">Telegram <svg class="ext-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12L11.5 4.5M11.5 11V4.5H5" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
+            <li><a href="mailto:anastasiyadik@yandex.ru">Email <svg class="ext-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12L11.5 4.5M11.5 11V4.5H5" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
           </ul>
         </nav>
       </footer>
