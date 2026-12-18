@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Анастасия Вискунова — UX/UI и продуктовый дизайнер</title>
+<meta name="description" content="UX/UI и продуктовый дизайнер. 6+ лет проектирования сложных цифровых продуктов: B2B, B2C, B2E, Enterprise Software, Fintech.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..500&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/lato-medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="index-v5.css">
+</head>
+<body>
+
+<!-- Светлые линии-продолжения указателя: вертикальная и горизонтальная через всю страницу (index-v4.js) -->
+<div class="guides" aria-hidden="true"><span class="guides__v"></span><span class="guides__h"></span></div>
+
+<div class="page">
+  <div class="board">
+
+    <!-- Линейка: классическая шкала, штрихи рисует index-v3.js -->
+    <div class="ruler" aria-hidden="true"></div>
+
+    <div class="content">
+
+      <header class="site-header">
+        <a href="#about" class="site-header__name">Анастасия Вискунова</a>
+        <nav class="site-header__nav" aria-label="Разделы">
+          <a href="#about">Обо мне</a>
+          <a href="#projects">Проекты</a>
+          <a href="#concepts">Концепции</a>
+          <a href="#experience">Опыт работы</a>
+        </nav>
+        <nav class="site-header__ext" aria-label="Резюме и связь">
+          <a href="resume.html">Резюме <svg class="ext-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M7 16.5L16.5 7M16.5 7H8M16.5 7V15.5" stroke="currentColor" stroke-width="1.4"/></svg></a>
+          <a href="https://t.me/A_Kid87" target="_blank" rel="noopener">Телеграм <svg class="ext-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M7 16.5L16.5 7M16.5 7H8M16.5 7V15.5" stroke="currentColor" stroke-width="1.4"/></svg></a>
+        </nav>
+      </header>
+
+      <main>
+        <!-- Первый экран: слева колонка (видео, заголовок, текст, теги, кнопка), справа портрет -->
+        <section class="hero" id="about" aria-label="Обо мне">
+          <div class="hero__portrait" data-stipple data-stipple-fx="sand">
+            <img src="assets/hero/bas-relief-stipple.svg" alt="" width="486" height="648" decoding="async">
+          </div>
+
+          <div class="hero__side">
+            <!-- Видеовизитка: по клику откроется видео (подключим, когда будет ролик) -->
+            <button class="hero__video" type="button" aria-label="Смотреть видеовизитку" data-video="">
+              <img src="assets/v4/video@2x.webp" srcset="assets/v4/video@2x.webp 632w, assets/v4/video@3x.webp 948w" sizes="316px" alt="" width="948" height="639">
+            </button>
+
+            <div class="hero__intro">
+              <!-- Видимый заголовок: первое слово сменяется «Product» ↔ «UX/UI» эффектом Word roll (word-roll.js) -->
+              <h1 class="hero__title">
+                <span class="visually-hidden">Анастасия Вискунова — Product designer и UX/UI designer</span>
+                <span class="roll" data-roll="Product;UX/UI" aria-hidden="true"><span class="roll__slot"><span class="roll__word">Product</span></span><span class="roll__lead">designer</span></span>
+              </h1>
+              <div class="hero__about">
+                <p class="hero__text">Проектирую сложные B2B- и&nbsp;B2C продукты для веба и&nbsp;мобильных устройств. Опираюсь на UX-исследования и&nbsp;аналитику, проверяю решения по метрикам.</p>
+                <ul class="chips" aria-label="Специализация">
+                  <li>B2B</li><li>B2C</li><li>B2E</li><li>Mobile</li><li>Web</li><li>Fintech</li><li>Enterprise</li><li>UI Architecture</li>
+                </ul>
+              </div>
+            </div>
+
+            <a class="btn" href="https://t.me/A_Kid87" target="_blank" rel="noopener">Написать мне <svg class="btn__arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </section>
+
+        <!-- Проекты: строки «текст + картинка», картинка попеременно справа и слева (макет 638:21331) -->
+        <section class="section projects" id="projects" aria-labelledby="projects-title">
+          <h2 class="section__title section__title--lg" id="projects-title">Проекты</h2>
+          <div class="prows">
+            <article class="prow">
+              <div class="prow__text">
+                <div class="prow__head">
+                  <div class="prow__titles">
+                    <h3 class="prow__title"><a href="project-corporate-portal.html">Корпоративный портал вместо Bitrix24</a></h3>
+                    <p class="prow__tags"><span>Enterprise Software</span><span class="tags__sep" aria-hidden="true"></span><span>Desktop</span><span class="tags__sep" aria-hidden="true"></span><span>Mobile App</span><span class="tags__sep" aria-hidden="true"></span><span>B2E</span><span class="tags__sep" aria-hidden="true"></span><span>MVP</span><span class="tags__sep" aria-hidden="true"></span><span>Lowcode</span></p>
+                  </div>
+                  <img class="prow__logo" src="assets/v6/logo56-artsofte.svg" alt="" width="56" height="56">
+                </div>
+                <dl class="metrics"><div class="metrics__row"><dt>Переходы между разделами <span class="metrics__note">· цель</span></dt><dd>−20–30%</dd></div><div class="metrics__row"><dt>Согласование отпусков <span class="metrics__note">· цель</span></dt><dd>дни&nbsp;→&nbsp;часы</dd></div><div class="metrics__row"><dt>Время на поиск контакта <span class="metrics__note">· цель</span></dt><dd>−40–50%</dd></div></dl>
+                <div class="prow__actions">
+                  <div class="prow__links"><a class="btn" href="project-corporate-portal.html">Подробнее <svg class="btn__arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="1.4"/></svg></a></div>
+                  
+                </div>
+              </div>
+              <div class="prow__media"><img src="assets/v6/proj-portal@2x.webp" srcset="assets/v6/proj-portal@2x.webp 1288w, assets/v6/proj-portal@3x.webp 1932w" sizes="(min-width: 1024px) 644px, 100vw" alt="Корпоративный портал на iPad и iPhone" width="1932" height="1416" loading="lazy" decoding="async"></div>
+            </article>
+            <article class="prow prow--flip">
+              <div class="prow__text">
+                <div class="prow__head">
+                  <div class="prow__titles">
+                    <h3 class="prow__title"><a href="project-edo-onboarding.html">Улучшение первой сессии в мобильном ЭДО</a></h3>
+                    <p class="prow__tags"><span>Enterprise Software</span><span class="tags__sep" aria-hidden="true"></span><span>Mobile App</span><span class="tags__sep" aria-hidden="true"></span><span>B2B</span><span class="tags__sep" aria-hidden="true"></span><span>B2C</span><span class="tags__sep" aria-hidden="true"></span><span>CJM</span></p>
+                  </div>
+                  <img class="prow__logo" src="assets/v6/logo56-nopaper.svg" alt="" width="56" height="56">
+                </div>
+                <dl class="metrics"><div class="metrics__row"><dt>Конверсия выпуска подписи</dt><dd>20,5%&nbsp;→&nbsp;39,7%</dd></div><div class="metrics__row"><dt>Отток на этапе выпуска</dt><dd>79,5%&nbsp;→&nbsp;60,5%</dd></div><div class="metrics__row"><dt>Пользователи с подписью</dt><dd>+93%</dd></div></dl>
+                <div class="prow__actions">
+                  <div class="prow__links"><a class="btn" href="project-edo-onboarding.html">Подробнее <svg class="btn__arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="1.4"/></svg></a><a class="link-ext" href="https://nopaper.ru/" target="_blank" rel="noopener">Смотреть сайт <svg class="link-ext__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M7 16.5L16.5 7M16.5 7H8M16.5 7V15.5" stroke="currentColor" stroke-width="1.4"/></svg></a></div>
+                  <ul class="prow__stores" aria-label="Приложение Nopaper в сторах"><li><a class="store" href="https://apps.apple.com/ru/app/nopaper/id1537379587" target="_blank" rel="noopener" aria-label="Nopaper в App Store"><svg class="store__icon" width="24" height="24" viewBox="-2 -2 28 28" aria-hidden="true" focusable="false"><path fill="#151514" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></a></li><li><a class="store" href="https://play.google.com/store/apps/details?id=com.abanking.nopaperlkk" target="_blank" rel="noopener" aria-label="Nopaper в Google Play"><svg class="store__icon" width="24" height="24" viewBox="-2 -2 28 28" aria-hidden="true" focusable="false"><defs><clipPath id="gp-v5-2"><path d="M4.6 2.9L20.3 11.2C20.9 11.6 20.9 12.4 20.3 12.8L4.6 21.1C4 21.4 3.3 21 3.3 20.3V3.7C3.3 3 4 2.6 4.6 2.9Z"/></clipPath></defs><g clip-path="url(#gp-v5-2)"><path fill="#00A0FF" d="M-1 0H0.34L14 12L0.34 24H-1Z"/><path fill="#00D36E" d="M0.34 0H24.7L14 12Z"/><path fill="#FFC900" d="M24.7 0H30V24H24.7L14 12Z"/><path fill="#FF3A44" d="M0.34 24L14 12L24.7 24Z"/></g></svg></a></li></ul>
+                </div>
+              </div>
+              <div class="prow__media"><img src="assets/v6/proj-edo@2x.webp" srcset="assets/v6/proj-edo@2x.webp 1284w, assets/v6/proj-edo@3x.webp 1926w" sizes="(min-width: 1024px) 642px, 100vw" alt="Экраны «Короткое видео лица» и «Фото паспорта» на iPhone" width="1926" height="1416" loading="lazy" decoding="async"></div>
+            </article>
+            <article class="prow">
+              <div class="prow__text">
+                <div class="prow__head">
+                  <div class="prow__titles">
+                    <h3 class="prow__title"><a href="project-streaming-signing.html">Потоковое подписание документов</a></h3>
+                    <p class="prow__tags"><span>Enterprise Software</span><span class="tags__sep" aria-hidden="true"></span><span>Mobile App</span><span class="tags__sep" aria-hidden="true"></span><span>ЭДО</span><span class="tags__sep" aria-hidden="true"></span><span>B2B</span><span class="tags__sep" aria-hidden="true"></span><span>B2C</span><span class="tags__sep" aria-hidden="true"></span><span>UX-test</span></p>
+                  </div>
+                  <img class="prow__logo" src="assets/v6/logo56-nopaper.svg" alt="" width="56" height="56">
+                </div>
+                <dl class="metrics"><div class="metrics__row"><dt>Понимание нового интерфейса <span class="metrics__note">· UX-тест</span></dt><dd>100%</dd></div><div class="metrics__row"><dt>Документов за сессию <span class="metrics__note">· прогноз</span></dt><dd>3&nbsp;→&nbsp;6</dd></div><div class="metrics__row"><dt>Тикеты «зависает подписание» в&nbsp;месяц <span class="metrics__note">· прогноз</span></dt><dd>45&nbsp;→&nbsp;12</dd></div></dl>
+                <div class="prow__actions">
+                  <div class="prow__links"><a class="btn" href="project-streaming-signing.html">Подробнее <svg class="btn__arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="1.4"/></svg></a><a class="link-ext" href="https://nopaper.ru/" target="_blank" rel="noopener">Смотреть сайт <svg class="link-ext__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M7 16.5L16.5 7M16.5 7H8M16.5 7V15.5" stroke="currentColor" stroke-width="1.4"/></svg></a></div>
+                  <ul class="prow__stores" aria-label="Приложение Nopaper в сторах"><li><a class="store" href="https://apps.apple.com/ru/app/nopaper/id1537379587" target="_blank" rel="noopener" aria-label="Nopaper в App Store"><svg class="store__icon" width="24" height="24" viewBox="-2 -2 28 28" aria-hidden="true" focusable="false"><path fill="#151514" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></a></li><li><a class="store" href="https://play.google.com/store/apps/details?id=com.abanking.nopaperlkk" target="_blank" rel="noopener" aria-label="Nopaper в Google Play"><svg class="store__icon" width="24" height="24" viewBox="-2 -2 28 28" aria-hidden="true" focusable="false"><defs><clipPath id="gp-v5-3"><path d="M4.6 2.9L20.3 11.2C20.9 11.6 20.9 12.4 20.3 12.8L4.6 21.1C4 21.4 3.3 21 3.3 20.3V3.7C3.3 3 4 2.6 4.6 2.9Z"/></clipPath></defs><g clip-path="url(#gp-v5-3)"><path fill="#00A0FF" d="M-1 0H0.34L14 12L0.34 24H-1Z"/><path fill="#00D36E" d="M0.34 0H24.7L14 12Z"/><path fill="#FFC900" d="M24.7 0H30V24H24.7L14 12Z"/><path fill="#FF3A44" d="M0.34 24L14 12L24.7 24Z"/></g></svg></a></li></ul>
+                </div>
+              </div>
+              <div class="prow__media"><img src="assets/v6/proj-stream@2x.webp" srcset="assets/v6/proj-stream@2x.webp 1288w, assets/v6/proj-stream@3x.webp 1932w" sizes="(min-width: 1024px) 644px, 100vw" alt="Экраны потокового подписания документов" width="1932" height="1416" loading="lazy" decoding="async"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Концепции: карточки 2 × 2 на сером фоне, во втором ряду справа — фраза -->
+        <section class="section concepts" id="concepts" aria-labelledby="concepts-title">
+          <h2 class="section__title" id="concepts-title">Концепции</h2>
+
+          <div class="concepts__grid">
+            <figure class="concept">
+              <img src="assets/v6/concept-market@2x.webp" srcset="assets/v6/concept-market@2x.webp 1290w, assets/v6/concept-market@3x.webp 1935w" sizes="(min-width: 1024px) 645px, 100vw" alt="Молодёжный маркетплейс: три экрана на iPhone" width="1935" height="1533" loading="lazy" decoding="async">
+              <figcaption class="concept__name">Молодежный маркетплейс</figcaption>
+            </figure>
+            <figure class="concept">
+              <img src="assets/v6/concept-podor@2x.webp" srcset="assets/v6/concept-podor@2x.webp 1290w, assets/v6/concept-podor@3x.webp 1935w" sizes="(min-width: 1024px) 645px, 100vw" alt="Приложение «Подорожник»: четыре экрана на iPhone" width="1935" height="1533" loading="lazy" decoding="async">
+              <figcaption class="concept__name">Приложение дорожной карты «Подорожник» г.&nbsp;Санкт-Петербург</figcaption>
+            </figure>
+            <figure class="concept concept--dark">
+              <img src="assets/v6/concept-crm@2x.webp" srcset="assets/v6/concept-crm@2x.webp 1288w, assets/v6/concept-crm@3x.webp 1932w" sizes="(min-width: 1024px) 645px, 100vw" alt="CRM-система Abanking на MacBook: главная" width="1932" height="1533" loading="lazy" decoding="async">
+              <figcaption class="concept__name">CRM-система Abanking — главная</figcaption>
+            </figure>
+
+            <div class="quote concepts__quote">
+              <p class="quote__text" data-split-lines>Рассматриваю разные варианты решения пользовательских задач и&nbsp;открыта к&nbsp;аргументированному обсуждению</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Опыт работы: четыре карточки в ряд (логотип, название, чем занималась, годы) -->
+        <section class="section experience" id="experience" aria-labelledby="experience-title">
+          <h2 class="section__title" id="experience-title">Опыт работы</h2>
+
+          <ul class="exp">
+            <li class="exp__card">
+              <div class="exp__top">
+                <span class="exp__logos"><img class="exp__logo" src="assets/v4/logo-nopaper.svg" alt="" width="48" height="48"></span>
+                <h3 class="exp__name">Nopaper</h3>
+              </div>
+              <div class="exp__info">
+                <p class="exp__desc">Юридически значимый документооборот, ЭДО/КЭДО</p>
+                <p class="exp__dates">2020 — 2026</p>
+              </div>
+            </li>
+            <li class="exp__card">
+              <div class="exp__top">
+                <span class="exp__logos"><img class="exp__logo" src="assets/v4/logo-artsofte.svg" alt="" width="48" height="48"></span>
+                <h3 class="exp__name">Artsofte</h3>
+              </div>
+              <div class="exp__info">
+                <p class="exp__desc">Корпоративный портал для внутренних пользователей</p>
+                <p class="exp__dates">2024 — 2026</p>
+              </div>
+            </li>
+            <li class="exp__card">
+              <div class="exp__top">
+                <span class="exp__logos"><img class="exp__logo" src="assets/v4/logo-abanking.svg" alt="" width="48" height="48"></span>
+                <h3 class="exp__name">Дизайн-система Abanking</h3>
+              </div>
+              <div class="exp__info">
+                <p class="exp__desc">Desktop и&nbsp;mobile версии</p>
+                <p class="exp__dates">2017 — 2026</p>
+              </div>
+            </li>
+            <li class="exp__card">
+              <div class="exp__top">
+                <span class="exp__logos">
+                  <img class="exp__logo" src="assets/v4/logo-rossiya.svg" alt="" width="48" height="48">
+                  <img class="exp__logo" src="assets/v4/logo-soyuz.svg" alt="" width="48" height="48">
+                  <img class="exp__logo" src="assets/v4/logo-abanking.svg" alt="" width="48" height="48">
+                </span>
+                <h3 class="exp__name">Банки: Россия, Союз, Abanking</h3>
+              </div>
+              <div class="exp__info">
+                <p class="exp__desc">B2C и&nbsp;B2B-финтех</p>
+                <p class="exp__dates">2017 — 2020</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer__about">
+          <img class="site-footer__qr" src="assets/v3/qr-telegram.svg" alt="QR-код: Телеграм" width="93" height="93">
+          <div class="site-footer__text">
+            <p>Проектирую сложные B2B- и&nbsp;B2C продукты для веба и&nbsp;мобильных устройств.<br>
+            Опираюсь на UX-исследования и&nbsp;аналитику, проверяю решения по метрикам.<br>
+            Создаю дизайн-системы с&nbsp;нуля и&nbsp;добиваюсь, чтобы дизайн подключался к&nbsp;новым функциям.</p>
+            <p class="site-footer__copy">2026 © А. Вискунова</p>
+          </div>
+        </div>
+        <nav class="site-footer__links" aria-label="Резюме и контакты">
+          <ul>
+            <li><a href="resume.html">Резюме <svg class="ext-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12L11.5 4.5M11.5 11V4.5H5" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
+            <li><span>LinkedIn <svg class="ext-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12L11.5 4.5M11.5 11V4.5H5" stroke="currentColor" stroke-width="1.2"/></svg></span></li>
+          </ul>
+          <ul>
+            <li><a href="https://t.me/A_Kid87" target="_blank" rel="noopener">Telegram <svg class="ext-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12L11.5 4.5M11.5 11V4.5H5" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
+            <li><a href="mailto:anastasiyadik@yandex.ru">Email <svg class="ext-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12L11.5 4.5M11.5 11V4.5H5" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
+          </ul>
+        </nav>
+      </footer>
+
+    </div>
+  </div>
+</div>
+
+<!-- Живой портрет: точки пуантели (WebGL), эффект «Песок» при скролле. Без JS/WebGL остаётся SVG. -->
+<script src="assets/hero/bas-relief-points.js" defer></script>
+<script src="stipple-portrait-fx.js" defer></script>
+<script src="index-v3.js" defer></script>
+<script src="index-v4.js" defer></script>
+<script src="word-roll.js" defer></script>
+
+</body>
+</html>
