@@ -364,17 +364,17 @@ a:hover > .ext-icon,
 .roll:not(.is-live) .roll__slot { width: auto; }
 .roll:not(.is-live) .roll__word { position: static; }
 
-.hero__about { display: flex; flex-direction: column; gap: 16px; }
-.hero__text { font-size: 16px; line-height: 24px; }
+.hero__about { display: flex; flex-direction: column; gap: 24px; }   /* макет 638:21378: от текста до тегов 24 */
+.hero__text { font-size: 16px; line-height: 24px; color: var(--ink-80); }
 
 /* теги-«таблетки» */
 .chips { display: flex; flex-wrap: wrap; gap: 12px; }
 .chips li {
-  padding: 2px 12px;
+  padding: 4px 12px;                  /* макет: высота тега 28 */
   border-radius: var(--r);
   background: var(--card-bg);
   color: var(--ink-80);
-  font-weight: 300;
+  font-weight: 500;                   /* Geologica Medium */
   font-size: 14px;
   line-height: 20px;
   white-space: nowrap;
@@ -452,7 +452,7 @@ div.quote__text { display: flex; flex-direction: column; gap: 12px; }
    Проекты: строка = текст (644) + картинка (644), промежуток 32.
    Картинка попеременно справа и слева (.prow--flip). Макет 638:21331.
    --------------------------------------------------------------------- */
-.prows { display: flex; flex-direction: column; gap: 48px; }   /* макет: между строками 48; не масштабируется — текст внутри строк тоже фиксированный */
+.prows { display: flex; flex-direction: column; gap: 64px; }   /* между строками 64; не масштабируется — текст внутри строк тоже фиксированный */
 .prow {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -468,9 +468,9 @@ div.quote__text { display: flex; flex-direction: column; gap: 12px; }
 .prow__title a:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
 .prow__logo { flex: none; width: 56px; height: 56px; }
 
-/* теги через тонкие вертикальные чёрточки */
-.prow__tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; color: var(--muted); font-weight: 300; font-size: 16px; line-height: 24px; }
-.tags__sep { width: 1px; height: 12px; background: currentColor; opacity: .6; }
+/* теги через серые точки */
+.prow__tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0 7px; color: var(--muted); font-weight: 300; font-size: 16px; line-height: 24px; }
+.tags__sep { flex: none; width: 2px; height: 2px; border-radius: 50%; background: currentColor; }   /* макет: серая точка ∙ между тегами */
 
 /* метрики: строки 48 px, разделители — пунктир #cfcfca */
 .metrics { margin: 0; padding-top: 8px; font-weight: 300; font-size: 16px; line-height: 24px; }
