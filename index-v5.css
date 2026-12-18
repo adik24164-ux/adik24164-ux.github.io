@@ -316,7 +316,7 @@ a:hover > .ext-icon,
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: calc(40 * var(--px));
+  gap: calc(32 * var(--px));          /* v5: видео — заголовок — кнопка через 32 (макет 638:21371) */
 }
 
 .hero__video {
