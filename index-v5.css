@@ -268,10 +268,10 @@ a:hover > .ext-icon,
   --fold: max(480px, min(calc(100vh - var(--hh)), calc(1044 * var(--px))));
   --fold: max(480px, min(calc(100svh - var(--hh)), calc(1044 * var(--px))));
   position: relative;
-  /* от низа кнопки до заголовка «Проекты» — всегда 88, как между всеми блоками.
+  /* от низа кнопки до заголовка «Проекты» — в v5 — 104 (между остальными блоками 88).
      На невысоком окне барельеф (полного размера) заходит под «Проекты»: к этому
      моменту он уже рассыпается песком при прокрутке */
-  height: calc(var(--fold) - 48px + 88 * var(--px));
+  height: calc(var(--fold) - 48px + 104 * var(--px));   /* v5: от кнопки до «Проекты» 104 (макет 638:21331) */
   scroll-margin-top: calc(64 * var(--px));
 }
 
@@ -370,13 +370,13 @@ a:hover > .ext-icon,
 /* теги-«таблетки» */
 .chips { display: flex; flex-wrap: wrap; gap: 12px; }
 .chips li {
-  padding: 4px 12px;                  /* макет: высота тега 28 */
+  padding: 4px 12px;                  /* макет 638:21371: высота тега 32 */
   border-radius: var(--r);
   background: var(--card-bg);
   color: var(--ink-80);
-  font-weight: 500;                   /* Geologica Medium */
-  font-size: 14px;
-  line-height: 20px;
+  font-weight: 300;                   /* Geologica Light 16/24 */
+  font-size: 16px;
+  line-height: 24px;
   white-space: nowrap;
 }
 
