@@ -777,9 +777,9 @@ div.quote__text { display: flex; flex-direction: column; gap: 12px; }
   --hu: min(var(--px), calc((100svh - var(--head) - 16px) / 893));
   --hc: calc(700 * var(--px));          /* ось симметрии композиции */
   position: relative;
-  /* герой занимает весь первый экран: «Проекты» всегда начинаются за сгибом */
-  height: max(calc(909 * var(--hu)), calc(100vh - var(--head)));
-  height: max(calc(909 * var(--hu)), calc(100svh - var(--head)));
+  /* от низа заголовка PRODUCT DESIGNER (893) до «Проектов» — 88, как в макете 695:21236.
+     Заголовок вписан в окно с 16 px воздуха, так что «Проекты» всё равно начинаются за сгибом. */
+  height: calc(893 * var(--hu) + 88 * var(--px));
   scroll-margin-top: calc(64 * var(--px));
 }
 .hero6 > * { position: absolute; }
