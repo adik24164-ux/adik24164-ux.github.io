@@ -770,25 +770,25 @@ div.quote__text { display: flex; flex-direction: column; gap: 12px; }
 .hero6 {
   /* Первый экран целиком помещается в окно: барельеф, теги, заголовок и текст видны сразу.
      --hu — единица макета для героя: как --px, но не больше, чем позволяет высота окна
-     (окно минус шапка, минус текст 48 px и 24 px воздуха; 845 — от верха героя до текста по макету). */
+     (окно минус шапка и 16 px воздуха; 893 — от верха героя до низа заголовка: поясняющего
+     текста больше нет, теги и заголовок опущены на 72 к низу экрана). */
   --head: max(52px, calc(64 * var(--px)));
-  --hu: min(var(--px), calc((100vh - var(--head) - 72px) / 845));
-  --hu: min(var(--px), calc((100svh - var(--head) - 72px) / 845));
+  --hu: min(var(--px), calc((100vh - var(--head) - 16px) / 893));
+  --hu: min(var(--px), calc((100svh - var(--head) - 16px) / 893));
   --hc: calc(700 * var(--px));          /* ось симметрии композиции */
   position: relative;
   /* герой занимает весь первый экран: «Проекты» всегда начинаются за сгибом */
-  height: max(calc(917 * var(--hu)), calc(100vh - var(--head)));
-  height: max(calc(917 * var(--hu)), calc(100svh - var(--head)));
+  height: max(calc(909 * var(--hu)), calc(100vh - var(--head)));
+  height: max(calc(909 * var(--hu)), calc(100svh - var(--head)));
   scroll-margin-top: calc(64 * var(--px));
 }
 .hero6 > * { position: absolute; }
 .hero6__portrait {
-  /* барельеф в 1,27 раза крупнее макетного 703 × 926, центр тот же (463 от верха героя):
-     растёт вверх под шапку и в стороны, низ уходит под текст */
-  left: calc(var(--hc) - 446 * var(--hu));
-  top: calc(-125 * var(--hu));
-  width: calc(893 * var(--hu));
-  height: calc(1176 * var(--hu));
+  /* барельеф в 1,18 раза крупнее макетного 703 × 926, центр тот же (463 от верха героя) */
+  left: calc(var(--hc) - 415 * var(--hu));
+  top: calc(-84 * var(--hu));
+  width: calc(830 * var(--hu));
+  height: calc(1093 * var(--hu));
   z-index: 1;
   pointer-events: none;
 }
@@ -798,7 +798,7 @@ div.quote__text { display: flex; flex-direction: column; gap: 12px; }
 .hero6__title,
 .hero6__text { left: var(--hc); transform: translateX(-50%); z-index: 2; }
 .hero6__tags {
-  top: calc(602 * var(--hu));
+  top: calc(674 * var(--hu));
   display: flex;
   align-items: center;
   white-space: nowrap;
@@ -817,7 +817,7 @@ div.quote__text { display: flex; flex-direction: column; gap: 12px; }
   background: #acaaa6;
 }
 .hero6__title {
-  top: calc(629 * var(--hu));
+  top: calc(701 * var(--hu));
   font-family: var(--font-display);
   font-weight: 200;
   font-size: calc(180 * var(--hu));
@@ -836,35 +836,55 @@ div.quote__text { display: flex; flex-direction: column; gap: 12px; }
 }
 
 /* Печатающееся слово в заголовке: PRODUCT ⇄ UX/UI (text-type-v6.js, по мотивам TextType из React Bits).
-   Каретка — пустой inline-block высотой с прописную букву, курсор-черта едет к ней. */
+   Без скачков по буквам: окно слова непрерывно меняет ширину (его задаёт JS), всё, что правее
+   края, обрезано резко, без прозрачности. Курсор «_» стоит
+   в потоке сразу за окном и едет вместе с краем; центрированный заголовок съезжает плавно. */
 .text-type {
-  --cap: 0.81em;                         /* высота прописных Oswald */
   position: relative;
   display: inline-block;
   white-space: pre;
-  padding-right: 0.47em;                 /* место под курсор «_»: DESIGNER отодвинут, курсор не залезает в пробел */
 }
-.text-type__caret {
+.text-type__content {
   display: inline-block;
-  width: 0;
-  height: var(--cap);
+  vertical-align: baseline;
+  white-space: pre;
+  /* Обрезаем справа через clip-path, а не overflow: hidden — у inline-block с overflow
+     линия букв переезжает на нижний край блока, и слово вставало выше DESIGNER.
+     По вертикали не режем: область обрезки на 0,3em выше и ниже строки. */
+  clip-path: inset(-0.3em 0 -0.3em 0);
+}
+.text-type__inner {
+  display: inline-block;
+  white-space: pre;
 }
 .text-type__cursor {
-  position: absolute;
-  top: 0;
-  left: 0;
+  display: inline-block;
+  vertical-align: baseline;              /* низ черты — ровно на линии букв, вровень с PRODUCT и DESIGNER */
+  margin-right: -0.08em;                 /* DESIGNER ближе: курсор частично занимает пробел */
   pointer-events: none;
-  transition: transform .26s cubic-bezier(.22, 1, .36, 1);   /* плавно доезжает к новой букве */
-  will-change: transform;
+  transition: margin .32s cubic-bezier(.4, 0, .2, 1), opacity .2s ease;
 }
-.text-type__cursor.is-instant { transition: none; }
+/* схлопывание сразу после стирания — быстро и с разгона (продолжает движение букв) */
+.text-type.is-empty .text-type__cursor { transition: margin .22s cubic-bezier(.2, .7, .3, 1), opacity .16s linear; }
+.text-type.is-empty .text-type__blink { transition: width .22s cubic-bezier(.2, .7, .3, 1), margin .22s cubic-bezier(.2, .7, .3, 1); }
+.text-type.is-empty .text-type__gap { transition: width .22s cubic-bezier(.2, .7, .3, 1); }
+/* пробел до DESIGNER (ширина пробела Oswald) — внутри, чтобы его можно было схлопнуть */
+.text-type__gap {
+  display: inline-block;
+  width: 0.22em;
+  transition: width .32s cubic-bezier(.4, 0, .2, 1);
+}
+/* слово стёрто целиком: курсор исчезает, пробел схлопывается — DESIGNER по центру */
+.text-type.is-empty .text-type__cursor { margin-right: 0; opacity: 0; }
+.text-type.is-empty .text-type__blink { width: 0; margin-left: 0; }
+.text-type.is-empty .text-type__gap { width: 0; }
 .text-type__blink {
-  /* нижний курсор «_»: черта шириной в букву по линии шрифта, толщиной со штрих Oswald ExtraLight */
+  /* нижний курсор «_»: черта шириной в букву, толщиной со штрих Oswald ExtraLight */
   display: block;
-  width: 0.42em;
+  width: 0.3em;                          /* уже, чем буква */
   height: max(2px, 0.03em);
-  margin-top: calc(var(--cap) + 0.06em);
-  margin-left: 0.05em;
+  margin-left: 0.04em;
+  transition: width .32s cubic-bezier(.4, 0, .2, 1), margin .32s cubic-bezier(.4, 0, .2, 1);
   background: currentColor;
   border-radius: 1px;
   animation: text-type-blink 1.1s ease-in-out infinite;
@@ -875,10 +895,8 @@ div.quote__text { display: flex; flex-direction: column; gap: 12px; }
   50%, 85% { opacity: 0; }
   100% { opacity: 1; }
 }
-.text-type__char:not(.is-static) { animation: text-type-fade .36s cubic-bezier(.25, 1, .5, 1); }
-@keyframes text-type-fade { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  .text-type__blink, .text-type__char:not(.is-static) { animation: none; }
+  .text-type__blink { animation: none; }
 }
 
 /* ---------- Заголовки разделов — Oswald ---------- */
@@ -889,7 +907,7 @@ div.quote__text { display: flex; flex-direction: column; gap: 12px; }
   line-height: calc(64 / 56);
   margin-bottom: calc(40 * var(--px));
 }
-.experience .section__title { font-weight: 300; }
+/* «Опыт работы» — тот же стиль H1 (Oswald ExtraLight 56/64), что «Проекты» и «Концепции» */
 
 /* ---------- Плитки проектов и концепций: картинка на #f5f5f5, подпись слева сверху ---------- */
 .tiles { display: flex; flex-direction: column; gap: var(--gap); }
@@ -1128,3 +1146,113 @@ a.tile:hover .tile__title {
   z-index: 10000;
   mix-blend-mode: difference;
 }
+
+/* ---------- v6: ссылки без подчёркивания — наведение показывает рамка курсора-перекрестия ---------- */
+.site-header__nav a,
+.site-header__ext a,
+.link-ext,
+.prow__title a,
+.site-footer__links a,
+a.tile .tile__title { background: none; }
+
+/* ---------- v6: лёгкая белая подложка под тегами (Figma 745:23327) ----------
+   Скруглённый прямоугольник 327 × 32 (радиус 8) вокруг тегов 311 × 24 — по 8 px по бокам,
+   по 4 сверху и снизу; белый, непрозрачность 50 %, размытие слоя 18 (в CSS — blur 9 px).
+   Точки барельефа под тегами притухают и не мешают читать. */
+.hero6__tags::before {
+  content: "";
+  position: absolute;
+  inset: -4px -8px;
+  z-index: -1;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .5);
+  filter: blur(9px);
+  pointer-events: none;
+}
+/* разделители-точки между тегами — в цвет букв, как в макете (раньше были серые) */
+.hero6__tags li + li::before { background: currentColor; }
+
+/* ---------- v6: начертания как в макете 695:21236 ----------
+   Пункты меню и ссылки «Резюме»/«Телеграм» в шапке — Geologica Light (300), имя — Regular;
+   подвал — весь Geologica Light 14/20 (см. блок тёмного подвала). */
+.site-header__nav a,
+.site-header__ext a { font-weight: 300; }
+/* (текст о себе в подвале в макете стал Light 14/20 — см. блок тёмного подвала ниже) */
+
+/* ---------- v6: шапка как в макете 695:21313 ----------
+   Ссылки меню — с полями 4 px слева и справа (рамка-прицел курсора встаёт ровно по ним),
+   между ссылками 24 — расстояние между словами то же, 32. У «Резюме»/«Телеграм» поле 4 px слева.
+   Под центральными ссылками — такая же лёгкая белая подложка, как под тегами
+   (Figma 759:23308: 460 × 32 вокруг меню 436 × 24, радиус 8, белый 50 %, размытие 18 → blur 9 px). */
+.site-header__nav { gap: 24px; position: relative; z-index: 0; }
+.site-header__nav a { padding: 0 4px; }
+.site-header__ext { gap: 24px; }
+.site-header__ext a { padding-left: 4px; }
+.site-header__nav::before {
+  content: "";
+  position: absolute;
+  inset: -4px -12px;
+  z-index: -1;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .5);
+  filter: blur(9px);
+  pointer-events: none;
+}
+/* теги в макете — Geologica Light (300); подложка под ними плотнее — 60 %, 333 × 32 (745:23327) */
+.hero6__tags { font-weight: 300; }
+.hero6__tags::before { inset: -4px -12px; background: rgba(255, 255, 255, .6); }
+
+/* ---------- v6: тёмный подвал (Figma 695:23666) ----------
+   Тёмная полоса цвета текста на всю ширину окна (подложка ::before выходит за колонку
+   контента; лишнее по бокам обрезает .page), поля сверху и снизу 64.
+   Текст о себе — белый 85 %, копирайт и ссылки — светло-серые, QR-код — белый. */
+.site-footer {
+  --footer-muted: #9e9e99;
+  padding-top: 64px;
+  padding-bottom: 64px;
+  background: transparent;
+  color: rgba(255, 255, 255, .85);
+}
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  z-index: -1;
+  background: #151514;
+}
+.site-footer__copy,
+.site-footer__links { color: var(--footer-muted); }
+.site-footer__links a:hover,
+.site-footer__links a:focus-visible { color: #fff; }
+.site-footer__qr { filter: invert(1); }
+
+/* Подвал по макету 695:23666 (22.12): весь текст — белый с прозрачностью, а не сплошной серый:
+   описание 80 %, копирайт 70 %, ссылки и стрелки 60 %; QR — белый 70 %.
+   Между описанием и копирайтом 8 px; текст прижат к верху QR (в макете выравнивание по верху).
+   Ссылкам — поле 4 px слева, как у «Резюме»/«Телеграм» в шапке (рамка курсора встаёт по нему). */
+.site-footer { --footer-muted: rgba(255, 255, 255, .6); color: rgba(255, 255, 255, .8); }
+.site-footer__copy { color: rgba(255, 255, 255, .7); }
+.site-footer__qr { opacity: .7; }
+.site-footer__about { align-items: flex-start; }
+.site-footer__text { gap: 8px; }
+.site-footer__links a,
+.site-footer__links span { padding-left: 4px; }
+@container (max-width: 1023.98px) { .site-footer { padding-top: 56px; padding-bottom: 48px; } }
+@container (max-width: 599.98px) { .site-footer { padding-top: 48px; padding-bottom: 40px; } }
+
+/* подвал в макете уменьшен: весь текст — Geologica Light 14/20, QR и текст через 24 */
+.site-footer { font-size: 14px; line-height: 20px; font-weight: 300; }
+.site-footer__about { gap: 24px; }
+
+/* белая полоса под подвалом: облако точек и барельеф (холсты шире своих блоков) выступали
+   ниже подвала и удлиняли страницу. Обрезаем всё, что выходит за страницу, и по вертикали. */
+.page { overflow: clip; }
+/* (раньше текст о себе стоял по центру высоты QR; в макете 695:23666 теперь — по верху, см. выше) */
+
+/* на тёмном подвале курсор-крестик светлый, иначе сливается с фоном (ссылки — как обычно, рука) */
+.site-footer { cursor: url("assets/home-v6/cursor-cross-light.svg") 11 11, crosshair; }
+.site-footer a { cursor: pointer; }

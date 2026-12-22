@@ -18,11 +18,14 @@
     ink: { r: 255, g: 255, b: 255 },
     thickness: 1,
     opacity: 0.65,
+    bracketOpacity: 0.42,
+    tagOpacity: 0.9,       // подложки с цифрами плотнее — цифры контрастнее  // рамка-прицел вокруг ссылок — светлее
     gap: 15,
     showCoordinates: true,
     targetSelector: 'a, button, [data-crosshair-target]'
   };
-  var FONT = '500 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+  var PAD = 4;                                       // зазор между рамкой-прицелом и ссылкой, px
+  var FONT = '800 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var st = {
@@ -107,15 +110,16 @@
       segment(x, 0, x, y - S.gap, false);
       segment(x, y + S.gap, x, size.h, false);
       if (S.showCoordinates && st.lock.alpha < 0.999) {
-        ctx.globalAlpha = st.presence * S.opacity * (1 - st.lock.alpha);
+        ctx.globalAlpha = st.presence * S.tagOpacity * (1 - st.lock.alpha);
         tag(String(Math.round(st.x)), st.x, 8, 'center');
         tag(String(Math.round(st.y)), 8, st.y, 'middle');
       }
     }
     var L = st.lock;
     if (L.alpha > 0.001) {
-      ctx.globalAlpha = L.alpha * S.opacity;
+      ctx.globalAlpha = L.alpha * S.bracketOpacity;   // рамка светлее линий
       brackets(L.x, L.y, L.w, L.h);
+      ctx.globalAlpha = L.alpha * S.tagOpacity;
       if (S.showCoordinates && st.target) {
         var box = st.target.getBoundingClientRect();
         tag(Math.round(box.width) + ' × ' + Math.round(box.height), L.x + L.w / 2, L.y + L.h + 8, 'center');
@@ -138,7 +142,9 @@
     var L = st.lock, locked = st.inside ? st.target : null, goal;
     if (locked) {
       var b = locked.getBoundingClientRect();
-      goal = { x: b.left - rect.left, y: b.top - rect.top, w: b.width, h: b.height };
+      // у ссылок шапки свои поля 4 px по бокам (как в макете) — рамка ложится ровно по ним
+      var pad = locked.closest('.site-header') ? 0 : PAD;
+      goal = { x: b.left - rect.left - pad, y: b.top - rect.top - pad, w: b.width + pad * 2, h: b.height + pad * 2 };
     } else {
       goal = { x: st.x - 10, y: st.y - 10, w: 20, h: 20 };
     }
