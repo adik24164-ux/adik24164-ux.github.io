@@ -1352,7 +1352,7 @@ a.tile .tile__title { background: none; }
   .has-reveal .reveal.is-revealed { animation: none; }
 }
 
-/* QR в подвале — «пиксельный» с уголками (Figma 819:25779): картинка 111, сам код 93 стоит на прежнем
-   месте, уголки выступают на 9 со всех сторон — отрицательные поля, раскладка подвала не меняется */
-.site-footer--grid .site-footer__qr { width: 111px; height: 111px; margin: -9px; }
+/* QR в подвале — «пиксельный» (квадратики 80 %, угловые квадраты сплошные), 93 × 93, без уголков:
+   рамка-прицел появляется только при наведении — её рисует курсор-перекрестие, как у всех ссылок */
+.site-footer--grid .site-footer__qr { width: 93px; height: 93px; }
 .site-footer--grid .site-footer__qr { max-width: none; }   /* общий img { max-width: 100% } сжимал её до ширины ссылки 93 */
