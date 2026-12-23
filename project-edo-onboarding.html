@@ -12,47 +12,49 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..500&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/fonts/lato-medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="index-v4.css">
-<link rel="stylesheet" href="case-edo.css">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="index-v6.css?v=2026-12-23p">
+<link rel="stylesheet" href="case-edo.css?v=2026-12-23a">
+<link rel="stylesheet" href="case-v6.css?v=2026-12-23x">
 </head>
 <body class="case-page">
 
-<!-- Светлые линии-продолжения указателя (index-v4.js) -->
-<div class="guides" aria-hidden="true"><span class="guides__v"></span><span class="guides__h"></span></div>
+<!-- Курсор-перекрестие, как на главной (crosshair-v6.js) -->
+<canvas class="crosshair" aria-hidden="true"></canvas>
 
 <div class="page">
   <div class="board">
 
-    <!-- Линейка: штрихи рисует index-v3.js -->
+    <!-- Линейки слева и справа: штрихи левой рисует index-v3.js, правая — её зеркало -->
     <div class="ruler" aria-hidden="true"></div>
+    <div class="ruler ruler--right" aria-hidden="true"></div>
 
     <div class="content">
 
       <header class="site-header">
-        <a href="index-v4.html" class="site-header__name">Анастасия Вискунова</a>
+        <a href="index-v6.html" class="site-header__name"><svg class="site-header__mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M10 5H5V10M10 19H5V14M14 5H19V10M14 19H19V14" stroke="currentColor" stroke-width="1.6"/></svg>Анастасия Вискунова</a>
         <nav class="site-header__nav" aria-label="Разделы">
-          <a href="index-v4.html#about">Обо мне</a>
-          <a href="index-v4.html#projects">Проекты</a>
-          <a href="index-v4.html#concepts">Концепции</a>
-          <a href="index-v4.html#experience">Опыт работы</a>
+          <a href="index-v6.html#projects">Проекты</a>
+          <a href="index-v6.html#concepts">Концепции</a>
+          <a href="index-v6.html#experience">Опыт работы</a>
+          <a href="index-v6.html#about">Обо мне</a>
         </nav>
         <nav class="site-header__ext" aria-label="Резюме и связь">
-          <a href="resume.html">Резюме <svg class="ext-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12L11.5 4.5M11.5 11V4.5H5" stroke="currentColor" stroke-width="1.2"/></svg></a>
-          <a href="https://t.me/A_Kid87" target="_blank" rel="noopener">Телеграм <svg class="ext-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12L11.5 4.5M11.5 11V4.5H5" stroke="currentColor" stroke-width="1.2"/></svg></a>
+          <a href="resume.html">Резюме <svg class="ext-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M8 15.5L15.5 8M15.5 14.5V8H9" stroke="currentColor" stroke-width="1.2"/></svg></a>
+          <a href="https://t.me/A_Kid87" target="_blank" rel="noopener">Телеграм <svg class="ext-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M8 15.5L15.5 8M15.5 14.5V8H9" stroke="currentColor" stroke-width="1.2"/></svg></a>
         </nav>
       </header>
 
       <!-- Навигация по блокам: закреплена справа; в покое — штрихи, при наведении — названия разделов (case-edo.js) -->
-      <nav class="blocknav" aria-label="Разделы кейса">
+      <nav class="blocknav" aria-label="Разделы кейса" data-no-crosshair>
         <ul class="blocknav__list">
-          <li><a class="blocknav__item" href="#overview"><span class="blocknav__label">Обзор</span><span class="blocknav__mark" aria-hidden="true"></span></a></li>
-          <li><a class="blocknav__item" href="#context"><span class="blocknav__label">Контекст</span><span class="blocknav__mark" aria-hidden="true"></span></a></li>
-          <li><a class="blocknav__item" href="#problem"><span class="blocknav__label">Проблема</span><span class="blocknav__mark" aria-hidden="true"></span></a></li>
-          <li><a class="blocknav__item" href="#research"><span class="blocknav__label">Исследование</span><span class="blocknav__mark" aria-hidden="true"></span></a></li>
-          <li><a class="blocknav__item" href="#limits"><span class="blocknav__label">Ограничения</span><span class="blocknav__mark" aria-hidden="true"></span></a></li>
-          <li><a class="blocknav__item" href="#solution"><span class="blocknav__label">Гипотезы и решение</span><span class="blocknav__mark" aria-hidden="true"></span></a></li>
-          <li><a class="blocknav__item" href="#metrics"><span class="blocknav__label">Метрики</span><span class="blocknav__mark" aria-hidden="true"></span></a></li>
-          <li><a class="blocknav__item" href="#reflection"><span class="blocknav__label">Рефлексия</span><span class="blocknav__mark" aria-hidden="true"></span></a></li>
+          <li><a class="blocknav__item" href="#context"><span class="blocknav__label">Контекст<span class="blocknav__num">01</span></span><span class="blocknav__mark" aria-hidden="true"></span></a></li>
+          <li><a class="blocknav__item" href="#problem"><span class="blocknav__label">Проблема<span class="blocknav__num">02</span></span><span class="blocknav__mark" aria-hidden="true"></span></a></li>
+          <li><a class="blocknav__item" href="#research"><span class="blocknav__label">Исследование<span class="blocknav__num">03</span></span><span class="blocknav__mark" aria-hidden="true"></span></a></li>
+          <li><a class="blocknav__item" href="#limits"><span class="blocknav__label">Ограничения<span class="blocknav__num">04</span></span><span class="blocknav__mark" aria-hidden="true"></span></a></li>
+          <li><a class="blocknav__item" href="#solution"><span class="blocknav__label">Гипотезы и решение<span class="blocknav__num">05</span></span><span class="blocknav__mark" aria-hidden="true"></span></a></li>
+          <li><a class="blocknav__item" href="#metrics"><span class="blocknav__label">Метрики<span class="blocknav__num">06</span></span><span class="blocknav__mark" aria-hidden="true"></span></a></li>
+          <li><a class="blocknav__item" href="#reflection"><span class="blocknav__label">Рефлексия<span class="blocknav__num">07</span></span><span class="blocknav__mark" aria-hidden="true"></span></a></li>
         </ul>
       </nav>
 
@@ -63,7 +65,7 @@
           <div class="case-overview__head">
             <div class="case-overview__intro">
               <p class="case-meta">Senior designer · 2023 · Enterprise Software · Mobile App · B2B · B2C · CJM</p>
-              <h1 class="case-title" id="case-title">Улучшение первой пользовательской сессии в&nbsp;приложении мобильного ЭДО</h1>
+              <h1 class="case-title" id="case-title">Улучшение первой пользовательской сессии в&nbsp;мобильном ЭДО</h1>
               <p class="case-lead">Нашла по обращениям в поддержку, где пользователи теряются при выпуске подписи, и&nbsp;переделала эти экраны. Конверсия выросла с&nbsp;20,5% до&nbsp;39,7%.</p>
             </div>
             <dl class="case-kpis">
@@ -90,7 +92,7 @@
             <figure class="ill">
               <button class="cover" type="button" data-video="assets/video/vypusk-podpisi-do-mockup.mp4" aria-label="Смотреть видео: как было до изменений">
                 <img class="cover__phone" src="assets/case-edo/old-phone@2x.webp" srcset="assets/case-edo/old-phone@2x.webp 438w, assets/case-edo/old-phone@3x.webp 658w" sizes="(min-width: 1024px) 15vw, 30vw" alt="" width="658" height="1193" loading="lazy" decoding="async">
-                <span class="cover__play" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 16 18" fill="none"><path d="M15 7.27C16.33 8.04 16.33 9.96 15 10.73L3 17.66C1.67 18.43 0 17.47 0 15.93V2.07C0 .53 1.67-.43 3 .34L15 7.27Z" fill="#fff"/></svg></span>
+                <span class="cover__play" aria-hidden="true"><svg width="18" height="19.84" viewBox="0 0 18 19.84" fill="none"><path d="M18 9.92L0 19.84V0Z" fill="#fff"/></svg></span>
                 <span class="cover__title">Как было<br>до изменений</span>
               </button>
             </figure>
@@ -116,8 +118,8 @@
                       <li class="funnel__step"><b>Отправка и подписание</b><span>443 чел.</span></li>
                     </ol>
                   </div>
-                  <p class="scheme__note">Анализировались обращения агентов Альфа Страхования, как самого многочисленного клиента</p>
                 </div>
+                <figcaption class="ill__cap">Анализировались обращения агентов Альфа Страхования, как самого многочисленного клиента</figcaption>
               </figure>
             </div>
           </div>
@@ -190,7 +192,7 @@
           <div class="case-sec__row">
             <h2 class="case-sec__title" id="solution-title">Гипотезы и решение <span class="case-sec__num">05</span></h2>
             <div class="case-sec__body case-sec__body--24">
-              <p class="case-text">Гипотезы на основе UJM:</p>
+              <p class="case-text case-text--accent">Гипотезы на основе UJM:</p>
               <ul class="dash-list case-text">
                 <li>Один понятный путь на главной («Выпустите подпись, чтобы получить акт»)&nbsp;— человек сразу понимает, что делать, и&nbsp;реже уходит с&nbsp;экрана.</li>
                 <li>Образец снимка (разворот паспорта, лицо без очков при ровном свете)&nbsp;— человек с&nbsp;первого раза делает подходящее фото: меньше пересъёмок и&nbsp;обращений «не проходит сканирование».</li>
@@ -203,8 +205,8 @@
           <!-- «Было / Стало»: два слайда (паспорт, лицо) переключаются табами.
                Подсказки открываются парами по нажатию на бабл — «было» и «стало» вместе (case-edo.js). -->
           <figure class="ill ill--wide">
-            <div class="scheme ba" data-ba>
-              <div class="ba__tabs" role="tablist" aria-label="Сценарий">
+            <div class="scheme ba" data-no-crosshair data-ba>
+              <div class="ba__tabs" role="tablist" aria-label="Сценарий" data-no-crosshair>
                 <button class="ba__tab" role="tab" type="button" id="ba-tab-passport" aria-controls="ba-passport" aria-selected="true">Фото паспорта</button>
                 <button class="ba__tab" role="tab" type="button" id="ba-tab-face" aria-controls="ba-face" aria-selected="false" tabindex="-1">Видео лица</button>
               </div>
@@ -212,54 +214,54 @@
               <!-- Слайд 1: фото паспорта -->
               <div class="ba__slide" id="ba-passport" role="tabpanel" aria-labelledby="ba-tab-passport" data-default-pair="1">
                 <div class="ba__hints ba__hints--was" aria-live="polite">
-                  <div class="hint" data-pair="1" id="hp-w1"><p class="hint__title">1. Абстрактная иллюстрация</p><p class="hint__text">Пользователь вынужден додумывать, что произойдёт на&nbsp;следующем шаге</p></div>
-                  <div class="hint" data-pair="2" id="hp-w2"><p class="hint__title">2. Нет условий съёмки</p><p class="hint__text">Не сказано про свет, блики и&nbsp;оригинал&nbsp;— снимки с&nbsp;первого раза не проходят</p></div>
-                  <div class="hint" data-pair="3" id="hp-w3"><p class="hint__title">3. Пассивный CTA</p><p class="hint__text">Кнопка «Далее» делает пользователя ведомым, лишая чувства контроля</p></div>
+                  <div class="hint" data-pair="1" id="hp-w1"><p class="hint__title"><span class="hint__num">1</span>Абстрактная иллюстрация</p><p class="hint__text">Пользователь вынужден додумывать, что произойдёт на&nbsp;следующем шаге</p></div>
+                  <div class="hint" data-pair="2" id="hp-w2"><p class="hint__title"><span class="hint__num">2</span>Нет условий съёмки</p><p class="hint__text">Не сказано про свет, блики и&nbsp;оригинал&nbsp;— снимки с&nbsp;первого раза не проходят</p></div>
+                  <div class="hint" data-pair="3" id="hp-w3"><p class="hint__title"><span class="hint__num">3</span>Пассивный CTA</p><p class="hint__text">Кнопка «Далее» делает пользователя ведомым, лишая чувства контроля</p></div>
                 </div>
 
                 <div class="ba__phones">
                   <div class="ba__col">
                     <p class="ba__label">Было</p>
                     <div class="phone phone--was">
-                      <img src="assets/case-edo/was-passport@2x.webp" srcset="assets/case-edo/was-passport@2x.webp 560w, assets/case-edo/was-passport@3x.webp 840w" sizes="(min-width: 1024px) 20vw, 40vw" alt="Было: экран «Фото паспорта» с абстрактной иконкой и кнопкой «Далее»" width="840" height="1586" loading="lazy" decoding="async">
+                      <img src="assets/case-edo/was-passport@2x.webp?v=2026-12-23a" srcset="assets/case-edo/was-passport@2x.webp?v=2026-12-23a 560w, assets/case-edo/was-passport@3x.webp?v=2026-12-23a 840w" sizes="(min-width: 1024px) 20vw, 40vw" alt="Было: экран «Фото паспорта» с абстрактной иконкой и кнопкой «Далее»" width="840" height="1586" loading="lazy" decoding="async">
                       <button class="bubble" type="button" data-pair="1" style="--x:130.2;--y:124.1" aria-controls="hp-w1 hp-n1" aria-expanded="false"><span class="visually-hidden">Подсказка </span>1</button>
-                      <button class="bubble" type="button" data-pair="2" style="--x:207.8;--y:195.8" aria-controls="hp-w2 hp-n2" aria-expanded="false"><span class="visually-hidden">Подсказка </span>2</button>
-                      <button class="bubble" type="button" data-pair="3" style="--x:187.2;--y:401.1" aria-controls="hp-w3 hp-n3" aria-expanded="false"><span class="visually-hidden">Подсказка </span>3</button>
+                      <button class="bubble" type="button" data-pair="2" style="--x:191.8;--y:181.8" aria-controls="hp-w2 hp-n2" aria-expanded="false"><span class="visually-hidden">Подсказка </span>2</button>
+                      <button class="bubble" type="button" data-pair="3" style="--x:187.2;--y:398.1" aria-controls="hp-w3 hp-n3" aria-expanded="false"><span class="visually-hidden">Подсказка </span>3</button>
                     </div>
                   </div>
                   <svg class="ba__arrow" width="64" height="12" viewBox="0 0 64 12" fill="none" aria-hidden="true"><path d="M2 6H60M54 1L60 6L54 11" stroke="#8C8C8C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   <div class="ba__col">
                     <p class="ba__label">Стало</p>
                     <div class="phone phone--now">
-                      <img src="assets/case-edo/now-passport@2x.webp" srcset="assets/case-edo/now-passport@2x.webp 560w, assets/case-edo/now-passport@3x.webp 840w" sizes="(min-width: 1024px) 20vw, 40vw" alt="Стало: экран «Фото паспорта» с иллюстрацией разворота, условиями съёмки и кнопкой «Перейти к фото»" width="840" height="1586" loading="lazy" decoding="async">
+                      <img src="assets/case-edo/now-passport@2x.webp?v=2026-12-23a" srcset="assets/case-edo/now-passport@2x.webp?v=2026-12-23a 560w, assets/case-edo/now-passport@3x.webp?v=2026-12-23a 840w" sizes="(min-width: 1024px) 20vw, 40vw" alt="Стало: экран «Фото паспорта» с иллюстрацией разворота, условиями съёмки и кнопкой «Перейти к фото»" width="840" height="1586" loading="lazy" decoding="async">
                       <button class="bubble" type="button" data-pair="1" style="--x:161;--y:80.1" aria-controls="hp-w1 hp-n1" aria-expanded="false"><span class="visually-hidden">Подсказка </span>1</button>
                       <button class="bubble" type="button" data-pair="2" style="--x:188.3;--y:247.4" aria-controls="hp-w2 hp-n2" aria-expanded="false"><span class="visually-hidden">Подсказка </span>2</button>
-                      <button class="bubble" type="button" data-pair="3" style="--x:192.3;--y:376.3" aria-controls="hp-w3 hp-n3" aria-expanded="false"><span class="visually-hidden">Подсказка </span>3</button>
+                      <button class="bubble" type="button" data-pair="3" style="--x:192.4;--y:367.3" aria-controls="hp-w3 hp-n3" aria-expanded="false"><span class="visually-hidden">Подсказка </span>3</button>
                     </div>
                   </div>
                 </div>
 
                 <div class="ba__hints ba__hints--now" aria-live="polite">
-                  <div class="hint" data-pair="1" id="hp-n1"><p class="hint__title">1. Визуальная подсказка</p><p class="hint__text">Иллюстрация показывает, что именно снимать: разворот паспорта целиком</p></div>
-                  <div class="hint" data-pair="2" id="hp-n2"><p class="hint__title">2. Конкретный сценарий</p><p class="hint__text">Чётко сказано, какие условия создать: оригинал, хорошее освещение, без бликов</p></div>
-                  <div class="hint" data-pair="3" id="hp-n3"><p class="hint__title">3. Активный CTA</p><p class="hint__text">Кнопка «Перейти к фото» возвращает контроль пользователю, повышая уверенность</p></div>
+                  <div class="hint" data-pair="1" id="hp-n1"><p class="hint__title"><span class="hint__num">1</span>Визуальная подсказка</p><p class="hint__text">Иллюстрация показывает, что именно снимать: разворот паспорта целиком</p></div>
+                  <div class="hint" data-pair="2" id="hp-n2"><p class="hint__title"><span class="hint__num">2</span>Конкретный сценарий</p><p class="hint__text">Чётко сказано, какие условия создать: оригинал, хорошее освещение, без бликов</p></div>
+                  <div class="hint" data-pair="3" id="hp-n3"><p class="hint__title"><span class="hint__num">3</span>Активный CTA</p><p class="hint__text">Кнопка «Перейти к фото» возвращает контроль пользователю, повышая уверенность</p></div>
                 </div>
               </div>
 
               <!-- Слайд 2: видео лица -->
               <div class="ba__slide" id="ba-face" role="tabpanel" aria-labelledby="ba-tab-face" data-default-pair="1" hidden>
                 <div class="ba__hints ba__hints--was" aria-live="polite">
-                  <div class="hint" data-pair="1" id="hf-w1"><p class="hint__title">1. Неконкретная формулировка</p><p class="hint__text">Из фразы «Определим, что вы живой человек» непонятно, что сейчас будет запись видео лица</p></div>
-                  <div class="hint" data-pair="2" id="hf-w2"><p class="hint__title">2. Размытые инструкции</p><p class="hint__text">Нет тайминга и&nbsp;конкретики, неизвестность рождает страх и&nbsp;желание закрыть экран</p></div>
-                  <div class="hint" data-pair="3" id="hf-w3"><p class="hint__title">3. Не все экраны содержат гарантии безопасности</p><p class="hint__text">На фото паспорта есть, а&nbsp;на liveness-test нет</p></div>
+                  <div class="hint" data-pair="1" id="hf-w1"><p class="hint__title"><span class="hint__num">1</span>Неконкретная формулировка</p><p class="hint__text">Из фразы «Определим, что вы живой человек» непонятно, что сейчас будет запись видео лица</p></div>
+                  <div class="hint" data-pair="2" id="hf-w2"><p class="hint__title"><span class="hint__num">2</span>Размытые инструкции</p><p class="hint__text">Нет тайминга и&nbsp;конкретики, неизвестность рождает страх и&nbsp;желание закрыть экран</p></div>
+                  <div class="hint" data-pair="3" id="hf-w3"><p class="hint__title"><span class="hint__num">3</span>Не все экраны содержат гарантии безопасности</p><p class="hint__text">На фото паспорта есть, а&nbsp;на liveness-test нет</p></div>
                 </div>
 
                 <div class="ba__phones">
                   <div class="ba__col">
                     <p class="ba__label">Было</p>
                     <div class="phone phone--was">
-                      <img src="assets/case-edo/was-face@2x.webp" srcset="assets/case-edo/was-face@2x.webp 560w, assets/case-edo/was-face@3x.webp 840w" sizes="(min-width: 1024px) 20vw, 40vw" alt="Было: экран «Определим, что вы живой человек» с кнопкой «Далее»" width="840" height="1586" loading="lazy" decoding="async">
-                      <button class="bubble" type="button" data-pair="1" style="--x:202.7;--y:162.5" aria-controls="hf-w1 hf-n1" aria-expanded="false"><span class="visually-hidden">Подсказка </span>1</button>
+                      <img src="assets/case-edo/was-face@2x.webp?v=2026-12-23a" srcset="assets/case-edo/was-face@2x.webp?v=2026-12-23a 560w, assets/case-edo/was-face@3x.webp?v=2026-12-23a 840w" sizes="(min-width: 1024px) 20vw, 40vw" alt="Было: экран «Определим, что вы живой человек» с кнопкой «Далее»" width="840" height="1586" loading="lazy" decoding="async">
+                      <button class="bubble" type="button" data-pair="1" style="--x:185.7;--y:153.5" aria-controls="hf-w1 hf-n1" aria-expanded="false"><span class="visually-hidden">Подсказка </span>1</button>
                       <button class="bubble" type="button" data-pair="2" style="--x:207.8;--y:211.2" aria-controls="hf-w2 hf-n2" aria-expanded="false"><span class="visually-hidden">Подсказка </span>2</button>
                       <button class="bubble" type="button" data-pair="3" style="--x:187.2;--y:353.1" aria-controls="hf-w3 hf-n3" aria-expanded="false"><span class="visually-hidden">Подсказка </span>3</button>
                     </div>
@@ -268,18 +270,18 @@
                   <div class="ba__col">
                     <p class="ba__label">Стало</p>
                     <div class="phone phone--now">
-                      <img src="assets/case-edo/now-face@2x.webp" srcset="assets/case-edo/now-face@2x.webp 560w, assets/case-edo/now-face@3x.webp 840w" sizes="(min-width: 1024px) 20vw, 40vw" alt="Стало: экран «Короткое видео лица» с условиями съёмки и кнопкой «Перейти к видео»" width="840" height="1586" loading="lazy" decoding="async">
-                      <button class="bubble" type="button" data-pair="1" style="--x:195.5;--y:187.1" aria-controls="hf-w1 hf-n1" aria-expanded="false"><span class="visually-hidden">Подсказка </span>1</button>
+                      <img src="assets/case-edo/now-face@2x.webp?v=2026-12-23a" srcset="assets/case-edo/now-face@2x.webp?v=2026-12-23a 560w, assets/case-edo/now-face@3x.webp?v=2026-12-23a 840w" sizes="(min-width: 1024px) 20vw, 40vw" alt="Стало: экран «Короткое видео лица» с условиями съёмки и кнопкой «Перейти к видео»" width="840" height="1586" loading="lazy" decoding="async">
+                      <button class="bubble" type="button" data-pair="1" style="--x:188.5;--y:179.1" aria-controls="hf-w1 hf-n1" aria-expanded="false"><span class="visually-hidden">Подсказка </span>1</button>
                       <button class="bubble" type="button" data-pair="2" style="--x:194.9;--y:231.3" aria-controls="hf-w2 hf-n2" aria-expanded="false"><span class="visually-hidden">Подсказка </span>2</button>
-                      <button class="bubble" type="button" data-pair="3" style="--x:188.4;--y:419" aria-controls="hf-w3 hf-n3" aria-expanded="false"><span class="visually-hidden">Подсказка </span>3</button>
+                      <button class="bubble" type="button" data-pair="3" style="--x:181.4;--y:403" aria-controls="hf-w3 hf-n3" aria-expanded="false"><span class="visually-hidden">Подсказка </span>3</button>
                     </div>
                   </div>
                 </div>
 
                 <div class="ba__hints ba__hints--now" aria-live="polite">
-                  <div class="hint" data-pair="1" id="hf-n1"><p class="hint__title">1. Снимает тревогу</p><p class="hint__text">Чёткое понимание, что будет дальше</p></div>
-                  <div class="hint" data-pair="2" id="hf-n2"><p class="hint__title">2. Конкретный сценарий</p><p class="hint__text">Чётко сказано, какие условия создать: яркость экрана, хорошее освещение, без шапки, очков и&nbsp;маски</p></div>
-                  <div class="hint" data-pair="3" id="hf-n3"><p class="hint__title">3. Безопасность заранее</p><p class="hint__text">Упоминание 152-ФЗ до нажатия кнопки снимает главный страх за биометрию, снижая порог входа</p></div>
+                  <div class="hint" data-pair="1" id="hf-n1"><p class="hint__title"><span class="hint__num">1</span>Снимает тревогу</p><p class="hint__text">Чёткое понимание, что будет дальше</p></div>
+                  <div class="hint" data-pair="2" id="hf-n2"><p class="hint__title"><span class="hint__num">2</span>Конкретный сценарий</p><p class="hint__text">Чётко сказано, какие условия создать: яркость экрана, хорошее освещение, без шапки, очков и&nbsp;маски</p></div>
+                  <div class="hint" data-pair="3" id="hf-n3"><p class="hint__title"><span class="hint__num">3</span>Безопасность заранее</p><p class="hint__text">Упоминание 152-ФЗ до нажатия кнопки снимает главный страх за биометрию, снижая порог входа</p></div>
                 </div>
               </div>
             </div>
@@ -368,52 +370,31 @@
           </div>
         </section>
 
-        <!-- ============ Навигация по кейсам: предыдущий / следующий ============ -->
+        <!-- ============ Навигация по кейсам: плашки (Figma 828:25934) ============
+             Слева — «Предыдущий»: стрелка, текст по левому краю; справа — «Следующий»: текст по правому краю, стрелка справа -->
         <nav class="case-nav" aria-label="Другие кейсы">
-          <div class="case-nav__item">
-            <p class="case-nav__label">← Предыдущий кейс</p>
-            <div class="card">
-                <div class="card__head">
-                  <span class="card__logo card__logo--artsofte"><img src="assets/v4/mark-artsofte.svg" alt="" width="48" height="48"></span>
-                  <div class="card__text">
-                    <p class="card__name"><a class="card__link" rel="prev" href="project-corporate-portal.html"><span class="card__title">Корпоративный портал вместо Bitrix24</span></a></p>
-                    <p class="card__lead">До 8&nbsp;часов рабочего времени экономии на сотрудника в месяц (прогноз)</p>
-                  </div>
-                </div>
-                <div class="card__body">
-                  <div class="duo"><img class="duo__bg" src="assets/v5/card1-bg@2x.webp" srcset="assets/v5/card1-bg@2x.webp 1288w, assets/v5/card1-bg@3x.webp 1932w" sizes="(min-width: 1100px) 644px, (min-width: 600px) 50vw, 100vw" alt="" width="1932" height="1695" loading="lazy" decoding="async"><img class="duo__fg" src="assets/v5/card1-fg@2x.webp" srcset="assets/v5/card1-fg@2x.webp 1288w, assets/v5/card1-fg@3x.webp 1932w" sizes="(min-width: 1100px) 644px, (min-width: 600px) 50vw, 100vw" alt="Корпоративный портал на iPad и iPhone" width="1932" height="1695" loading="lazy" decoding="async"></div>
-                </div>
-              </div>
-          </div>
-          <div class="case-nav__item">
-            <p class="case-nav__label">Следующий кейс →</p>
-            <div class="card">
-                <div class="card__head">
-                  <span class="card__logo card__logo--nopaper"><img src="assets/v4/mark-nopaper.svg" alt="" width="48" height="48"></span>
-                  <div class="card__text">
-                    <p class="card__name"><a class="card__link" rel="next" href="project-streaming-signing.html"><span class="card__title">Потоковое подписание документов</span></a></p>
-                    <p class="card__lead">Рост среднего количества подписанных документов за сессию 3&nbsp;→&nbsp;6</p>
-                  </div>
-                </div>
-                <div class="card__body">
-                  <div class="duo"><img class="duo__bg" src="assets/v5/card3-bg@2x.webp" srcset="assets/v5/card3-bg@2x.webp 1288w, assets/v5/card3-bg@3x.webp 1932w" sizes="(min-width: 1100px) 644px, (min-width: 600px) 50vw, 100vw" alt="" width="1932" height="1434" loading="lazy" decoding="async"><img class="duo__fg" src="assets/v5/card3-fg@2x.webp" srcset="assets/v5/card3-fg@2x.webp 1288w, assets/v5/card3-fg@3x.webp 1932w" sizes="(min-width: 1100px) 644px, (min-width: 600px) 50vw, 100vw" alt="Экраны потокового подписания документов" width="1932" height="1434" loading="lazy" decoding="async"></div>
-                  <ul class="card__stores" aria-label="Приложение Nopaper в сторах"><li><a class="store" data-tip="App Store" href="https://apps.apple.com/ru/app/nopaper/id1537379587" target="_blank" rel="noopener" aria-label="Nopaper в App Store"><svg class="store__icon store__icon--line" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" d="M17.5738 5.04819C18.4343 4.03841 19.0029 2.6265 18.8447 1.22656C17.6126 1.27845 16.1273 2.0298 15.2392 3.04059C14.443 3.93463 13.755 5.37348 13.9398 6.74648C15.3056 6.85025 16.7112 6.05998 17.5728 5.04919M14.1555 8.89607C13.1857 8.89607 11.6849 7.81808 10.1044 7.85608C8.0174 7.88308 6.10436 9.03907 5.02917 10.8701C2.86344 14.545 4.4706 19.973 6.58313 22.96C7.61945 24.414 8.84195 26.05 10.4624 25.999C12.0174 25.934 12.6005 25.012 14.488 25.012C16.3611 25.012 16.8921 25.999 18.5391 25.96C20.2138 25.934 21.2767 24.48 22.2997 23.012C23.4824 21.324 23.9734 19.687 24 19.597C23.9601 19.584 20.7448 18.376 20.7059 14.74C20.6793 11.7001 23.243 10.2461 23.3627 10.1811C21.9008 8.09108 19.6563 7.85708 18.8716 7.80508C16.8256 7.64908 15.112 8.89607 14.1555 8.89607Z"/></svg><svg class="store__icon store__icon--fill" width="28" height="28" viewBox="-2 -2 28 28" aria-hidden="true" focusable="false"><path fill="#151514" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></a></li><li><a class="store" data-tip="Google Play" href="https://play.google.com/store/apps/details?id=com.abanking.nopaperlkk" target="_blank" rel="noopener" aria-label="Nopaper в Google Play"><svg class="store__icon store__icon--line" width="28" height="28" viewBox="-2 -2 28 28" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" d="M4.6 2.9L20.3 11.2C20.9 11.6 20.9 12.4 20.3 12.8L4.6 21.1C4 21.4 3.3 21 3.3 20.3V3.7C3.3 3 4 2.6 4.6 2.9Z"/><path fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" d="M3.7 3.2L14 12L3.7 20.8M14 12L17 9.4M14 12L17 14.6"/></svg><svg class="store__icon store__icon--fill" width="28" height="28" viewBox="-2 -2 28 28" aria-hidden="true" focusable="false"><defs><clipPath id="nav-gp-2"><path d="M4.6 2.9L20.3 11.2C20.9 11.6 20.9 12.4 20.3 12.8L4.6 21.1C4 21.4 3.3 21 3.3 20.3V3.7C3.3 3 4 2.6 4.6 2.9Z"/></clipPath></defs><g clip-path="url(#nav-gp-2)"><path fill="#00A0FF" d="M-1 0H0.34L14 12L0.34 24H-1Z"/><path fill="#00D36E" d="M0.34 0H24.7L14 12Z"/><path fill="#FFC900" d="M24.7 0H30V24H24.7L14 12Z"/><path fill="#FF3A44" d="M0.34 24L14 12L24.7 24Z"/></g></svg></a></li></ul>
-                </div>
-              </div>
-          </div>
+          <a class="case-nav__card case-nav__card--prev" rel="prev" href="project-corporate-portal.html">
+            <svg class="case-nav__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M18 12H6M10.5 7.5L6 12L10.5 16.5" stroke="currentColor" stroke-width="1.2"/></svg>
+            <span class="case-nav__text"><span class="case-nav__label">Предыдущий кейс</span><span class="case-nav__title">Корпоративный портал вместо Bitrix24</span></span>
+          </a>
+          <a class="case-nav__card case-nav__card--next" rel="next" href="project-streaming-signing.html">
+            <span class="case-nav__text"><span class="case-nav__label">Следующий кейс</span><span class="case-nav__title">Потоковое подписание документов</span></span>
+            <svg class="case-nav__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 12H18M13.5 7.5L18 12L13.5 16.5" stroke="currentColor" stroke-width="1.2"/></svg>
+          </a>
         </nav>
       </main>
 
-      <footer class="site-footer">
-        <div class="site-footer__about">
-          <img class="site-footer__qr" src="assets/v3/qr-telegram.svg" alt="QR-код: Телеграм" width="93" height="93">
+      <!-- Подвал по макету 802:24610: сетка 50/50 как у плиток. Сверху: текст | ссылки и QR,
+           снизу через линию: копирайт | теги -->
+      <footer class="site-footer site-footer--grid">
+        <div class="site-footer__row site-footer__row--top">
           <div class="site-footer__text">
             <p>Проектирую сложные B2B- и&nbsp;B2C продукты для веба и&nbsp;мобильных устройств.<br>
-            Опираюсь на UX-исследования и&nbsp;аналитику, проверяю решения по метрикам.<br>
-            Создаю дизайн-системы с&nbsp;нуля и&nbsp;добиваюсь, чтобы дизайн подключался к&nbsp;новым функциям.</p>
-            <p class="site-footer__copy">2026 © А. Вискунова</p>
+            Опираюсь на UX-исследования и&nbsp;аналитику, проверяю решения по метрикам.</p>
+            <p>Рассматриваю разные варианты решения пользовательских задач<br>
+            и&nbsp;открыта к&nbsp;аргументированному обсуждению.</p>
           </div>
-        </div>
+          <div class="site-footer__contacts">
         <nav class="site-footer__links" aria-label="Резюме и контакты">
           <ul>
             <li><a href="resume.html">Резюме <svg class="ext-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12L11.5 4.5M11.5 11V4.5H5" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
@@ -424,6 +405,13 @@
             <li><a href="mailto:anastasiyadik@yandex.ru">Email <svg class="ext-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12L11.5 4.5M11.5 11V4.5H5" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
           </ul>
         </nav>
+            <a class="site-footer__qr-link" href="https://t.me/A_Kid87" target="_blank" rel="noopener"><img class="site-footer__qr" src="assets/home-v6/qr-telegram.svg?v=2026-12-23px3" alt="QR-код: Телеграм t.me/A_Kid87" width="93" height="93"></a>
+          </div>
+        </div>
+        <div class="site-footer__row site-footer__row--bottom">
+          <p class="site-footer__copy">2026 © А. Вискунова</p>
+          <p class="site-footer__tags">Product designer · 6+ лет · B2B · B2C · B2E · Mobile · Web</p>
+        </div>
       </footer>
 
     </div>
@@ -449,6 +437,9 @@
 <script src="index-v3.js" defer></script>
 <script src="index-v4.js" defer></script>
 <script src="case-edo.js" defer></script>
+<script src="blocknav-v6.js?v=2026-12-23a" defer></script>
+<script src="header-v6.js?v=2026-12-22u" defer></script>
+<script src="crosshair-v6.js?v=2026-12-23a" defer></script>
 
 </body>
 </html>

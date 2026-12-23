@@ -171,7 +171,8 @@
   function rect0() { return canvas.getBoundingClientRect(); }
   function pick(el) {
     if (!(el instanceof Element)) return null;
-    try { return el.closest(S.targetSelector); } catch (e) { return null; }
+    // data-no-crosshair — без рамки-прицела (например, табы «Фото паспорта / Видео лица»): у них своё выделение
+    try { var t = el.closest(S.targetSelector); return t && !t.closest('[data-no-crosshair]') ? t : null; } catch (e) { return null; }
   }
   function enter() {
     if (!st.seen) {

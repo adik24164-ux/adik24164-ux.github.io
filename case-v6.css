@@ -1,0 +1,330 @@
+/* =====================================================================
+   Кейс ЭДО по макету v3 (Figma 780:23304, 23.12): поверх index-v6.css + case-edo.css.
+   Шапка, подвал, курсор-перекрестие и сетка доски — из index-v6.css (как на главной).
+   Здесь — то, что в кейсе отличается от главной, и новые стили текста:
+   H1 — Oswald ExtraLight 56/64, H2 — Oswald Light 36/44 (заголовки разделов, цифры метрик,
+   надпись на обложке), текст — Geologica Light 16/24, подписи — 14/20.
+   ===================================================================== */
+
+/* шапка: в макете кейса имя — Light (P1 secondary), на главной — Regular */
+.case-page .site-header__name { font-weight: 300; }
+
+/* контент начинается на y = 120 макета: шапка 72 + 48 */
+.case { padding-top: calc(48 * var(--px)); }
+.case > section { scroll-margin-top: calc(max(52px, 72 * var(--px)) + 32px); }
+
+/* ---------- Обзор: мета, H1, лид — в одну колонку; метрики ниже, по сетке 306 | 306 | 644 ---------- */
+.case-overview__head { display: flex; flex-direction: column; gap: 0; }
+.case-overview__intro { gap: 0; }
+.case-meta { font-size: 16px; line-height: 24px; }
+.case-title {
+  margin-top: 32px;
+  font-family: var(--font-display);
+  font-weight: 200;
+  font-size: max(40px, calc(56 * var(--px)));
+  line-height: calc(64 / 56);
+}
+.case-lead {
+  margin-top: 16px;
+  font-family: var(--font);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 24px;
+}
+.case-kpis {
+  padding-top: 32px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px var(--g);
+}
+.case-kpi--wide { grid-column: span 2; }
+.case-kpi__value {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: max(28px, calc(36 * var(--px)));
+  line-height: calc(44 / 36);
+}
+
+/* ---------- Заголовки разделов — H2, номер через 12 по верху строки ---------- */
+.case-sec__title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: max(28px, calc(36 * var(--px)));
+  line-height: calc(44 / 36);
+}
+.case-sec__num { margin-left: 12px; }
+
+/* надпись на обложке «Как было до изменений» — H2 */
+.cover__title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  line-height: calc(44 / 36);
+}
+
+/* ---------- Указатель по блокам (Figma 780:23839): в покое штрихи, при наведении — подписи ----------
+   Верх на y = 320 макета, правый край — в 16 от края окна при 1480 (на 24 правее доски).
+   Подпись текущего раздела — #151514 80 %, остальные — серые. */
+.blocknav {
+  top: calc(max(52px, 72 * var(--px)) + 48 * var(--px) - 12px);   /* первый пункт — вровень с верхом контента (y = 120), 12 — внутренний отступ плашки */
+  right: calc(var(--out) - 24 * var(--px));   /* доска при 1480 в 40 от края, указатель — на 24 правее неё */
+}
+.blocknav__item.is-current { color: var(--ink-80); }
+.blocknav__item:hover { color: var(--ink); }
+
+/* ---------- Предыдущий / следующий кейс — плашки (Figma 828:25934) ----------
+   Сетка 475 | 813, фон #f5f5f5, скругление 4, поля 24. Стрелка — бокс 24 через 16 от текста,
+   по центру высоты. Подпись 14/20 серая, через 8 — название Regular 16/24.
+   Слева текст по левому краю, справа — по правому, стрелка справа. */
+.case-nav { grid-template-columns: var(--c3) var(--c5); }
+.case-nav__card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  border-radius: var(--r);
+  background: var(--card-bg, #f5f5f5);
+  color: var(--ink-80);
+  transition: background-color .2s ease;
+}
+.case-nav__card--next { justify-content: flex-end; text-align: right; }
+.case-nav__text { display: flex; flex-direction: column; gap: 8px; min-width: 0; flex: 1; }
+.case-nav__card--next .case-nav__text { align-items: flex-end; }
+.case-nav__label { color: var(--muted); font-weight: 300; font-size: 14px; line-height: 20px; }
+.case-nav__title { font-weight: 400; font-size: 16px; line-height: 24px; }
+.case-nav__icon { flex: none; width: 24px; height: 24px; transition: transform .25s ease; }
+.case-nav__card--prev:hover .case-nav__icon { transform: translateX(-2px); }
+.case-nav__card--next:hover .case-nav__icon { transform: translateX(2px); }
+.case-nav__card:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .case-nav__icon { transition: none; } }
+
+/* ---------- Планшет и телефон ---------- */
+@container (max-width: 1023.98px) {
+  .case { padding-top: 32px; }
+  .case-kpis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .case-kpi--wide { grid-column: 1 / -1; }
+  .case-nav { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@container (max-width: 599.98px) {
+  .case { padding-top: 24px; }
+  .case-kpis { grid-template-columns: minmax(0, 1fr); }
+  .case-nav { grid-template-columns: minmax(0, 1fr); }
+  .case-nav__card--next { justify-content: space-between; }
+}
+
+/* картинка первого экрана в макете v3 кадрирована: 1272 × 416 (а не 1272 × 430 исходника) */
+.ill--hero img { aspect-ratio: 1272 / 416; height: auto; object-fit: cover; }
+/* стрелка в плашке — на уровне названия (по низу текста), как в макете */
+.case-nav__card { align-items: flex-end; }
+/* в макете кейса от навигации до подвала — 70 */
+.case-page .site-footer { margin-top: calc(70 * var(--px)); }
+
+/* ---------- Заголовки разделов залипают под шапкой, пока их блок на экране ----------
+   Заголовок — ячейка сетки раздела (колонки 1–3), поэтому прилипает только в пределах своего раздела
+   и уезжает вместе с его концом. Отступ под шапкой 32 — туда же заголовок встаёт при переходе
+   по указателю. У «Гипотез и решения» — в пределах строки с текстом (ниже слайдер на всю ширину).
+   Только на десктопе: в одну колонку заголовок стоит над текстом и закрывал бы его. */
+@container (min-width: 1024px) {
+  .case-sec__title {
+    position: sticky;
+    top: calc(max(52px, 72 * var(--px)) + 32px);
+    z-index: 2;
+  }
+}
+
+/* ---------- Бабблы на экранах «Было / Стало» (Figma 780:23507, 535:14628) ----------
+   26 × 26: круг ⌀23 с центром (14; 11,5) и уголок в левый нижний угол — одной фигурой.
+   Открытый — #151514, остальные — #6b6b6b. Тень: размытие 8, сдвиг 3, 18 %.
+   Цифра — Geologica Medium 12, белая, по центру круга; масштабируется вместе с баблом.
+   Волна-пульс — ровно по кругу бабла и ПОД ним: без просвета между баблом и волной,
+   и уголок не перекрашивается — тело и уголок одного цвета. */
+.bubble {
+  --bc: #6b6b6b;
+  filter: drop-shadow(0 3px 8px rgb(0 0 0 / .18));
+  font-size: max(10px, calc(12 * var(--u)));
+}
+.bubble::after {
+  left: calc(2.5 / 26 * 100%);
+  top: 0;
+  width: calc(23 / 26 * 100%);
+  height: calc(23 / 26 * 100%);
+  z-index: -2;
+}
+/* открытый бабл — того же размера, что остальные (в макете не увеличен); наведение по-прежнему увеличивает */
+.bubble[aria-expanded="true"] { transform: none; }
+.bubble[aria-expanded="true"]:hover,
+.bubble[aria-expanded="true"]:focus-visible { transform: scale(1.12); }
+
+/* ---------- Табы «Фото паспорта / Видео лица» (Figma 780:23520) ----------
+   Подложка #ebebeb, поля 4, между табами 4, скругление 4. Активный — белый, текст #151514;
+   неактивный — прозрачный, текст #151514 80 %. Текст — стиль button: Geologica Regular 16/24
+   (тоньше прежнего белого на чёрном). Наведение на неактивный — текст темнеет до #151514, подложка та же. */
+.ba__tabs { background: #ebebeb; }
+.ba__tab {
+  font-family: var(--font);
+  font-weight: 400;
+  color: var(--ink-80);
+}
+/* наведение и фокус с клавиатуры: подложка не меняется, текст темнеет до цвета заголовков */
+.ba__tab:hover,
+.ba__tab:focus-visible:not([aria-selected="true"]) { background: transparent; color: var(--ink); }
+.ba__tab[aria-selected="true"] { background: #fff; color: var(--ink); }
+
+/* ---------- Экраны ошибок: ряд телефонов уходит в правый край всей карточки (Figma 480:14521) ----------
+   Колонка телефонов — 492 (по ней стоят подписи «Было / Стало»), картинка выходит за неё вправо
+   до самого края внешней серой карточки: 559 = 813 − 24 (поле карточки) − 230 (до телефонов).
+   Внутренняя схема не обрезает, обрезает карточка (со скруглением). */
+.ill:has(> .errors) { overflow: hidden; }
+@container (min-width: 1024px) {
+  .errors { padding-right: 0; }
+  .errors__phones { flex: 0 0 calc(492 * var(--px)); height: calc(298 * var(--px)); }   /* картинка выступает и вниз — в поле схемы, как в макете */
+  .errors__phones img { width: calc(559 * var(--px)); max-width: none; }
+}
+
+/* ---------- Тексты на серых иллюстрациях (Figma 780:23304, стили P2 теперь 14/18) ----------
+   Выноски: заголовок — P2 primary (Medium 14/18, #151514 80 %), текст — P2 secondary (Light 14/18, серый).
+   Подписи под иллюстрациями — Light 14/18 серые. Таблицы метрик: заголовок Medium 14/18,
+   шапка Light 14/18 серая, ячейки Light 14/18 #151514 80 %. «Было / Стало» — Regular 16/24, #151514 80 %. */
+.hint__title,
+.hint__title--lg { font-weight: 500; font-size: 14px; line-height: 18px; color: var(--ink-80); }
+.hint__text,
+.hint__text--lg { font-weight: 300; font-size: 14px; line-height: 18px; }
+.ill__cap { line-height: 18px; }
+.tables__title { font-weight: 500; font-size: 14px; line-height: 18px; }
+.mtable thead th { line-height: 18px; }
+.mtable tbody th,
+.mtable tbody td { font-weight: 300; font-size: 14px; line-height: 18px; }
+.ba__label,
+.errors__labels { font-weight: 400; font-size: 16px; line-height: 24px; color: var(--ink-80); }
+
+/* ---------- Выравнивание по линии 56 от края серой карточки (24 поле + 32), как в макете ----------
+   Подписи под иллюстрациями и выноска в «Экранах ошибок» начинаются там же, где этапы воронки.
+   Подпись под слайдером «Было / Стало» в макете остаётся у поля карточки (24). */
+.ill > .ill__cap { padding-inline: calc(32 * var(--px)); }
+.ill:has(> .ba) > .ill__cap { padding-inline: 0; }
+@container (min-width: 1024px) {
+  .errors { padding-left: calc(32 * var(--px)); }
+}
+
+/* кнопка видео на обложке: треугольник без скруглений (Figma 858:24788) — 18 × 19,84 в круге 56,
+   по вертикали по центру, по горизонтали на 1 правее центра (20…38) */
+.cover__play svg { width: calc(18 / 56 * 100%); transform: translateX(calc(1 / 18 * 100%)); }
+
+/* ---------- Красные карточки «Паттерны сбоев» (Figma 780:23444, 780:23461) ----------
+   Поля 24 / 32 / 20 / 24, от заголовка до списка 16. Заголовок — P2 primary (Medium 14/18), иконка 20
+   через 8, по верху строки. Список — P2 secondary (Light 14/18), пункты через 10, тире 14 + 12 до текста. */
+.pattern { padding: 24px 32px 20px 24px; }
+.pattern__title { font-weight: 500; font-size: 14px; line-height: 18px; }
+.pattern__title img { margin-top: 0; }
+.pattern .dash-list { font-size: 14px; line-height: 18px; }
+.pattern .dash-list li { padding-left: 26px; }
+.pattern .dash-list li::before { width: 14px; }
+
+/* ---------- Серые подписи 14/18 (стиль P2 secondary теперь 14/18) ----------
+   «Вывод» / «Следующий шаг» в «Рефлексии» — колонки по 296 (вместе 624), подпись в плашках навигации. */
+.takeaways { max-width: calc(624 * var(--px)); }
+.takeaway__label,
+.case-nav__label { line-height: 18px; }
+
+/* ---------- Метрики: схема с таблицами (Figma 780:23733) ----------
+   Карточка: поле сверху 16, по бокам и снизу 24. Схема: поля 16 / 32. Между двумя таблицами 24,
+   от заголовка до таблицы 16. Таблица — белая подложка с полями 8; шапка 12 / 12, строки — 12 / 12
+   и линия 1 px под строкой (в макете она добавляет к высоте: 43 вместо 42), у последней строки линии нет. */
+.ill:has(> .tables) { padding-top: calc(16 * var(--px)); }
+.tables { padding: calc(16 * var(--px)) calc(32 * var(--px)); }
+.table-wrap + .table-wrap { margin-top: 8px; }   /* 16 (gap) + 8 = 24 */
+.mtable tbody th,
+.mtable tbody td { padding-top: 12px; padding-bottom: 12px; }
+.mtable tbody tr:not(:last-child) > * { padding-bottom: 13px; }
+
+/* Гипотезы на основе UJM (Figma 780:23494): от подзаголовка до списка 16, пункты через 8 */
+#solution .case-sec__row:first-child > .case-sec__body { gap: 16px; }
+#solution .case-sec__row:first-child .dash-list { gap: 8px; }
+
+/* ---------- Номер в выносках «Было / Стало» — бабл без уголка (Figma 867:24729…) ----------
+   Круг ⌀23, цифра Geologica Medium 12 белая, тень как у бабла; через 8 — название.
+   Открытая пара — #151514 (как открытый бабл на экране), иначе #6b6b6b. */
+.ba .hint__title { display: flex; align-items: center; gap: 12px; }
+.hint__num {
+  flex: none;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: #6b6b6b;
+  box-shadow: 0 3px 8px rgb(0 0 0 / .18);
+  color: #fff;
+  font: 500 12px/23px var(--font);
+  text-align: center;
+  transition: background-color .2s ease;
+}
+.ba .hint.is-open .hint__num { background: var(--ink); }
+
+/* ---------- Слайдер «Было / Стало» по макету 780:23507 ----------
+   Колонки подсказок по 281 (281 | 32 | телефоны | 32 | 281). Подсказка всегда встаёт по середине
+   высоты блока «подписи + телефоны» (раньше — на уровне своего бабла, и левая с правой стояли вразнобой).
+   Выноска: поля 20 / 32 / 20 / 24, между заголовком и текстом 2, номер и название через 12,
+   текст — под названием (отступ 35 = кружок 23 + 12). Внутренняя схема — цвета карточки (#f5f5f5). */
+.scheme.ba { background: transparent; }
+@container (min-width: 1024px) {
+  .ba__slide { grid-template-columns: calc(281 * var(--px)) auto calc(281 * var(--px)); }
+  .ba .hint { top: 50%; translate: 0 -50%; }
+}
+.ba .hint { gap: 2px; padding: 16px 24px 20px 16px; }   /* Figma 780:23509: поля 16 / 24 / 20 / 16 */
+.ba .hint__text { padding-left: 35px; }
+
+/* ---------- Слайдер «Было / Стало»: правки 23.12 ----------
+   Картинки телефонов теперь с прозрачностью — карточка того же #f5f5f5, что и в макете.
+   Бабблы и номера в подсказках — без тени. Подсказки: 1 — вверху (на уровне статус-бара),
+   2 — посередине, 3 — внизу (нижним краем на уровне кнопки). */
+.bubble { filter: none; isolation: isolate; }   /* свой слой: без тени (filter) волна-пульс (z-index −2) уходила под картинку телефона */
+.hint__num { box-shadow: none; }
+@container (min-width: 1024px) {
+  .ba .hint[data-pair="1"] { top: calc(100 * var(--u)); translate: none; }
+  .ba .hint[data-pair="3"] { top: auto; bottom: calc(64 * var(--u)); translate: none; }
+}
+
+/* ---------- Навигация по блокам в стиле Line Sidebar (React Bits), blocknav-v6.js ----------
+   --effect (0…1) у каждого пункта — близость курсора (радиус 100, плавно); у текущего раздела всегда 1.
+   Линия 1 px растёт 12 → 28 и темнеет #b8b8b5 → #1a1a1a; подпись темнеет #767682 → #1a1a1a
+   и отъезжает от линии влево на 8. Между пунктами — короткие засечки (50 %), тоже чуть растут.
+   Подписи по-прежнему видны только при наведении на меню (иначе наезжали бы на картинки). */
+.blocknav__list > li { position: relative; --effect: 0; }
+.blocknav__mark { width: 28px; }
+.blocknav__mark::before {
+  top: 50%;
+  height: 1px;
+  width: calc(12px + var(--effect) * 16px);
+  background: color-mix(in srgb, #1a1a1a calc(var(--effect) * 100%), #b8b8b5);
+  transform: translateY(-50%);
+  transition: none;
+}
+.blocknav__item,
+.blocknav__item.is-current,
+.blocknav__item:hover { color: color-mix(in srgb, #1a1a1a calc(var(--effect) * 100%), #767682); }
+.blocknav__item.is-current .blocknav__mark::before,
+.blocknav__item:hover .blocknav__mark::before {
+  width: calc(12px + var(--effect) * 16px);
+  background: color-mix(in srgb, #1a1a1a calc(var(--effect) * 100%), #b8b8b5);
+}
+.blocknav__label { translate: calc(var(--effect) * -8px) 0; }
+/* Номер раздела — после названия, как у заголовков кейса («Контекст 01»): мелкий, серый, по верху строки.
+   Шаг между пунктами — 40 (было 28): пункт 28 + зазор 12, засечка — посередине зазора. */
+.blocknav__list { gap: 12px; }
+.blocknav__label { display: inline-flex; align-items: flex-start; }
+.blocknav__num {
+  margin-left: 6px;
+  color: #767682;
+  opacity: .6;
+  font-size: 12px;
+  line-height: 16px;
+}
+.blocknav__list > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  width: calc(6px + var(--effect) * 4px);
+  height: 1px;
+  background: #767682;
+  opacity: .5;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
