@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..500&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/fonts/lato-medium.woff2" as="font" type="font/woff2" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="index-v6.css?v=2026-12-23a">
+<link rel="stylesheet" href="index-v6.css?v=2026-12-23l">
 </head>
 <body>
 
@@ -30,16 +30,16 @@
     <div class="content">
 
       <header class="site-header">
-        <a href="#about" class="site-header__name">Анастасия Вискунова</a>
+        <a href="#about" class="site-header__name"><svg class="site-header__mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M10 5H5V10M10 19H5V14M14 5H19V10M14 19H19V14" stroke="currentColor" stroke-width="1.6"/></svg>Анастасия Вискунова</a>
         <nav class="site-header__nav" aria-label="Разделы">
-          <a href="#about">Обо мне</a>
           <a href="#projects">Проекты</a>
           <a href="#concepts">Концепции</a>
           <a href="#experience">Опыт работы</a>
+          <a href="#about">Обо мне</a>
         </nav>
         <nav class="site-header__ext" aria-label="Резюме и связь">
-          <a href="resume.html">Резюме <svg class="ext-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M7 16.5L16.5 7M16.5 7H8M16.5 7V15.5" stroke="currentColor" stroke-width="1.4"/></svg></a>
-          <a href="https://t.me/A_Kid87" target="_blank" rel="noopener">Телеграм <svg class="ext-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M7 16.5L16.5 7M16.5 7H8M16.5 7V15.5" stroke="currentColor" stroke-width="1.4"/></svg></a>
+          <a href="resume.html">Резюме <svg class="ext-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M8 15.5L15.5 8M15.5 14.5V8H9" stroke="currentColor" stroke-width="1.2"/></svg></a>
+          <a href="https://t.me/A_Kid87" target="_blank" rel="noopener">Телеграм <svg class="ext-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M8 15.5L15.5 8M15.5 14.5V8H9" stroke="currentColor" stroke-width="1.2"/></svg></a>
         </nav>
       </header>
 
@@ -50,7 +50,7 @@
           <div class="hero6__portrait" data-stipple="hero" data-stipple-fx="sand">
             <img src="assets/home-v6/bas-relief-fade.svg" alt="" width="486" height="648" decoding="async">
           </div>
-          <ul class="hero6__tags" aria-label="Специализация"><li>B2B</li><li>B2C</li><li>B2E</li><li>Mobile App</li><li>Web</li></ul>
+          <ul class="hero6__tags" aria-label="Специализация"><li>6+ лет</li><li>B2B</li><li>B2C</li><li>B2E</li><li>Mobile App</li><li>Web</li></ul>
           <h1 class="hero6__title"><span class="visually-hidden">Анастасия Вискунова — Product / UX/UI designer</span><span aria-hidden="true"><span class="text-type" data-words="Product|UX/UI">Product</span> designer</span></h1>
         </section>
 
@@ -139,8 +139,9 @@
         <!-- Облако-пуантель (живые точки, как барельеф) и фото, плывущие вокруг него по эллипсу
              (orbit-v6.js, по мотивам Orbit Images из React Bits): задние фото мельче и темнее и уходят
              за облако, передние крупнее и идут перед ним; тонкая линия орбиты — тоже в два слоя -->
-        <section class="section orbit" aria-label="Фотографии">
+        <section class="section orbit" aria-labelledby="orbit-title">
           <div class="orbit__scene">
+            <h2 class="orbit__title" id="orbit-title">Жизнь вне дизайна</h2>
             <svg class="orbit__path orbit__path--back" viewBox="-660 -200 1320 400" aria-hidden="true"><path d="M -560 0 A 560 190 0 1 0 560 0 A 560 190 0 1 0 -560 0"/></svg>
             <div class="orbit__core" aria-hidden="true">
               <div class="orbit__blob" data-stipple="blob" data-stipple-fx="sand"><img src="assets/home-v6/blob-stipple.svg" alt="" width="615" height="572" loading="lazy" decoding="async"></div>
@@ -163,16 +164,17 @@
 
       </main>
 
-      <footer class="site-footer">
-        <div class="site-footer__about">
-          <img class="site-footer__qr" src="assets/v3/qr-telegram.svg" alt="QR-код: Телеграм" width="93" height="93">
+      <!-- Подвал по макету 802:24610: сетка 50/50 как у плиток. Сверху: текст | ссылки и QR,
+           снизу через линию: копирайт | теги -->
+      <footer class="site-footer site-footer--grid">
+        <div class="site-footer__row site-footer__row--top">
           <div class="site-footer__text">
             <p>Проектирую сложные B2B- и&nbsp;B2C продукты для веба и&nbsp;мобильных устройств.<br>
-            Опираюсь на UX-исследования и&nbsp;аналитику, проверяю решения по метрикам.<br>
-            Создаю дизайн-системы с&nbsp;нуля и&nbsp;добиваюсь, чтобы дизайн подключался к&nbsp;новым функциям.</p>
-            <p class="site-footer__copy">2026 © А. Вискунова</p>
+            Опираюсь на UX-исследования и&nbsp;аналитику, проверяю решения по метрикам.</p>
+            <p>Рассматриваю разные варианты решения пользовательских задач<br>
+            и&nbsp;открыта к&nbsp;аргументированному обсуждению.</p>
           </div>
-        </div>
+          <div class="site-footer__contacts">
         <nav class="site-footer__links" aria-label="Резюме и контакты">
           <ul>
             <li><a href="resume.html">Резюме <svg class="ext-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12L11.5 4.5M11.5 11V4.5H5" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
@@ -183,6 +185,13 @@
             <li><a href="mailto:anastasiyadik@yandex.ru">Email <svg class="ext-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12L11.5 4.5M11.5 11V4.5H5" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
           </ul>
         </nav>
+            <a class="site-footer__qr-link" href="https://t.me/A_Kid87" target="_blank" rel="noopener"><img class="site-footer__qr" src="assets/home-v6/qr-telegram.svg" alt="QR-код: Телеграм t.me/A_Kid87" width="93" height="93"></a>
+          </div>
+        </div>
+        <div class="site-footer__row site-footer__row--bottom">
+          <p class="site-footer__copy">2026 © А. Вискунова</p>
+          <p class="site-footer__tags">Product designer · 6+ лет · B2B · B2C · B2E · Mobile · Web</p>
+        </div>
       </footer>
 
     </div>
@@ -198,6 +207,7 @@
 <script src="header-v6.js?v=2026-12-22u" defer></script>
 <script src="crosshair-v6.js?v=2026-12-22u" defer></script>
 <script src="orbit-v6.js?v=2026-12-22u" defer></script>
+<script src="reveal-v6.js?v=2026-12-23a" defer></script>
 <script src="text-type-v6.js?v=2026-12-22u" defer></script>
 
 </body>

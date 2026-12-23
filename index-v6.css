@@ -1256,3 +1256,98 @@ a.tile .tile__title { background: none; }
 /* на тёмном подвале курсор-крестик светлый, иначе сливается с фоном (ссылки — как обычно, рука) */
 .site-footer { cursor: url("assets/home-v6/cursor-cross-light.svg") 11 11, crosshair; }
 .site-footer a { cursor: pointer; }
+
+/* ---------- v6: подвал по сетке 50/50 (Figma 802:24610) ----------
+   Две строки по колонкам плиток (644 | 32 | 644): сверху текст о себе | ссылки и QR,
+   через линию (белый 12 %) — копирайт | теги. Между строками и линией по 48, поля 64.
+   Текст о себе, копирайт и теги — белый 60 %, ссылки — белый 60 %, QR — 70 %.
+   Текст — два абзаца по две строки, между абзацами 10; ссылки через 30,
+   так вторая строка ссылок стоит на одной линии с первой строкой второго абзаца. */
+.site-footer--grid { display: block; }
+.site-footer__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap); align-items: start; }
+.site-footer__row--bottom { margin-top: 48px; padding-top: 48px; border-top: 1px solid rgba(255, 255, 255, .12); }
+.site-footer--grid .site-footer__text { display: block; color: rgba(255, 255, 255, .6); }
+.site-footer--grid .site-footer__text p + p { margin-top: 10px; }
+.site-footer__contacts { display: flex; align-items: flex-start; gap: 32px; }
+.site-footer--grid .site-footer__links ul { gap: 30px; }
+.site-footer__qr-link { display: block; flex: none; line-height: 0; }
+.site-footer--grid .site-footer__copy,
+.site-footer__tags { color: rgba(255, 255, 255, .6); }
+/* планшет и телефон: колонки друг под другом */
+@container (max-width: 1023.98px) {
+  .site-footer__row { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+  .site-footer__row--bottom { row-gap: 8px; margin-top: 40px; padding-top: 32px; }
+}
+@container (max-width: 599.98px) {
+  .site-footer__contacts { flex-wrap: wrap; }
+  .site-footer--grid .site-footer__text br { display: none; }
+}
+
+/* ---------- v6: шапка 72 (Figma 695:21313, 23.12) ----------
+   Высота 72 (поля 20, блок имени 32), первый экран остаётся на месте: он отсчитан от y = 64 макета,
+   поэтому поднят на 8. Имя — со знаком-рамкой 24 (четыре уголка по 5, отступ 5, линия 1,6) через 8,
+   поля 4 сверху, снизу и слева, 8 справа
+   (рамка-прицел курсора встаёт по ним). Меню — поля 6 по бокам, между пунктами 24.
+   «Резюме»/«Телеграм» — ссылки: стрелка в боксе 24 через 8 от текста, поле 8 слева; текст и стрелка — #151514 80 %. */
+.site-header { height: calc(72 * var(--px)); }
+.section { --hdr: max(52px, calc(72 * var(--px))); }
+/* --head в расчёте героя — его отступ сверху (64 макета), а не высота шапки: первый экран вписан в окно ниже y = 64 */
+.hero6 { margin-top: calc(-8 * var(--px)); }
+.site-header__name { display: inline-flex; align-items: center; gap: 8px; padding: 4px 8px 4px 4px; color: var(--ink); }
+.site-header__mark { flex: none; width: 24px; height: 24px; }
+.site-header__nav a { padding: 0 6px; color: var(--ink-80); }
+.site-header__ext { gap: 24px; }
+.site-header__ext a { gap: 8px; padding-left: 8px; color: var(--ink-80); }
+.site-header__ext .ext-icon { width: 24px; height: 24px; color: currentColor; }   /* стрелка 7,5 в боксе 24 (Figma 695:21324) */
+@container (max-width: 1023.98px) {
+  .site-header { height: 56px; }
+  .hero6 { margin-top: 0; }
+}
+@container (max-width: 599.98px) { .site-header { height: 52px; } }
+
+/* ---------- v6: заголовок «Жизнь вне дизайна» внутри эллипса (Figma 806:24583) ----------
+   Oswald ExtraLight 56/64 по центру сцены, верх на 47 выше центра эллипса; поверх облака и фото,
+   не мешает перетаскивать орбиту. */
+.orbit__title {
+  position: absolute;
+  left: 0;
+  top: calc(-47 * var(--u));
+  transform: translateX(-50%);
+  z-index: 300;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 200;
+  font-size: max(24px, calc(56 * var(--u)));
+  line-height: calc(64 / 56);
+  white-space: nowrap;
+  pointer-events: none;
+}
+/* меню — ровно по центру шапки (ось 740 макета), а не посередине между именем и ссылками:
+   иначе оно съезжает, когда меняется ширина имени или ссылок */
+@container (min-width: 1024px) {
+  .site-header__nav { position: absolute; left: 50%; transform: translateX(-50%); }
+}
+/* со знаком у имени и полями ссылок шапке нужно ~970 px: уже — меню с разделами прячем,
+   остаются имя и «Резюме»/«Телеграм» (раньше меню пряталось только уже 760) */
+@container (max-width: 999.98px) { .site-header__nav { display: none; } }
+/* телефон: знак у имени и поля ссылок не помещаются — без них, иначе «Телеграм» обрезается */
+@container (max-width: 599.98px) {
+  .site-header__mark { display: none; }
+  .site-header__name { padding: 0; }
+  .site-header__ext a { padding-left: 0; }
+}
+
+/* ---------- v6: появление при прокрутке (reveal-v6.js) ----------
+   Скрываем, только если скрипт включился (класс has-reveal): без JS всё видно.
+   Анимация, а не transition — у плиток и карточек свои переходы при наведении, их не трогаем.
+   translate — отдельное свойство и не конфликтует с transform (например, у заголовка в эллипсе). */
+.has-reveal .reveal { opacity: 0; }
+.has-reveal .reveal.is-revealed { animation: reveal-up .8s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms) both; }
+@keyframes reveal-up {
+  from { opacity: 0; translate: 0 24px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .has-reveal .reveal { opacity: 1; }
+  .has-reveal .reveal.is-revealed { animation: none; }
+}
