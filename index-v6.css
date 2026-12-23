@@ -1356,3 +1356,7 @@ a.tile .tile__title { background: none; }
    рамка-прицел появляется только при наведении — её рисует курсор-перекрестие, как у всех ссылок */
 .site-footer--grid .site-footer__qr { width: 93px; height: 93px; }
 .site-footer--grid .site-footer__qr { max-width: none; }   /* общий img { max-width: 100% } сжимал её до ширины ссылки 93 */
+
+/* фото в карусели — скругление 4, как у карточек (Figma 765:23304…). Скрипт масштабирует фото через
+   transform и передаёт масштаб в --s: делим на него, чтобы на экране всегда было ровно 4 px */
+.orbit__item-inner { border-radius: calc(var(--r) / var(--s, 1)); }

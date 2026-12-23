@@ -64,7 +64,7 @@
     introStart: -1, introDone: false, visible: !('IntersectionObserver' in window),
     raf: 0, last: 0
   };
-  var cache = items.map(function () { return { t: '', z: '', d: '', o: '' }; });
+  var cache = items.map(function () { return { t: '', z: '', d: '', o: '', k: '' }; });
 
   function measure() { st.unit = (items[0].offsetWidth || ITEM) / ITEM; }
   function progress() { return st.lap + st.manual; }
@@ -95,6 +95,8 @@
       var zs = String(z); if (c.z !== zs) { c.z = zs; s.zIndex = zs; }
       var ds = dim.toFixed(3); if (c.d !== ds) { c.d = ds; s.setProperty('--dim', ds); }
       var os = op > 0.999 ? '1' : op.toFixed(3); if (c.o !== os) { c.o = os; s.opacity = os; }
+      // масштаб — в CSS: скругление делится на него и на экране всегда 4 px, как у карточек
+      var ks = scale.toFixed(3); if (c.k !== ks) { c.k = ks; s.setProperty('--s', ks); }
     }
   }
 
