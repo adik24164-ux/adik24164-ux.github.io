@@ -174,6 +174,7 @@
     // data-no-crosshair — без рамки-прицела (например, табы «Фото паспорта / Видео лица»): у них своё выделение
     try { var t = el.closest(S.targetSelector); return t && !t.closest('[data-no-crosshair]') ? t : null; } catch (e) { return null; }
   }
+  function off(el) { return el instanceof Element && !!el.closest('[data-crosshair-off]'); }
   function enter() {
     if (!st.seen) {
       st.seen = true;
@@ -187,6 +188,8 @@
   window.addEventListener('pointermove', function (e) {
     if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
     st.clientX = e.clientX; st.clientY = e.clientY;
+    // data-crosshair-off — над областью прицел гаснет целиком (линии и рамка), например меню разделов кейса
+    if (off(e.target)) { leave(); return; }
     enter();
     st.target = pick(e.target);
     wake();
@@ -195,7 +198,9 @@
   window.addEventListener('blur', leave);
   window.addEventListener('scroll', function () {
     if (!st.inside) return;
-    st.target = pick(document.elementFromPoint(st.clientX, st.clientY));
+    var under = document.elementFromPoint(st.clientX, st.clientY);
+    if (off(under)) { leave(); return; }
+    st.target = pick(under);
     wake();
   }, { capture: true, passive: true });
   window.addEventListener('resize', function () { resizePending = true; wake(); });
